@@ -9,8 +9,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-02 Search by any form | done | feature/us-02-search |
 | US-03 Reference filters | done | feature/us-03-filters |
 | US-04 Verb page | done | feature/us-04-verb-page |
-| US-05 Theory | next | |
-| US-06 Choose a theme | todo | |
+| US-05 Theory | done | feature/us-05-theory |
+| US-06 Choose a theme | next | |
 | US-07 Random set | todo | |
 | US-08 Flip a card | todo | |
 | US-09 Card toolbar | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-05: theory pages /uitleg and /uitleg/{section} from Markdown in simple Dutch, with reviewed translations and a Translate button.
+US-06: theme picker with verb counts; theme works in Kaarten and all exercises; >20 verbs → 20 random; last theme remembered.

@@ -185,3 +185,16 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
     .forms { grid-template-columns: 1fr; gap: 0; }
     .forms dd { margin-block-end: 8px; }
 }
+
+/* ---------- Uitleg ---------- */
+.uitleg-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.uitleg-list a { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
+.uitleg-list .title { font-weight: 700; color: var(--primary); }
+.uitleg { border-radius: var(--radius-lg); }
+.uitleg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.uitleg-body h2 { margin: 20px 0 6px; scroll-margin-top: 16px; }
+.uitleg-body h2:target { background: var(--warn-soft); border-radius: 6px; }
+.uitleg-body li { margin-block: 4px; }
+.uitleg-body del { color: var(--bad); }
+.uitleg-pager { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.btn-small { min-height: 36px; padding: 0 10px; font-size: .85rem; border-color: #e2c98a; }

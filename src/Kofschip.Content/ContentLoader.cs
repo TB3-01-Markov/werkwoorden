@@ -41,7 +41,53 @@ internal static class ContentLoader
             }
         }
 
-        return new ContentStore(dataDirectory, verbs, themes, translations);
+        var (uitleg, uitlegTranslations) = LoadUitleg(Path.Combine(dataDirectory, "uitleg"));
+
+        return new ContentStore(dataDirectory, verbs, themes, translations)
+        {
+            Uitleg = uitleg,
+            UitlegTranslations = uitlegTranslations,
+        };
+    }
+
+    private static (List<UitlegSection>, List<UitlegTranslation>) LoadUitleg(string directory)
+    {
+        var sections = new List<UitlegSection>();
+        var translations = new List<UitlegTranslation>();
+        if (!Directory.Exists(directory))
+        {
+            return (sections, translations);
+        }
+
+        foreach (var languageDir in Directory.GetDirectories(directory).Order(StringComparer.Ordinal))
+        {
+            var language = Path.GetFileName(languageDir);
+            foreach (var file in Directory.GetFiles(languageDir, "*.md").Order(StringComparer.Ordinal))
+            {
+                var slug = Path.GetFileNameWithoutExtension(file);
+                var name = $"uitleg/{language}/{slug}.md";
+                var (fields, body) = FrontMatter.Parse(File.ReadAllText(file), name);
+                var title = FrontMatter.Required(fields, "title", name);
+                if (language == "nl")
+                {
+                    sections.Add(new UitlegSection(
+                        slug, title,
+                        FrontMatter.RequiredInt(fields, "order", name),
+                        FrontMatter.RequiredInt(fields, "version", name),
+                        body));
+                }
+                else
+                {
+                    translations.Add(new UitlegTranslation(
+                        slug, language, title,
+                        FrontMatter.RequiredInt(fields, "source-version", name),
+                        FrontMatter.Required(fields, "reviewed-by", name),
+                        body));
+                }
+            }
+        }
+
+        return (sections.OrderBy(s => s.Order).ToList(), translations);
     }
 
     internal static T ReadJson<T>(string directory, string fileName)
