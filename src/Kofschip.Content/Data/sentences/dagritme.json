@@ -1,0 +1,68 @@
+[
+  {
+    "id": "s-0026",
+    "verb": "opstaan",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik ben vanochtend om zes uur {0}.",
+    "answers": [
+      [
+        "opgestaan"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0027",
+    "verb": "douchen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft na het sporten {0}.",
+    "answers": [
+      [
+        "gedoucht"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0028",
+    "verb": "slapen",
+    "tense": "perfectum",
+    "subject": "jij",
+    "inverted": true,
+    "text": "Heb jij goed {0}?",
+    "answers": [
+      [
+        "geslapen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0030",
+    "verb": "ontbijten",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben om acht uur {0}.",
+    "answers": [
+      [
+        "ontbeten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0031",
+    "verb": "aankleden",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb me snel {0}.",
+    "answers": [
+      [
+        "aangekleed"
+      ]
+    ],
+    "level": "A2"
+  }
+]

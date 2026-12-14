@@ -1,3 +1,4 @@
+using Kofschip.Domain.Exercises;
 using Kofschip.Domain.Verbs;
 
 namespace Kofschip.Content;
@@ -67,6 +68,9 @@ public sealed class ContentStore
         _translations.TryGetValue(language, out var map) && map.TryGetValue(verbId, out var text) && !string.IsNullOrWhiteSpace(text);
 
     public IEnumerable<string> LoadedTranslationLanguages => _translations.Keys;
+
+    /// <summary>Sentences with gaps (sentences/*.json).</summary>
+    public IReadOnlyList<Sentence> Sentences { get; init; } = [];
 
     /// <summary>Theory sections in Dutch, ordered.</summary>
     public IReadOnlyList<UitlegSection> Uitleg { get; init; } = [];

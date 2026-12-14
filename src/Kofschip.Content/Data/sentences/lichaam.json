@@ -1,0 +1,54 @@
+[
+  {
+    "id": "s-0088",
+    "verb": "breken",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft zijn been {0}.",
+    "answers": [
+      [
+        "gebroken"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0089",
+    "verb": "hoesten",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} de hele nacht.",
+    "answers": [
+      [
+        "hoestte"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0090",
+    "verb": "rusten",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben na de wandeling even {0}.",
+    "answers": [
+      [
+        "gerust"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0091",
+    "verb": "genezen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De wond {0} snel genezen.",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "B1"
+  }
+]

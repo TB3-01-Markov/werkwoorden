@@ -1,0 +1,67 @@
+[
+  {
+    "id": "s-0098",
+    "verb": "reizen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb veel door Europa {0}.",
+    "answers": [
+      [
+        "gereisd"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0099",
+    "verb": "boeken",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben een hotel in Brugge {0}.",
+    "answers": [
+      [
+        "geboekt"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0100",
+    "verb": "inpakken",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} mijn koffer gisteren al in.",
+    "answers": [
+      [
+        "pakte"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0101",
+    "verb": "bezoeken",
+    "tense": "perfectum",
+    "subject": "zij-mv",
+    "text": "Ze hebben het museum {0}.",
+    "answers": [
+      [
+        "bezocht"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0102",
+    "verb": "verblijven",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} twee weken in Italië.",
+    "answers": [
+      [
+        "verbleven"
+      ]
+    ],
+    "level": "B1"
+  }
+]

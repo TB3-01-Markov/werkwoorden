@@ -1,0 +1,80 @@
+[
+  {
+    "id": "s-0077",
+    "verb": "lachen",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben veel {0}.",
+    "answers": [
+      [
+        "gelachen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0078",
+    "verb": "huilen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "De baby {0} de hele nacht.",
+    "answers": [
+      [
+        "huilde"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0079",
+    "verb": "schrikken",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik {0} erg geschrokken van het nieuws.",
+    "answers": [
+      [
+        "ben"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0080",
+    "verb": "genieten",
+    "tense": "perfectum",
+    "subject": "zij-mv",
+    "text": "Ze hebben van het concert {0}.",
+    "answers": [
+      [
+        "genoten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0081",
+    "verb": "hopen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} op een goed resultaat.",
+    "answers": [
+      [
+        "hoopte"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0082",
+    "verb": "voelen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb me gisteren niet goed {0}.",
+    "answers": [
+      [
+        "gevoeld"
+      ]
+    ],
+    "level": "A2"
+  }
+]

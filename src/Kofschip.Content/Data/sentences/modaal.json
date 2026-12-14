@@ -1,0 +1,93 @@
+[
+  {
+    "id": "s-0009",
+    "verb": "kunnen",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} de weg niet vinden.",
+    "answers": [
+      [
+        "konden"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0010",
+    "verb": "moeten",
+    "tense": "imperfectum",
+    "subject": "jullie",
+    "text": "Jullie {0} lang op de bus wachten.",
+    "answers": [
+      [
+        "moesten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0011",
+    "verb": "mogen",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "De kinderen {0} tot negen uur opblijven.",
+    "answers": [
+      [
+        "mochten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0012",
+    "verb": "willen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} graag een hond.",
+    "answers": [
+      [
+        "wilde"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0013",
+    "verb": "laten",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft zijn fiets bij het station {0}.",
+    "answers": [
+      [
+        "gelaten"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0014",
+    "verb": "durven",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} niet alleen naar buiten.",
+    "answers": [
+      [
+        "durfde"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0015",
+    "verb": "blijven",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij {0} de hele dag thuis gebleven.",
+    "answers": [
+      [
+        "zijn"
+      ]
+    ],
+    "level": "A1"
+  }
+]

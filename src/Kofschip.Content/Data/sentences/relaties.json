@@ -1,0 +1,68 @@
+[
+  {
+    "id": "s-0055",
+    "verb": "helpen",
+    "tense": "perfectum",
+    "subject": "jij",
+    "inverted": true,
+    "text": "Heb jij je collega {0}?",
+    "answers": [
+      [
+        "geholpen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0109",
+    "verb": "trouwen",
+    "tense": "perfectum",
+    "subject": "zij-mv",
+    "text": "Mijn ouders {0} in 1990 getrouwd.",
+    "answers": [
+      [
+        "zijn"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0110",
+    "verb": "ontmoeten",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb haar op het werk {0}.",
+    "answers": [
+      [
+        "ontmoet"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0111",
+    "verb": "zorgen",
+    "tense": "imperfectum",
+    "subject": "zij",
+    "text": "Zij {0} goed voor haar kinderen.",
+    "answers": [
+      [
+        "zorgde"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0112",
+    "verb": "leven",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Mijn opa {0} op een boerderij.",
+    "answers": [
+      [
+        "leefde"
+      ]
+    ],
+    "level": "A2"
+  }
+]

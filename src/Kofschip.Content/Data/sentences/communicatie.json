@@ -1,0 +1,106 @@
+[
+  {
+    "id": "s-0063",
+    "verb": "zeggen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Wat heeft hij {0}?",
+    "answers": [
+      [
+        "gezegd"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0064",
+    "verb": "vragen",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} de weg aan een vrouw.",
+    "answers": [
+      [
+        "vroeg"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0065",
+    "verb": "spreken",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben met de leraar {0}.",
+    "answers": [
+      [
+        "gesproken"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0066",
+    "verb": "praten",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "Ze {0} de hele avond over voetbal.",
+    "answers": [
+      [
+        "praatten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0067",
+    "verb": "bellen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb de huisarts {0}.",
+    "answers": [
+      [
+        "gebeld"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0068",
+    "verb": "vertellen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Opa {0} een grappig verhaal.",
+    "answers": [
+      [
+        "vertelde"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0069",
+    "verb": "sturen",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij heeft me een foto {0}.",
+    "answers": [
+      [
+        "gestuurd"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0070",
+    "verb": "opbellen",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} mijn zus gisteren op.",
+    "answers": [
+      [
+        "belde"
+      ]
+    ],
+    "level": "A2"
+  }
+]

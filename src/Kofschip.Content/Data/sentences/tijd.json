@@ -1,0 +1,80 @@
+[
+  {
+    "id": "s-0056",
+    "verb": "beginnen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik {0} vorige maand met een nieuwe job begonnen.",
+    "answers": [
+      [
+        "ben"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0125",
+    "verb": "eindigen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De film {0} om elf uur geëindigd.",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0126",
+    "verb": "gebeuren",
+    "tense": "perfectum",
+    "subject": "het",
+    "text": "Wat {0} er gisteren gebeurd?",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0127",
+    "verb": "duren",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "De les {0} twee uur.",
+    "answers": [
+      [
+        "duurde"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0128",
+    "verb": "wachten",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben een half uur op de bus {0}.",
+    "answers": [
+      [
+        "gewacht"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0129",
+    "verb": "veranderen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De stad {0} veel veranderd.",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "A2"
+  }
+]

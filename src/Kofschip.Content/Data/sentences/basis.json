@@ -1,0 +1,120 @@
+[
+  {
+    "id": "s-0001",
+    "verb": "zijn",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik ben nog nooit in Spanje {0}.",
+    "answers": [
+      [
+        "geweest"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0002",
+    "verb": "hebben",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij {0} een leuke vakantie gehad.",
+    "answers": [
+      [
+        "hebben"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0003",
+    "verb": "worden",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij is vorig jaar vader {0}.",
+    "answers": [
+      [
+        "geworden"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0004",
+    "verb": "gaan",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik {0} gisteren naar de dokter gegaan.",
+    "answers": [
+      [
+        "ben"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0005",
+    "verb": "komen",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "De kinderen {0} om vier uur thuis.",
+    "answers": [
+      [
+        "kwamen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0006",
+    "verb": "doen",
+    "tense": "perfectum",
+    "subject": "jij",
+    "inverted": true,
+    "text": "Wat heb jij in het weekend {0}?",
+    "answers": [
+      [
+        "gedaan"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0007",
+    "verb": "maken",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij heeft een lekkere taart {0}.",
+    "answers": [
+      [
+        "gemaakt"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0008",
+    "verb": "krijgen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb een mooi cadeau {0}.",
+    "answers": [
+      [
+        "gekregen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0139",
+    "verb": "gaan",
+    "tense": "plusquamperfectum",
+    "subject": "zij-mv",
+    "text": "De kinderen {0} al naar bed gegaan.",
+    "answers": [
+      [
+        "waren"
+      ]
+    ],
+    "level": "B1"
+  }
+]

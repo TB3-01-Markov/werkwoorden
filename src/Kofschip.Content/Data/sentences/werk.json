@@ -1,0 +1,54 @@
+[
+  {
+    "id": "s-0051",
+    "verb": "werken",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb gisteren tot zes uur {0}.",
+    "answers": [
+      [
+        "gewerkt"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0052",
+    "verb": "werken",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Vroeger {0} wij in een fabriek.",
+    "answers": [
+      [
+        "werkten"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0053",
+    "verb": "solliciteren",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft bij drie bedrijven {0}.",
+    "answers": [
+      [
+        "gesolliciteerd"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0054",
+    "verb": "verdienen",
+    "tense": "imperfectum",
+    "subject": "zij",
+    "text": "Zij {0} goed bij die bank.",
+    "answers": [
+      [
+        "verdiende"
+      ]
+    ],
+    "level": "A2"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "s-0032",
+    "verb": "eten",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben vandaag niet veel {0}.",
+    "answers": [
+      [
+        "gegeten"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0033",
+    "verb": "drinken",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "De gasten {0} rode wijn.",
+    "answers": [
+      [
+        "dronken"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0034",
+    "verb": "koken",
+    "tense": "perfectum",
+    "subject": "jullie",
+    "text": "Jullie hebben heerlijk {0}.",
+    "answers": [
+      [
+        "gekookt"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0035",
+    "verb": "bakken",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Mijn oma heeft een appeltaart {0}.",
+    "answers": [
+      [
+        "gebakken"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0036",
+    "verb": "snijden",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} de tomaten in stukjes.",
+    "answers": [
+      [
+        "sneed"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0037",
+    "verb": "proeven",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft de saus {0}.",
+    "answers": [
+      [
+        "geproefd"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0136",
+    "verb": "koken",
+    "tense": "plusquamperfectum",
+    "subject": "zij",
+    "text": "Toen ik thuiskwam, {0} mijn moeder al gekookt.",
+    "answers": [
+      [
+        "had"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0138",
+    "verb": "eten",
+    "tense": "plusquamperfectum",
+    "subject": "wij",
+    "text": "Wij {0} al gegeten toen hij belde.",
+    "answers": [
+      [
+        "hadden"
+      ]
+    ],
+    "level": "B1"
+  }
+]
