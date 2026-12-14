@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Werkwoorden.Domain.Exercises;
 using Werkwoorden.Domain.Grammar;
+using Werkwoorden.Content.Dto;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Content;
@@ -68,18 +69,22 @@ internal static class ContentLoader
             ? ReadJson<Dictionary<string, Dictionary<string, string>>>(dataDirectory, "feedback.json")
             : [];
 
-        return new ContentStore(dataDirectory, verbs, themes, translations)
+        return new ContentStore(new ContentData
         {
+            DataDirectory = dataDirectory,
+            Verbs = verbs,
+            Themes = themes,
+            Translations = translations,
             Sentences = sentences,
             Texts = texts,
             SourceFiles = sources,
-            Feedback = new FeedbackTexts(feedback.ToDictionary(
+            Feedback = feedback.ToDictionary(
                 kv => kv.Key,
                 kv => (IReadOnlyDictionary<string, string>)kv.Value,
-                StringComparer.Ordinal)),
+                StringComparer.Ordinal),
             Uitleg = uitleg,
             UitlegTranslations = uitlegTranslations,
-        };
+        });
     }
 
     private static (List<UitlegSection>, List<UitlegTranslation>) LoadUitleg(string directory)
@@ -162,143 +167,6 @@ internal static class ContentLoader
         {
             throw new ContentException($"{fileName}: {ex.Message}", ex);
         }
-    }
-
-    private sealed class VerbDto
-    {
-        public string? Id { get; set; }
-        public string? ImperfectSingular { get; set; }
-        public string? ImperfectPlural { get; set; }
-        public string? Participle { get; set; }
-        public List<string>? Auxiliary { get; set; }
-        public string? Type { get; set; }
-        public string? SeparablePrefix { get; set; }
-        public bool Reflexive { get; set; }
-        public int FrequencyRank { get; set; }
-        public string? Level { get; set; }
-        public List<string>? Themes { get; set; }
-        public string? Icon { get; set; }
-        public string? Example { get; set; }
-
-        public Verb ToVerb()
-        {
-            var id = Id ?? throw new ContentException("verbs.json: a verb without id.");
-            return new Verb
-            {
-                Id = id,
-                ImperfectSingular = ImperfectSingular ?? string.Empty,
-                ImperfectPlural = ImperfectPlural ?? string.Empty,
-                Participle = Participle ?? string.Empty,
-                Auxiliaries = (Auxiliary ?? []).Select(a => ParseEnum<Auxiliary>(a, id, "auxiliary")).ToList(),
-                Type = ParseEnum<VerbType>(Type, id, "type"),
-                SeparablePrefix = string.IsNullOrWhiteSpace(SeparablePrefix) ? null : SeparablePrefix,
-                Reflexive = Reflexive,
-                FrequencyRank = FrequencyRank,
-                Level = ParseEnum<Level>(Level, id, "level"),
-                Themes = Themes ?? [],
-                Icon = string.IsNullOrWhiteSpace(Icon) ? null : Icon,
-                Example = Example ?? string.Empty,
-            };
-        }
-    }
-
-    private sealed class SentenceDto
-    {
-        public string? Id { get; set; }
-        public string? Verb { get; set; }
-        public string? Tense { get; set; }
-        public string? Subject { get; set; }
-        public bool Inverted { get; set; }
-        public string? Text { get; set; }
-        public List<List<string>>? Answers { get; set; }
-        public string? Level { get; set; }
-
-        public Sentence ToSentence(string file)
-        {
-            var id = Id ?? throw new ContentException($"{file}: a sentence without id.");
-            if (!Domain.Grammar.Subject.TryParsePerson(Subject, out var person))
-            {
-                throw new ContentException($"{file}: '{id}': invalid subject '{Subject}'.");
-            }
-
-            return new Sentence
-            {
-                Id = id,
-                VerbId = Verb ?? throw new ContentException($"{file}: '{id}': no verb."),
-                Tense = ParseEnum<Tense>(Tense, $"{file}: '{id}'", "tense"),
-                Subject = new Subject(person, Inverted),
-                Text = Text ?? string.Empty,
-                Answers = (Answers ?? []).Select(a => (IReadOnlyList<string>)a).ToList(),
-                Level = Level is null ? Domain.Verbs.Level.A2 : ParseEnum<Level>(Level, $"{file}: '{id}'", "level"),
-            };
-        }
-    }
-
-    private sealed class GapDto
-    {
-        public string? Verb { get; set; }
-        public string? Tense { get; set; }
-        public string? Subject { get; set; }
-        public bool Inverted { get; set; }
-        public List<List<string>>? Answers { get; set; }
-    }
-
-    private sealed class TextDto
-    {
-        public string? Id { get; set; }
-        public string? Theme { get; set; }
-        public string? Level { get; set; }
-        public string? Title { get; set; }
-        public string? Text { get; set; }
-        public List<GapDto>? Gaps { get; set; }
-
-        public InvullenText ToText(string file)
-        {
-            var id = Id ?? throw new ContentException($"{file}: a text without id.");
-            var gaps = new List<TextGap>();
-            var field = 0;
-            foreach (var (gap, index) in (Gaps ?? []).Select((g, i) => (g, i)))
-            {
-                var where = $"{file}: '{id}' gap {index + 1}";
-                if (!Domain.Grammar.Subject.TryParsePerson(gap.Subject, out var person))
-                {
-                    throw new ContentException($"{where}: invalid subject '{gap.Subject}'.");
-                }
-
-                var answers = (gap.Answers ?? []).Select(a => (IReadOnlyList<string>)a).ToList();
-                gaps.Add(new TextGap
-                {
-                    VerbId = gap.Verb ?? throw new ContentException($"{where}: no verb."),
-                    Tense = ParseEnum<Tense>(gap.Tense, where, "tense"),
-                    Subject = new Subject(person, gap.Inverted),
-                    Answers = answers,
-                    FirstField = field,
-                });
-                field += answers.Count;
-            }
-
-            return new InvullenText
-            {
-                Id = id,
-                Theme = Theme ?? string.Empty,
-                Level = ParseEnum<Level>(Level, $"{file}: '{id}'", "level"),
-                Title = Title ?? string.Empty,
-                Text = Text ?? string.Empty,
-                Gaps = gaps,
-            };
-        }
-    }
-
-    private sealed class ThemeDto
-    {
-        public string? Id { get; set; }
-        public Dictionary<string, string>? Names { get; set; }
-
-        public Theme ToTheme() => new()
-        {
-            Id = Id ?? throw new ContentException("themes.json: a theme without id."),
-            Names = Names ?? [],
-        };
     }
 
     internal static T ParseEnum<T>(string? value, string id, string field)

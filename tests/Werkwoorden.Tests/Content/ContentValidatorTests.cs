@@ -18,16 +18,15 @@ public class ContentValidatorTests
         Assert.True(errors.Count == 0, string.Join(Environment.NewLine, errors));
     }
 
-    private static ContentStore With(Func<ContentStore, ContentStore> change) => change(Real);
+    private static ContentStore With(Func<ContentData, ContentData> change) => new(change(Real.Data));
 
     [Fact]
     public void Missing_form_and_translation_are_reported_with_file_and_id()
     {
-        var broken = With(c => new ContentStore(c.DataDirectory,
-            c.Verbs.Select(v => v.Id == "lopen" ? v with { Participle = "" } : v).ToList(), c.Themes,
-            new Dictionary<string, IReadOnlyDictionary<string, string>> { ["en"] = new Dictionary<string, string>() })
+        var broken = With(d => d with
         {
-            Uitleg = c.Uitleg, UitlegTranslations = c.UitlegTranslations, Feedback = c.Feedback,
+            Verbs = d.Verbs.Select(v => v.Id == "lopen" ? v with { Participle = "" } : v).ToList(),
+            Translations = new Dictionary<string, IReadOnlyDictionary<string, string>> { ["en"] = new Dictionary<string, string>() },
         });
 
         var errors = ContentValidator.Validate(broken);
@@ -88,10 +87,10 @@ public class ContentValidatorTests
     [Fact]
     public void Theme_with_fewer_than_8_verbs_is_reported()
     {
-        var store = new ContentStore(Real.DataDirectory,
-            Real.Verbs.Select(v => v.Themes.Contains("dagritme") && v.Id == "slapen" ? v with { Themes = ["lichaam"] } : v).ToList(),
-            Real.Themes, TranslationsOf(Real))
-        { Uitleg = Real.Uitleg, UitlegTranslations = Real.UitlegTranslations, Feedback = Real.Feedback };
+        var store = With(d => d with
+        {
+            Verbs = d.Verbs.Select(v => v.Themes.Contains("dagritme") && v.Id == "slapen" ? v with { Themes = ["lichaam"] } : v).ToList(),
+        });
 
         Assert.Contains(ContentValidator.Validate(store), e => e == "themes.json: 'dagritme': only 7 verbs, at least 8 are needed.");
     }
@@ -114,23 +113,16 @@ public class ContentValidatorTests
         Assert.Contains(ContentValidator.Validate(store), e => e.StartsWith("uitleg/uk/tijden.md: 'tijden': translation is missing", StringComparison.Ordinal));
     }
 
-    private static Dictionary<string, IReadOnlyDictionary<string, string>> TranslationsOf(ContentStore c) =>
-        ContentStore.TranslationLanguages.ToDictionary(
-            l => l,
-            l => (IReadOnlyDictionary<string, string>)c.Verbs.ToDictionary(v => v.Id, v => c.Translation(v.Id, l)));
-
     private static ContentStore Rebuild(
         IReadOnlyList<Sentence>? sentences = null,
         IReadOnlyDictionary<string, string>? sources = null,
         IReadOnlyList<UitlegSection>? uitleg = null,
         IReadOnlyList<UitlegTranslation>? translations = null) =>
-        new(Real.DataDirectory, Real.Verbs, Real.Themes, TranslationsOf(Real))
+        With(d => d with
         {
-            Sentences = sentences ?? Real.Sentences,
-            Texts = Real.Texts,
-            SourceFiles = sources ?? Real.SourceFiles,
-            Uitleg = uitleg ?? Real.Uitleg,
-            UitlegTranslations = translations ?? Real.UitlegTranslations,
-            Feedback = Real.Feedback,
-        };
+            Sentences = sentences ?? d.Sentences,
+            SourceFiles = sources ?? d.SourceFiles,
+            Uitleg = uitleg ?? d.Uitleg,
+            UitlegTranslations = translations ?? d.UitlegTranslations,
+        });
 }

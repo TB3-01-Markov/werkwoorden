@@ -16,29 +16,29 @@ public sealed class ContentStore
     private readonly Dictionary<string, Theme> _themesById;
     private readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> _translations;
 
-    internal ContentStore(
-        string dataDirectory,
-        IReadOnlyList<Verb> verbs,
-        IReadOnlyList<Theme> themes,
-        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> translations)
+    /// <summary>Builds the in-memory store and its indexes from raw content.</summary>
+    public ContentStore(ContentData data)
     {
-        DataDirectory = dataDirectory;
-        Verbs = verbs;
-        Themes = themes;
-        _translations = translations;
-        _verbsById = verbs.ToDictionary(v => v.Id, StringComparer.OrdinalIgnoreCase);
-        _themesById = themes.ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
-        SearchIndex = new VerbSearchIndex(verbs, v => _translations.Values
+        ArgumentNullException.ThrowIfNull(data);
+        Data = data;
+        _translations = data.Translations;
+        _verbsById = data.Verbs.ToDictionary(v => v.Id, StringComparer.OrdinalIgnoreCase);
+        _themesById = data.Themes.ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
+        Feedback = new FeedbackTexts(data.Feedback);
+        SearchIndex = new VerbSearchIndex(data.Verbs, v => _translations.Values
             .Select(map => map.GetValueOrDefault(v.Id))
             .OfType<string>());
     }
 
-    public string DataDirectory { get; }
+    /// <summary>The raw content this store was built from.</summary>
+    public ContentData Data { get; }
+
+    public string DataDirectory => Data.DataDirectory;
 
     /// <summary>All verbs, ordered by frequency rank.</summary>
-    public IReadOnlyList<Verb> Verbs { get; }
+    public IReadOnlyList<Verb> Verbs => Data.Verbs;
 
-    public IReadOnlyList<Theme> Themes { get; }
+    public IReadOnlyList<Theme> Themes => Data.Themes;
 
     /// <summary>Search over all forms and all translations.</summary>
     public VerbSearchIndex SearchIndex { get; }
@@ -70,22 +70,22 @@ public sealed class ContentStore
     public IEnumerable<string> LoadedTranslationLanguages => _translations.Keys;
 
     /// <summary>Sentences with gaps (sentences/*.json).</summary>
-    public IReadOnlyList<Sentence> Sentences { get; init; } = [];
+    public IReadOnlyList<Sentence> Sentences => Data.Sentences;
 
     /// <summary>Texts for Invullen (texts/*.json).</summary>
-    public IReadOnlyList<InvullenText> Texts { get; init; } = [];
+    public IReadOnlyList<InvullenText> Texts => Data.Texts;
 
     /// <summary>File of each sentence and text, for error messages.</summary>
-    public IReadOnlyDictionary<string, string> SourceFiles { get; init; } = new Dictionary<string, string>();
+    public IReadOnlyDictionary<string, string> SourceFiles => Data.SourceFiles;
 
     /// <summary>"Why?" explanations per mistake type.</summary>
-    public FeedbackTexts Feedback { get; init; } = new(new Dictionary<string, IReadOnlyDictionary<string, string>>());
+    public FeedbackTexts Feedback { get; }
 
     /// <summary>Theory sections in Dutch, ordered.</summary>
-    public IReadOnlyList<UitlegSection> Uitleg { get; init; } = [];
+    public IReadOnlyList<UitlegSection> Uitleg => Data.Uitleg;
 
     /// <summary>Reviewed translations of the theory sections.</summary>
-    public IReadOnlyList<UitlegTranslation> UitlegTranslations { get; init; } = [];
+    public IReadOnlyList<UitlegTranslation> UitlegTranslations => Data.UitlegTranslations;
 
     public UitlegSection? FindUitleg(string slug) =>
         Uitleg.FirstOrDefault(s => string.Equals(s.Slug, slug, StringComparison.OrdinalIgnoreCase));
