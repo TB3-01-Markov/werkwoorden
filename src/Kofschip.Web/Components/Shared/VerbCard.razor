@@ -16,11 +16,12 @@
                     <span class="side-picture">
                         @if (Card.Verb.Icon is not null)
                         {
-                            <VerbIcon Verb="Card.Verb" Size="68" />
+                            @* The text alternative describes the action, not the Dutch word, so it does not give the answer away. *@
+                            <VerbIcon Verb="Card.Verb" Size="68" Alt="@Translation" />
                         }
                         else
                         {
-                            <span class="form-big">@Card.Verb.DisplayInfinitive</span>
+                            <span class="form-translation">@Translation</span>
                         }
                     </span>
                     break;
@@ -71,6 +72,8 @@
     /// <summary>Extra content under the face (self-check buttons).</summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private string Translation => Content.Translation(Card.Verb.Id, TranslationLanguage);
 
     public static string SideLabel(CardSide side) => side switch
     {
