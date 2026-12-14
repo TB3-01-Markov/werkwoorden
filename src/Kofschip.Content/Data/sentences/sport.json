@@ -1,0 +1,93 @@
+[
+  {
+    "id": "s-0025",
+    "verb": "springen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De kat is op de kast {0}.",
+    "answers": [
+      [
+        "gesprongen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0092",
+    "verb": "zwemmen",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben een uur in het zwembad {0}.",
+    "answers": [
+      [
+        "gezwommen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0093",
+    "verb": "spelen",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "De kinderen {0} in de tuin.",
+    "answers": [
+      [
+        "speelden"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0094",
+    "verb": "winnen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Ons team heeft de wedstrijd {0}.",
+    "answers": [
+      [
+        "gewonnen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0095",
+    "verb": "verliezen",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} met 3-0.",
+    "answers": [
+      [
+        "verloren"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0096",
+    "verb": "zingen",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij heeft een mooi lied {0}.",
+    "answers": [
+      [
+        "gezongen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0097",
+    "verb": "dansen",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} tot middernacht.",
+    "answers": [
+      [
+        "dansten"
+      ]
+    ],
+    "level": "A1"
+  }
+]

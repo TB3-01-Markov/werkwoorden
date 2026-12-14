@@ -1,4 +1,6 @@
 using System.Text.Json;
+using Kofschip.Domain.Exercises;
+using Kofschip.Domain.Grammar;
 using Kofschip.Domain.Verbs;
 
 namespace Kofschip.Content;
@@ -43,8 +45,13 @@ internal static class ContentLoader
 
         var (uitleg, uitlegTranslations) = LoadUitleg(Path.Combine(dataDirectory, "uitleg"));
 
+        var sentences = LoadFolder<SentenceDto>(dataDirectory, "sentences")
+            .Select(x => x.Item.ToSentence(x.File))
+            .ToList();
+
         return new ContentStore(dataDirectory, verbs, themes, translations)
         {
+            Sentences = sentences,
             Uitleg = uitleg,
             UitlegTranslations = uitlegTranslations,
         };
@@ -88,6 +95,25 @@ internal static class ContentLoader
         }
 
         return (sections.OrderBy(s => s.Order).ToList(), translations);
+    }
+
+    /// <summary>Reads every *.json array in a folder; each item comes with its file name for error messages.</summary>
+    private static IEnumerable<(T Item, string File)> LoadFolder<T>(string dataDirectory, string folder)
+    {
+        var directory = Path.Combine(dataDirectory, folder);
+        if (!Directory.Exists(directory))
+        {
+            yield break;
+        }
+
+        foreach (var file in Directory.GetFiles(directory, "*.json").Order(StringComparer.Ordinal))
+        {
+            var name = $"{folder}/{Path.GetFileName(file)}";
+            foreach (var item in ReadJson<List<T>>(directory, Path.GetFileName(file)))
+            {
+                yield return (item, name);
+            }
+        }
     }
 
     internal static T ReadJson<T>(string directory, string fileName)
@@ -147,6 +173,38 @@ internal static class ContentLoader
                 Themes = Themes ?? [],
                 Icon = string.IsNullOrWhiteSpace(Icon) ? null : Icon,
                 Example = Example ?? string.Empty,
+            };
+        }
+    }
+
+    private sealed class SentenceDto
+    {
+        public string? Id { get; set; }
+        public string? Verb { get; set; }
+        public string? Tense { get; set; }
+        public string? Subject { get; set; }
+        public bool Inverted { get; set; }
+        public string? Text { get; set; }
+        public List<List<string>>? Answers { get; set; }
+        public string? Level { get; set; }
+
+        public Sentence ToSentence(string file)
+        {
+            var id = Id ?? throw new ContentException($"{file}: a sentence without id.");
+            if (!Domain.Grammar.Subject.TryParsePerson(Subject, out var person))
+            {
+                throw new ContentException($"{file}: '{id}': invalid subject '{Subject}'.");
+            }
+
+            return new Sentence
+            {
+                Id = id,
+                VerbId = Verb ?? throw new ContentException($"{file}: '{id}': no verb."),
+                Tense = ParseEnum<Tense>(Tense, $"{file}: '{id}'", "tense"),
+                Subject = new Subject(person, Inverted),
+                Text = Text ?? string.Empty,
+                Answers = (Answers ?? []).Select(a => (IReadOnlyList<string>)a).ToList(),
+                Level = Level is null ? Domain.Verbs.Level.A2 : ParseEnum<Level>(Level, $"{file}: '{id}'", "level"),
             };
         }
     }

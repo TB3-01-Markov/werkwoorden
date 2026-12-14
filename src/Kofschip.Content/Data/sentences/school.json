@@ -1,0 +1,80 @@
+[
+  {
+    "id": "s-0057",
+    "verb": "leren",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben veel nieuwe woorden {0}.",
+    "answers": [
+      [
+        "geleerd"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0058",
+    "verb": "lezen",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} elke avond in bed.",
+    "answers": [
+      [
+        "las"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0059",
+    "verb": "schrijven",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij heeft een lange brief {0}.",
+    "answers": [
+      [
+        "geschreven"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0060",
+    "verb": "begrijpen",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "De studenten {0} de oefening niet.",
+    "answers": [
+      [
+        "begrepen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0061",
+    "verb": "oefenen",
+    "tense": "perfectum",
+    "subject": "jullie",
+    "text": "Jullie hebben goed {0}.",
+    "answers": [
+      [
+        "geoefend"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0062",
+    "verb": "vertalen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} de tekst naar het Engels.",
+    "answers": [
+      [
+        "vertaalde"
+      ]
+    ],
+    "level": "A2"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "s-0024",
+    "verb": "vallen",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij {0} van haar fiets gevallen.",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0103",
+    "verb": "regenen",
+    "tense": "perfectum",
+    "subject": "het",
+    "text": "Het heeft de hele dag {0}.",
+    "answers": [
+      [
+        "geregend"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0104",
+    "verb": "sneeuwen",
+    "tense": "imperfectum",
+    "subject": "het",
+    "text": "Het {0} in de bergen.",
+    "answers": [
+      [
+        "sneeuwde"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0105",
+    "verb": "schijnen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De zon heeft de hele dag {0}.",
+    "answers": [
+      [
+        "geschenen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0106",
+    "verb": "groeien",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De boom {0} hard gegroeid.",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0107",
+    "verb": "vriezen",
+    "tense": "imperfectum",
+    "subject": "het",
+    "text": "Het {0} vannacht tien graden.",
+    "answers": [
+      [
+        "vroor"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0108",
+    "verb": "waaien",
+    "tense": "perfectum",
+    "subject": "het",
+    "text": "Het heeft hard {0}.",
+    "answers": [
+      [
+        "gewaaid"
+      ]
+    ],
+    "level": "A2"
+  }
+]

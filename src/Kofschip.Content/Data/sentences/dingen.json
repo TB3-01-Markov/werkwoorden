@@ -1,0 +1,107 @@
+[
+  {
+    "id": "s-0044",
+    "verb": "halen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} de kinderen van school.",
+    "answers": [
+      [
+        "haalde"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0073",
+    "verb": "vinden",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft zijn portemonnee niet {0}.",
+    "answers": [
+      [
+        "gevonden"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0113",
+    "verb": "geven",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft mij een boek {0}.",
+    "answers": [
+      [
+        "gegeven"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0114",
+    "verb": "nemen",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} de trein naar Brussel.",
+    "answers": [
+      [
+        "namen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0115",
+    "verb": "brengen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb de kinderen naar school {0}.",
+    "answers": [
+      [
+        "gebracht"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0116",
+    "verb": "zoeken",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "Ze {0} overal naar de kat.",
+    "answers": [
+      [
+        "zochten"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0117",
+    "verb": "dragen",
+    "tense": "perfectum",
+    "subject": "jij",
+    "inverted": true,
+    "text": "Heb jij die zware tas {0}?",
+    "answers": [
+      [
+        "gedragen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0118",
+    "verb": "stelen",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Iemand heeft mijn fiets {0}.",
+    "answers": [
+      [
+        "gestolen"
+      ]
+    ],
+    "level": "B1"
+  }
+]

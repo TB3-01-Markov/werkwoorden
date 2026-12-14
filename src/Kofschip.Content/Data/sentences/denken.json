@@ -1,0 +1,67 @@
+[
+  {
+    "id": "s-0071",
+    "verb": "weten",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} het antwoord niet.",
+    "answers": [
+      [
+        "wisten"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0072",
+    "verb": "denken",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb lang over je vraag {0}.",
+    "answers": [
+      [
+        "gedacht"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0074",
+    "verb": "kiezen",
+    "tense": "imperfectum",
+    "subject": "jij",
+    "text": "Jij {0} de blauwe trui.",
+    "answers": [
+      [
+        "koos"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0075",
+    "verb": "beslissen",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben {0} om te verhuizen.",
+    "answers": [
+      [
+        "beslist"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0076",
+    "verb": "kennen",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} niemand op het feest.",
+    "answers": [
+      [
+        "kende"
+      ]
+    ],
+    "level": "A1"
+  }
+]

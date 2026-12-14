@@ -260,3 +260,20 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .summary h2 { margin: 0; }
 .summary-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .form-translation { font-size: 1.05rem; font-weight: 700; line-height: 1.3; color: var(--text); overflow-wrap: anywhere; }
+
+/* ---------- Exercises ---------- */
+.exercise-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.exercise-count { font-weight: 700; color: var(--muted); }
+.progress { height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; }
+.progress > div { height: 100%; background: linear-gradient(90deg, var(--primary), #e0457b); border-radius: 999px; transition: width .2s; }
+.question { border-radius: var(--radius-lg); padding: 24px 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.sentence { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
+.gap { display: inline-block; min-width: 3ch; border-block-end: 3px solid var(--primary); }
+.gap.filled-ok { color: var(--ok); border-color: var(--ok-strong); }
+.hint { margin: 0; color: var(--muted); }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.option {
+    min-height: 76px; border-radius: 18px; border: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: .02em;
+    background: var(--primary-soft); color: var(--primary); overflow-wrap: anywhere; padding: 6px;
+}
+.option:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

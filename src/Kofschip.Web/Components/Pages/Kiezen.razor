@@ -1,0 +1,102 @@
+@page "/kiezen"
+@rendermode InteractiveServer
+@using Kofschip.Content
+@using Kofschip.Domain.Exercises
+@using Kofschip.Web.Services
+@inject ContentStore Content
+@inject BrowserStorage Storage
+@inject NavigationManager Navigation
+
+<PageTitle>Kiezen — ’t Kofschip</PageTitle>
+
+@if (_questions is null)
+{
+    <h1>Kiezen</h1>
+    <p class="muted" role="status">Loading…</p>
+}
+else
+{
+    <div class="exercise-head">
+        <h1>Kiezen</h1>
+        <span class="exercise-count">@(Math.Min(_index + 1, _questions.Count)) / @_questions.Count</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Question @(_index + 1) of @_questions.Count"
+         aria-valuenow="@_index" aria-valuemin="0" aria-valuemax="@_questions.Count">
+        <div style="width: @(_questions.Count == 0 ? 0 : _index * 100 / _questions.Count)%"></div>
+    </div>
+
+    <VerbSetBar Request="_request" Count="_setSize" Mode="kiezen" />
+
+    @if (_index < _questions.Count)
+    {
+        var question = _questions[_index];
+        <div class="question card" lang="nl">
+            <p class="sentence">
+                @foreach (var segment in question.Sentence.Segments)
+                {
+                    if (segment.IsField)
+                    {
+                        <span class="gap" aria-label="gap">&nbsp;</span>
+                    }
+                    else
+                    {
+                        @segment.Text
+                    }
+                }
+            </p>
+            <p class="hint">@KiezenGenerator.Hint(question)</p>
+        </div>
+
+        <div class="options">
+            @foreach (var option in question.Options)
+            {
+                <button type="button" class="option" @onclick="() => Choose(option)">@option.Text</button>
+            }
+        </div>
+    }
+    else
+    {
+        <section class="card summary" role="status">
+            <h2>Done</h2>
+            <button type="button" class="btn btn-primary" @onclick="Restart">Again</button>
+        </section>
+    }
+}
+
+@code {
+    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
+    private IReadOnlyList<KiezenQuestion>? _questions;
+    private int _setSize;
+    private int _index;
+
+    protected override void OnInitialized()
+    {
+        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
+        if (!fromUrl.IsEmpty)
+        {
+            Load(fromUrl);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _questions is null)
+        {
+            Load(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
+            StateHasChanged();
+        }
+    }
+
+    private void Load(VerbSetRequest request)
+    {
+        _request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
+        var set = VerbSetPicker.Pick(Content.Verbs, _request);
+        _setSize = set.Verbs.Count;
+        _questions = KiezenGenerator.Generate(set.Verbs, Content.Sentences, new Random(_request.Seed!.Value));
+        _index = 0;
+    }
+
+    private void Choose(AnswerOption option) => _index++;
+
+    private void Restart() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) });
+}

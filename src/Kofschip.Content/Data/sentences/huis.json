@@ -1,0 +1,93 @@
+[
+  {
+    "id": "s-0029",
+    "verb": "wassen",
+    "tense": "imperfectum",
+    "subject": "zij",
+    "text": "Zij {0} elke avond haar haar.",
+    "answers": [
+      [
+        "waste"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0045",
+    "verb": "wonen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb drie jaar in Gent {0}.",
+    "answers": [
+      [
+        "gewoond"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0046",
+    "verb": "schoonmaken",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben het hele huis {0}.",
+    "answers": [
+      [
+        "schoongemaakt"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0047",
+    "verb": "opruimen",
+    "tense": "imperfectum",
+    "subject": "jullie",
+    "text": "Jullie {0} de keuken samen op.",
+    "answers": [
+      [
+        "ruimden"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0048",
+    "verb": "verhuizen",
+    "tense": "perfectum",
+    "subject": "zij-mv",
+    "text": "Mijn buren {0} vorige maand verhuisd.",
+    "answers": [
+      [
+        "zijn"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0049",
+    "verb": "sluiten",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb de deur goed {0}.",
+    "answers": [
+      [
+        "gesloten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0050",
+    "verb": "openen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} het raam, want het was warm.",
+    "answers": [
+      [
+        "opende"
+      ]
+    ],
+    "level": "A2"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "s-0083",
+    "verb": "zien",
+    "tense": "perfectum",
+    "subject": "jij",
+    "inverted": true,
+    "text": "Heb jij mijn sleutels {0}?",
+    "answers": [
+      [
+        "gezien"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0084",
+    "verb": "kijken",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} samen naar de wedstrijd.",
+    "answers": [
+      [
+        "keken"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0085",
+    "verb": "horen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb niets {0}.",
+    "answers": [
+      [
+        "gehoord"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0086",
+    "verb": "luisteren",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} niet naar de leraar.",
+    "answers": [
+      [
+        "luisterde"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0087",
+    "verb": "ruiken",
+    "tense": "imperfectum",
+    "subject": "het",
+    "text": "Het {0} lekker in de bakkerij.",
+    "answers": [
+      [
+        "rook"
+      ]
+    ],
+    "level": "A2"
+  }
+]

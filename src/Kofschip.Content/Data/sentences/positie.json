@@ -1,0 +1,80 @@
+[
+  {
+    "id": "s-0119",
+    "verb": "staan",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} een uur in de rij.",
+    "answers": [
+      [
+        "stonden"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0120",
+    "verb": "zitten",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb de hele dag achter de computer {0}.",
+    "answers": [
+      [
+        "gezeten"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0121",
+    "verb": "liggen",
+    "tense": "imperfectum",
+    "subject": "het",
+    "text": "Het boek {0} op de grond.",
+    "answers": [
+      [
+        "lag"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0122",
+    "verb": "zetten",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij heeft de koffie op tafel {0}.",
+    "answers": [
+      [
+        "gezet"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0123",
+    "verb": "leggen",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} de sleutels op de kast.",
+    "answers": [
+      [
+        "legde"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0124",
+    "verb": "hangen",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij heeft de foto aan de muur {0}.",
+    "answers": [
+      [
+        "gehangen"
+      ]
+    ],
+    "level": "A2"
+  }
+]

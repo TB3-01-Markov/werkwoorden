@@ -16,8 +16,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-09 Card toolbar | done | feature/us-09-card-toolbar |
 | US-10 Self-check | done | feature/us-10-self-check |
 | US-11 Icon or translation | done | feature/us-11-icon-or-translation |
-| US-12 Kiezen task | next | |
-| US-13 Kiezen answer | todo | |
+| US-12 Kiezen task | done | feature/us-12-kiezen |
+| US-13 Kiezen answer | next | |
 | US-14 Series result | todo | |
 | US-15 Invullen input | todo | |
 | US-16 Invullen check | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-12: Kiezen — sentence with a gap and 4 options; wrong options are typical mistakes of the same verb (DistractorBuilder); series of 10 questions.
+US-13: Kiezen answer — green ✓ +1 and auto-next after 1.5 s with timer bar; red ✗ with correct answer and Next button; Why? opens the broken rule; auto-next setting; keys 1–4 and Enter.

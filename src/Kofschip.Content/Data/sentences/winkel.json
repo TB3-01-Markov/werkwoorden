@@ -1,0 +1,81 @@
+[
+  {
+    "id": "s-0038",
+    "verb": "kopen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb nieuwe schoenen {0}.",
+    "answers": [
+      [
+        "gekocht"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0039",
+    "verb": "verkopen",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} ons oude huis.",
+    "answers": [
+      [
+        "verkochten"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0040",
+    "verb": "betalen",
+    "tense": "perfectum",
+    "subject": "jij",
+    "inverted": true,
+    "text": "Heb jij de rekening al {0}?",
+    "answers": [
+      [
+        "betaald"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0041",
+    "verb": "kosten",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Die fiets heeft veel geld {0}.",
+    "answers": [
+      [
+        "gekost"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0042",
+    "verb": "sparen",
+    "tense": "perfectum",
+    "subject": "zij-mv",
+    "text": "Ze hebben lang voor een auto {0}.",
+    "answers": [
+      [
+        "gespaard"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0043",
+    "verb": "uitgeven",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb te veel geld {0}.",
+    "answers": [
+      [
+        "uitgegeven"
+      ]
+    ],
+    "level": "B1"
+  }
+]

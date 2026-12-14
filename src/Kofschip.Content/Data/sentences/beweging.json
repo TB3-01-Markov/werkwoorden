@@ -1,0 +1,119 @@
+[
+  {
+    "id": "s-0016",
+    "verb": "lopen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik ben gisteren naar huis {0}.",
+    "answers": [
+      [
+        "gelopen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0017",
+    "verb": "lopen",
+    "tense": "imperfectum",
+    "subject": "wij",
+    "text": "Wij {0} samen door het park.",
+    "answers": [
+      [
+        "liepen"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0018",
+    "verb": "rijden",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "Hij {0} met de auto naar Antwerpen gereden.",
+    "answers": [
+      [
+        "is"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0019",
+    "verb": "fietsen",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben een uur in het bos {0}.",
+    "answers": [
+      [
+        "gefietst"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0020",
+    "verb": "vliegen",
+    "tense": "imperfectum",
+    "subject": "zij-mv",
+    "text": "Mijn ouders {0} vorige maand naar Turkije.",
+    "answers": [
+      [
+        "vlogen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0021",
+    "verb": "vertrekken",
+    "tense": "perfectum",
+    "subject": "hij",
+    "text": "De trein is om acht uur {0}.",
+    "answers": [
+      [
+        "vertrokken"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0022",
+    "verb": "aankomen",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij zijn pas om middernacht {0}.",
+    "answers": [
+      [
+        "aangekomen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0023",
+    "verb": "rennen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} naar de bus.",
+    "answers": [
+      [
+        "rende"
+      ]
+    ],
+    "level": "A1"
+  },
+  {
+    "id": "s-0137",
+    "verb": "vertrekken",
+    "tense": "plusquamperfectum",
+    "subject": "hij",
+    "text": "Toen wij aankwamen, was de trein al {0}.",
+    "answers": [
+      [
+        "vertrokken"
+      ]
+    ],
+    "level": "B1"
+  }
+]

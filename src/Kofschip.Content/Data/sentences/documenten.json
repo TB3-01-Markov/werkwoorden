@@ -1,0 +1,80 @@
+[
+  {
+    "id": "s-0130",
+    "verb": "invullen",
+    "tense": "perfectum",
+    "subject": "ik",
+    "text": "Ik heb het formulier al {0}.",
+    "answers": [
+      [
+        "ingevuld"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0131",
+    "verb": "ondertekenen",
+    "tense": "imperfectum",
+    "subject": "hij",
+    "text": "Hij {0} het contract.",
+    "answers": [
+      [
+        "ondertekende"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0132",
+    "verb": "aanvragen",
+    "tense": "perfectum",
+    "subject": "zij",
+    "text": "Zij heeft een nieuwe identiteitskaart {0}.",
+    "answers": [
+      [
+        "aangevraagd"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0133",
+    "verb": "ontvangen",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben uw brief {0}.",
+    "answers": [
+      [
+        "ontvangen"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0134",
+    "verb": "tonen",
+    "tense": "imperfectum",
+    "subject": "ik",
+    "text": "Ik {0} mijn paspoort aan de agent.",
+    "answers": [
+      [
+        "toonde"
+      ]
+    ],
+    "level": "A2"
+  },
+  {
+    "id": "s-0135",
+    "verb": "afspreken",
+    "tense": "perfectum",
+    "subject": "wij",
+    "text": "Wij hebben om drie uur {0}.",
+    "answers": [
+      [
+        "afgesproken"
+      ]
+    ],
+    "level": "A2"
+  }
+]
