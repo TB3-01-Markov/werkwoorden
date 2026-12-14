@@ -22,8 +22,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-15 Invullen input | done | feature/us-15-invullen-input |
 | US-16 Invullen check | done | feature/us-16-invullen-check |
 | US-17 Guest progress | done | feature/us-17-guest-progress |
-| US-18 Mastered verbs | next | |
-| US-19 Interface language | todo | |
+| US-18 Mastered verbs | done | feature/us-18-mastered |
+| US-19 Interface language | next | |
 | US-20 Translation language | todo | |
 | US-21 Works on a phone | todo | |
 | US-22 About and footer | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-18: mastered verbs — 3 correct answers in a row in different modes; badge in the reference; "mastered 12 of 18" in the theme list.
+US-19: interface language (nl, en, fr, de, es, ru, uk) with .resx and IStringLocalizer; switcher on every page; remembered in a cookie; first visit from the browser language.

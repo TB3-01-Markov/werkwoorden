@@ -11,10 +11,7 @@ public class OefenenPageTests : BunitContext
 {
     public OefenenPageTests()
     {
-        Services.AddSingleton(ContentStore.Load());
-        Services.AddScoped<LanguageSettings>();
-        Services.AddScoped<BrowserStorage>();
-        JSInterop.Mode = JSRuntimeMode.Loose;
+        this.AddKofschip();
     }
 
     [Fact]
@@ -64,10 +61,7 @@ public class OefenenRandomTests : BunitContext
 {
     public OefenenRandomTests()
     {
-        Services.AddSingleton(ContentStore.Load());
-        Services.AddScoped<LanguageSettings>();
-        Services.AddScoped<BrowserStorage>();
-        JSInterop.Mode = JSRuntimeMode.Loose;
+        this.AddKofschip();
     }
 
     [Fact]

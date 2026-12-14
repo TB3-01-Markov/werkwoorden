@@ -59,6 +59,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
         var stat = snapshot.Verbs.TryGetValue(verbId, out var existing) ? existing : snapshot.Verbs[verbId] = new VerbStat();
         stat.LastSeen = now;
+        MasteryRules.Apply(stat, mode, correct);
 
         await SaveAsync(now);
         return (points, bonus);
@@ -88,12 +89,15 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
             var stat = snapshot.Verbs.TryGetValue(verbId, out var existing) ? existing : snapshot.Verbs[verbId] = new VerbStat();
             stat.LastSeen = now;
+            MasteryRules.Apply(stat, mode, correct);
         }
 
         snapshot.Points += total;
         await SaveAsync(now);
         return total;
     }
+
+    public bool IsMastered(string verbId) => Snapshot.Verbs.TryGetValue(verbId, out var stat) && stat.Mastered;
 
     /// <summary>Deletes all progress in this browser (after the learner confirmed).</summary>
     public async Task ResetAsync()
