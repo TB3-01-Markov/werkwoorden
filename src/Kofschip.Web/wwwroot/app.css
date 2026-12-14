@@ -145,3 +145,9 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary)
     .verb-table tbody th { display: flex; align-items: baseline; gap: 8px; font-size: 1.15rem; }
     .aux-phrase { white-space: normal; }
 }
+
+/* ---------- Search ---------- */
+.search-box input { width: 100%; font-size: 1.05rem; }
+.empty-result { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.empty-result p { margin: 0; }
+.result-count { margin: 0; font-size: .85rem; }

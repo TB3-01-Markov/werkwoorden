@@ -1,5 +1,7 @@
 @page "/werkwoorden"
+@rendermode InteractiveServer
 @using Kofschip.Content
+@using Kofschip.Domain.Verbs
 @using Kofschip.Web.Services
 @inject ContentStore Content
 @inject LanguageSettings Languages
@@ -8,9 +10,36 @@
 
 <div class="page-intro">
     <h1>Werkwoordenlijst</h1>
-    <p>All verbs with all forms. @Content.Verbs.Count verbs.</p>
+    <p>All verbs with all forms. Search by any form or translation.</p>
+</div>
+
+<div class="search-box">
+    <label for="verb-search" class="visually-hidden">Search a verb</label>
+    <input id="verb-search" type="search" placeholder="liep, gelopen, to walk …" autocomplete="off"
+           autocapitalize="off" spellcheck="false"
+           @bind="Query" @bind:event="oninput" />
 </div>
 
 <AuxLegend />
 
-<VerbTable Verbs="Content.Verbs" TranslationLanguage="@Languages.TranslationLanguage" />
+@if (Shown.Count == 0)
+{
+    <div class="card empty-result" role="status">
+        <p>No verb found for “@Query”.</p>
+        <button type="button" class="btn" @onclick="ShowAll">Show all verbs</button>
+    </div>
+}
+else
+{
+    <p class="muted result-count" role="status">@Shown.Count verbs</p>
+    <VerbTable Verbs="Shown" TranslationLanguage="@Languages.TranslationLanguage" />
+}
+
+@code {
+    private string Query { get; set; } = string.Empty;
+
+    private IReadOnlyList<Verb> Shown =>
+        string.IsNullOrWhiteSpace(Query) ? Content.Verbs : Content.SearchIndex.Search(Query);
+
+    private void ShowAll() => Query = string.Empty;
+}

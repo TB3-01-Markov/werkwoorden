@@ -27,6 +27,9 @@ public sealed class ContentStore
         _translations = translations;
         _verbsById = verbs.ToDictionary(v => v.Id, StringComparer.OrdinalIgnoreCase);
         _themesById = themes.ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
+        SearchIndex = new VerbSearchIndex(verbs, v => _translations.Values
+            .Select(map => map.GetValueOrDefault(v.Id))
+            .OfType<string>());
     }
 
     public string DataDirectory { get; }
@@ -35,6 +38,9 @@ public sealed class ContentStore
     public IReadOnlyList<Verb> Verbs { get; }
 
     public IReadOnlyList<Theme> Themes { get; }
+
+    /// <summary>Search over all forms and all translations.</summary>
+    public VerbSearchIndex SearchIndex { get; }
 
     public static string DefaultDataDirectory => Path.Combine(AppContext.BaseDirectory, "Data");
 
