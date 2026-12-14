@@ -1,6 +1,7 @@
 using Bunit;
 using Kofschip.Content;
 using Kofschip.Domain.Progress;
+using Kofschip.Domain.Reports;
 using Kofschip.Web.Progress;
 using Kofschip.Web.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,6 +31,17 @@ internal sealed class InMemoryProgressStore : IProgressStore
     }
 }
 
+internal sealed class InMemoryReportStore : IContentReportStore
+{
+    public List<ContentReport> Reports { get; } = [];
+
+    public Task AddAsync(ContentReport report, CancellationToken cancellationToken = default)
+    {
+        Reports.Add(report);
+        return Task.CompletedTask;
+    }
+}
+
 internal static class TestServices
 {
     private static readonly ContentStore Store = ContentStore.Load();
@@ -45,6 +57,7 @@ internal static class TestServices
         context.Services.AddSingleton(TimeProvider.System);
         context.Services.AddSingleton<IProgressStore>(progress);
         context.Services.AddScoped<ProgressService>();
+        context.Services.AddSingleton<IContentReportStore>(new InMemoryReportStore());
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         if (uri is not null)
         {

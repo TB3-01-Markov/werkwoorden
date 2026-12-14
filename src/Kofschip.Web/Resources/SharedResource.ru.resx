@@ -117,6 +117,11 @@
   <data name="Random_TooFew" xml:space="preserve"><value>Под эти фильтры подходит только {0} глаголов. Задания будут быстро повторяться.</value></data>
   <data name="Random_Verbs" xml:space="preserve"><value>Глаголы в наборе</value></data>
   <data name="ReadRule" xml:space="preserve"><value>Прочитать правило →</value></data>
+  <data name="Report" xml:space="preserve"><value>Сообщить об ошибке</value></data>
+  <data name="Report_Comment" xml:space="preserve"><value>Что не так? (необязательно)</value></data>
+  <data name="Report_Failed" xml:space="preserve"><value>Не удалось отправить. Попробуй позже.</value></data>
+  <data name="Report_Send" xml:space="preserve"><value>Отправить</value></data>
+  <data name="Report_Thanks" xml:space="preserve"><value>Спасибо! Мы проверим это задание.</value></data>
   <data name="SameAsInterface" xml:space="preserve"><value>Как язык интерфейса</value></data>
   <data name="Search_Button" xml:space="preserve"><value>Искать</value></data>
   <data name="Search_Label" xml:space="preserve"><value>Найди глагол по любой форме</value></data>

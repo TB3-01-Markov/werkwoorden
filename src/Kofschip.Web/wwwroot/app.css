@@ -376,3 +376,9 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .about { border-radius: var(--radius-lg); }
 .about .lead { font-size: 1.1rem; }
 .about li { margin-block: 6px; }
+.report { font-size: .9rem; }
+.report-open { color: var(--muted); }
+.report-form { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: 10px; padding: 10px; box-shadow: var(--shadow); }
+.report-actions { display: flex; gap: 8px; }
+.report-thanks { color: var(--ok); margin: 0; }
+.report-failed { color: var(--bad); margin: 0; }

@@ -1,6 +1,10 @@
 using System.Globalization;
 using Kofschip.Content;
 using Kofschip.Domain.Progress;
+using Kofschip.Domain.Reports;
+using Kofschip.Infrastructure;
+using Kofschip.Infrastructure.Reports;
+using Microsoft.EntityFrameworkCore;
 using Kofschip.Web.Components;
 using Kofschip.Web.Progress;
 using Kofschip.Web.Services;
@@ -40,7 +44,19 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IProgressStore, BrowserProgressStore>();
 builder.Services.AddScoped<ProgressService>();
 
+// User data in SQLite. The file must be on a persistent volume in production (see README).
+builder.Services.AddDbContextFactory<KofschipDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Kofschip") ?? "Data Source=kofschip.db"));
+builder.Services.AddSingleton<IContentReportStore, EfContentReportStore>();
+
 var app = builder.Build();
+
+// Migrations are applied at startup.
+using (var scope = app.Services.CreateScope())
+{
+    await using var db = await scope.ServiceProvider.GetRequiredService<IDbContextFactory<KofschipDbContext>>().CreateDbContextAsync();
+    await db.Database.MigrateAsync();
+}
 
 if (!app.Environment.IsDevelopment())
 {
@@ -60,6 +76,6 @@ app.MapLanguageEndpoints();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-app.Run();
+await app.RunAsync();
 
 public partial class Program;

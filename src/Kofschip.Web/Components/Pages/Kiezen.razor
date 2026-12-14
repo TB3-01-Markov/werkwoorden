@@ -113,6 +113,8 @@ else
             </section>
         }
 
+        <ReportMistake ItemId="@question.Sentence.Id" />
+
         <label class="check">
             <input id="auto-next" type="checkbox" checked="@_autoNext" @onchange="ToggleAutoNext" />
             @L["AutoNext"]
