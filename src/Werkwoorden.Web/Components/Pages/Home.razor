@@ -1,0 +1,42 @@
+@page "/"
+@rendermode InteractiveServer
+@using Werkwoorden.Web.Services
+@inject BrowserStorage Storage
+
+<PageTitle>Werkwoorden — @L["Home_Subtitle"]</PageTitle>
+
+<div class="page-intro">
+    <h1>Werkwoorden</h1>
+    <p>@L["Home_Intro"]</p>
+</div>
+
+@if (_lastSet is not null)
+{
+    <a id="continue" class="btn btn-primary continue" href="/kaarten?@_lastSet">@L["Home_Continue"]</a>
+}
+
+<nav class="mode-grid" aria-label="@L["Home_Modes"]">
+    <a class="mode card" href="/oefenen?mode=kaarten"><strong>Kaarten</strong><span>@L["Mode_Kaarten_Desc"]</span></a>
+    <a class="mode card" href="/oefenen?mode=kiezen"><strong>Kiezen</strong><span>@L["Mode_Kiezen_Desc"]</span></a>
+    <a class="mode card" href="/oefenen?mode=invullen"><strong>Invullen</strong><span>@L["Mode_Invullen_Desc"]</span></a>
+    <a class="mode card" href="/werkwoorden"><strong>Werkwoordenlijst</strong><span>@L["Mode_List_Desc"]</span></a>
+    <a class="mode card" href="/uitleg"><strong>Uitleg</strong><span>@L["Mode_Uitleg_Desc"]</span></a>
+</nav>
+
+<ProgressPanel />
+
+@code {
+    private string? _lastSet;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _lastSet = await Storage.GetAsync(BrowserStorage.LastSetKey);
+            if (_lastSet is not null)
+            {
+                StateHasChanged();
+            }
+        }
+    }
+}

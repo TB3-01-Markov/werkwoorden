@@ -23,7 +23,7 @@ with sync_playwright() as p:
           return {over, small: small.slice(0,6)};
         }""")
         name = path.strip("/").replace("/", "_").replace("?", "_").replace("&", "_").replace("=", "-") or "home"
-        pg.screenshot(path=f"/tmp/kofschip-shots-{name}.png", full_page=False)
+        pg.screenshot(path=f"/tmp/werkwoorden-shots-{name}.png", full_page=False)
         print(path, "overflow:", r["over"], "small:", r["small"])
     print("js errors:", errors[:3])
     b.close()

@@ -1,0 +1,223 @@
+@page "/werkwoorden"
+@rendermode InteractiveServer
+@using Werkwoorden.Content
+@using Werkwoorden.Domain.Verbs
+@using Werkwoorden.Web.Progress
+@using Werkwoorden.Web.Services
+@implements IDisposable
+@inject ContentStore Content
+@inject ProgressService Progress
+@inject LanguageSettings Languages
+@inject NavigationManager Navigation
+
+<PageTitle>Werkwoordenlijst — Werkwoorden</PageTitle>
+
+<div class="page-intro">
+    <h1>Werkwoordenlijst</h1>
+    <p>@L["List_Intro"]</p>
+</div>
+
+<div class="search-box">
+    <label for="verb-search" class="visually-hidden">@L["Search_Label"]</label>
+    <input id="verb-search" type="search" placeholder="liep, gelopen, to walk …" autocomplete="off"
+           autocapitalize="off" spellcheck="false"
+           value="@_query" @oninput="OnSearch" />
+</div>
+
+<details class="filters card" open="@(!_filter.IsEmpty)">
+    <summary>@L["Filters"]@(_filter.IsEmpty ? "" : $" ({FilterCount})")</summary>
+    <div class="filter-grid">
+        <label>
+            @L["Filter_Theme"]
+            <select id="filter-theme" value="@(_filter.Theme ?? "")" @onchange="e => Update(_filter with { Theme = Empty(e) })">
+                <option value="">@L["Filter_AllThemes"]</option>
+                @foreach (var theme in Content.Themes)
+                {
+                    <option value="@theme.Id">@theme.Name(Languages.InterfaceLanguage)</option>
+                }
+            </select>
+        </label>
+        <label>
+            @L["Filter_Type"]
+            <select id="filter-type" value="@KindValue" @onchange="OnKind">
+                <option value="">@L["Filter_AllTypes"]</option>
+                <option value="regelmatig">@L["Kind_Regular"]</option>
+                <option value="onregelmatig">@L["Kind_Irregular"]</option>
+                <option value="gemengd">@L["Kind_Mixed"]</option>
+            </select>
+        </label>
+        <label>
+            hebben / zijn
+            <select id="filter-aux" value="@AuxValue" @onchange="OnAux">
+                <option value="">@L["Filter_Both"]</option>
+                <option value="hebben">hebben</option>
+                <option value="zijn">zijn</option>
+            </select>
+        </label>
+        <label>
+            @L["Filter_Level"]
+            <select id="filter-level" value="@(_filter.Level?.ToString() ?? "")" @onchange="OnLevel">
+                <option value="">@L["Filter_AllLevels"]</option>
+                <option value="A1">@L["Level_UpTo", "A1"]</option>
+                <option value="A2">@L["Level_UpTo", "A2"]</option>
+                <option value="B1">@L["Level_UpTo", "B1"]</option>
+            </select>
+        </label>
+        <label>
+            @L["Filter_Frequency"]
+            <select id="filter-top" value="@(_filter.Top?.ToString() ?? "")" @onchange="OnTop">
+                <option value="">@L["AllVerbs"]</option>
+                @foreach (var n in VerbFilter.TopOptions)
+                {
+                    <option value="@n">@L["Filter_Top", n]</option>
+                }
+            </select>
+        </label>
+        <label class="check">
+            <input id="filter-separable" type="checkbox" checked="@_filter.SeparableOnly"
+                   @onchange="e => Update(_filter with { SeparableOnly = e.Value is true })" />
+            @L["Filter_SeparableOnly"]
+        </label>
+    </div>
+    @if (!_filter.IsEmpty)
+    {
+        <button type="button" class="btn-link" @onclick="() => Update(new VerbFilter())">@L["Filter_Clear"]</button>
+    }
+</details>
+
+<AuxLegend />
+
+@if (Shown.Count == 0)
+{
+    <div class="card empty-result" role="status">
+        <p>@(string.IsNullOrWhiteSpace(_query) ? L["NoVerbFound"] : L["NoVerbFoundFor", _query])</p>
+        <button type="button" class="btn" @onclick="ShowAll">@L["ShowAllVerbs"]</button>
+    </div>
+}
+else
+{
+    <div class="learn-bar">
+        <p class="muted result-count" role="status">@L["VerbCount", Shown.Count]</p>
+        <span class="learn-label">@L["LearnThisSet"]</span>
+        <a class="btn btn-primary" href="@LearnLink("/kaarten")">Kaarten</a>
+        <a class="btn" href="@LearnLink("/kiezen")">Kiezen</a>
+    </div>
+    <VerbTable Verbs="Shown" TranslationLanguage="@Languages.TranslationLanguage" TranslationHeader="@L["Col_Translation"]">
+        <RowBadge Context="verb">
+            @if (Progress.IsMastered(verb.Id))
+            {
+                <MasteredBadge />
+            }
+        </RowBadge>
+    </VerbTable>
+}
+
+@code {
+    private VerbFilter _filter = new();
+    private string _query = string.Empty;
+
+    private IReadOnlyList<Verb> Shown =>
+        _filter.Apply(string.IsNullOrWhiteSpace(_query) ? Content.Verbs : Content.SearchIndex.Search(_query));
+
+    private int FilterCount => _filter.ToQuery().Count;
+
+    private string KindValue => _filter.Kind switch
+    {
+        VerbKind.Regular => "regelmatig",
+        VerbKind.Irregular => "onregelmatig",
+        VerbKind.Mixed => "gemengd",
+        _ => "",
+    };
+
+    private string AuxValue => _filter.Auxiliary?.ToString().ToLowerInvariant() ?? "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Progress.EnsureLoadedAsync();
+            StateHasChanged();
+        }
+    }
+
+    private void OnProgressChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Progress.Changed -= OnProgressChanged;
+
+    protected override void OnInitialized()
+    {
+        Progress.Changed += OnProgressChanged;
+        var query = QueryReader.From(Navigation.Uri);
+        _filter = VerbFilter.Parse(query);
+        _query = query("q") ?? string.Empty;
+    }
+
+    /// <summary>
+    /// The set to learn. A search narrows the list to explicit verbs (ww=…); otherwise the filter itself
+    /// is passed, so the exercise link stays short and readable.
+    /// </summary>
+    private string LearnLink(string page)
+    {
+        if (!string.IsNullOrWhiteSpace(_query))
+        {
+            return $"{page}?ww={Uri.EscapeDataString(string.Join(",", Shown.Select(v => v.Id)))}";
+        }
+
+        var query = _filter.ToQueryString();
+        return query.Length == 0 ? page : $"{page}?{query}";
+    }
+
+    private void OnSearch(ChangeEventArgs e)
+    {
+        _query = e.Value?.ToString() ?? string.Empty;
+        SyncUrl();
+    }
+
+    private void OnKind(ChangeEventArgs e) => Update(_filter with
+    {
+        Kind = VerbFilter.Parse(k => k == "type" ? e.Value?.ToString() : null).Kind,
+    });
+
+    private void OnAux(ChangeEventArgs e) => Update(_filter with
+    {
+        Auxiliary = VerbFilter.Parse(k => k == "hulp" ? e.Value?.ToString() : null).Auxiliary,
+    });
+
+    private void OnLevel(ChangeEventArgs e) => Update(_filter with
+    {
+        Level = VerbFilter.Parse(k => k == "niveau" ? e.Value?.ToString() : null).Level,
+    });
+
+    private void OnTop(ChangeEventArgs e) => Update(_filter with
+    {
+        Top = VerbFilter.Parse(k => k == "top" ? e.Value?.ToString() : null).Top,
+    });
+
+    private void Update(VerbFilter filter)
+    {
+        _filter = filter;
+        SyncUrl();
+    }
+
+    private void ShowAll()
+    {
+        _query = string.Empty;
+        _filter = new VerbFilter();
+        SyncUrl();
+    }
+
+    /// <summary>Keeps filters and search in the address bar so the list can be shared as a link.</summary>
+    private void SyncUrl()
+    {
+        var query = _filter.ToQueryString();
+        if (!string.IsNullOrWhiteSpace(_query))
+        {
+            query = (query.Length == 0 ? "" : query + "&") + "q=" + Uri.EscapeDataString(_query);
+        }
+
+        Navigation.NavigateTo(query.Length == 0 ? "/werkwoorden" : $"/werkwoorden?{query}", replace: true);
+    }
+
+    private static string? Empty(ChangeEventArgs e) =>
+        string.IsNullOrWhiteSpace(e.Value?.ToString()) ? null : e.Value!.ToString();
+}

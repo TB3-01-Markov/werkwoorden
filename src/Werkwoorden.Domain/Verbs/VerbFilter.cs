@@ -1,0 +1,130 @@
+namespace Werkwoorden.Domain.Verbs;
+
+/// <summary>Kind of verb for filtering. Irregular = strong or mixed.</summary>
+public enum VerbKind
+{
+    Regular,
+    Irregular,
+    Mixed,
+}
+
+/// <summary>
+/// Reference filters. All filters combine (AND). They round-trip through the URL query string
+/// with Dutch keys, so a filtered list or an exercise can be shared as a link:
+/// <c>?thema=beweging&amp;type=onregelmatig&amp;hulp=zijn&amp;scheidbaar=1&amp;niveau=A2&amp;top=100</c>.
+/// </summary>
+public sealed record VerbFilter
+{
+    public static readonly IReadOnlyList<int> TopOptions = [50, 100, 200];
+
+    public string? Theme { get; init; }
+
+    public VerbKind? Kind { get; init; }
+
+    public Auxiliary? Auxiliary { get; init; }
+
+    public bool SeparableOnly { get; init; }
+
+    /// <summary>Maximum level: A2 means A1 and A2.</summary>
+    public Level? Level { get; init; }
+
+    /// <summary>Only the N most frequent verbs.</summary>
+    public int? Top { get; init; }
+
+    public bool IsEmpty =>
+        Theme is null && Kind is null && Auxiliary is null && !SeparableOnly && Level is null && Top is null;
+
+    public bool Matches(Verb verb)
+    {
+        ArgumentNullException.ThrowIfNull(verb);
+        return (Theme is null || verb.Themes.Contains(Theme, StringComparer.OrdinalIgnoreCase))
+            && (Kind is null || KindOf(verb) == Kind)
+            && (Auxiliary is null || verb.Auxiliaries.Contains(Auxiliary.Value))
+            && (!SeparableOnly || verb.IsSeparable)
+            && (Level is null || verb.Level <= Level)
+            && (Top is null || verb.FrequencyRank <= Top);
+    }
+
+    public IReadOnlyList<Verb> Apply(IEnumerable<Verb> verbs) => verbs.Where(Matches).ToList();
+
+    public static VerbKind KindOf(Verb verb) => verb.Type switch
+    {
+        VerbType.Weak => VerbKind.Regular,
+        VerbType.Mixed => VerbKind.Mixed,
+        _ => VerbKind.Irregular,
+    };
+
+    /// <summary>Query-string pairs, in a stable order, without empty values.</summary>
+    public IReadOnlyList<KeyValuePair<string, string>> ToQuery()
+    {
+        var pairs = new List<KeyValuePair<string, string>>();
+        if (Theme is not null)
+        {
+            pairs.Add(new("thema", Theme));
+        }
+
+        if (Kind is not null)
+        {
+            pairs.Add(new("type", Kind switch
+            {
+                VerbKind.Regular => "regelmatig",
+                VerbKind.Mixed => "gemengd",
+                _ => "onregelmatig",
+            }));
+        }
+
+        if (Auxiliary is not null)
+        {
+            pairs.Add(new("hulp", Auxiliary == Verbs.Auxiliary.Zijn ? "zijn" : "hebben"));
+        }
+
+        if (SeparableOnly)
+        {
+            pairs.Add(new("scheidbaar", "1"));
+        }
+
+        if (Level is not null)
+        {
+            pairs.Add(new("niveau", Level.Value.ToString()));
+        }
+
+        if (Top is not null)
+        {
+            pairs.Add(new("top", Top.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+        }
+
+        return pairs;
+    }
+
+    public string ToQueryString() =>
+        string.Join("&", ToQuery().Select(p => $"{p.Key}={Uri.EscapeDataString(p.Value)}"));
+
+    /// <summary>Reads a filter from query values; unknown or invalid values are ignored.</summary>
+    public static VerbFilter Parse(Func<string, string?> query)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        var top = int.TryParse(query("top"), out var n) && TopOptions.Contains(n) ? n : (int?)null;
+        return new VerbFilter
+        {
+            Theme = NullIfEmpty(query("thema")),
+            Kind = query("type")?.ToLowerInvariant() switch
+            {
+                "regelmatig" => VerbKind.Regular,
+                "onregelmatig" => VerbKind.Irregular,
+                "gemengd" => VerbKind.Mixed,
+                _ => null,
+            },
+            Auxiliary = query("hulp")?.ToLowerInvariant() switch
+            {
+                "hebben" => Verbs.Auxiliary.Hebben,
+                "zijn" => Verbs.Auxiliary.Zijn,
+                _ => null,
+            },
+            SeparableOnly = query("scheidbaar") is "1" or "true",
+            Level = Enum.TryParse<Level>(query("niveau"), ignoreCase: true, out var level) ? level : null,
+            Top = top,
+        };
+    }
+
+    private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+}

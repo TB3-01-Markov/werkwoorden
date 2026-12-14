@@ -1,0 +1,61 @@
+@using Werkwoorden.Content
+@using Werkwoorden.Domain.Grammar
+@using Werkwoorden.Domain.Verbs
+@inject ContentStore Content
+
+@* On wide screens a table; on phones every row becomes a card (see app.css), so there is no horizontal scrolling. *@
+<table class="verb-table">
+    <thead>
+        <tr>
+            <th scope="col">Infinitief</th>
+            <th scope="col">@TranslationHeader</th>
+            <th scope="col">Imperfectum (ev)</th>
+            <th scope="col">Imperfectum (mv)</th>
+            <th scope="col">Perfectum</th>
+            <th scope="col">Plusquamperfectum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var verb in Verbs)
+        {
+            var singular = FormBuilder.Build(verb, Tense.Imperfectum, FormBuilder.ThirdPerson);
+            var plural = FormBuilder.Build(verb, Tense.Imperfectum, new Subject(Person.Wij));
+            <tr @key="verb.Id">
+                <th scope="row" data-label="Infinitief">
+                    <a href="@($"/werkwoorden/{verb.Id}")" class="verb-link">@verb.DisplayInfinitive</a>
+                    @RowBadge?.Invoke(verb)
+                </th>
+                <td data-label="@TranslationHeader" class="translation">@Content.Translation(verb.Id, TranslationLanguage)</td>
+                <td data-label="Imperfectum (ev)">@singular.ReferenceDisplay</td>
+                <td data-label="Imperfectum (mv)">@plural.ReferenceDisplay</td>
+                <td data-label="Perfectum">
+                    @foreach (var phrase in FormBuilder.BuildAll(verb, Tense.Perfectum, FormBuilder.ThirdPerson))
+                    {
+                        <AuxPhrase Phrase="phrase" />
+                    }
+                </td>
+                <td data-label="Plusquamperfectum">
+                    @foreach (var phrase in FormBuilder.BuildAll(verb, Tense.Plusquamperfectum, FormBuilder.ThirdPerson))
+                    {
+                        <AuxPhrase Phrase="phrase" />
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Verb> Verbs { get; set; } = [];
+
+    [Parameter]
+    public string TranslationLanguage { get; set; } = "en";
+
+    [Parameter]
+    public string TranslationHeader { get; set; } = "Translation";
+
+    /// <summary>Optional marker after the infinitive (e.g. "mastered").</summary>
+    [Parameter]
+    public RenderFragment<Verb>? RowBadge { get; set; }
+}
