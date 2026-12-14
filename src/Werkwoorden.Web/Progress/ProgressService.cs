@@ -13,8 +13,14 @@ public sealed record Answer(string VerbId, string? ItemId, bool Correct, int Bas
 /// </summary>
 public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 {
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
     private ProgressSnapshot? _snapshot;
     private Task? _loading;
+
+    // What this tab last read or wrote: the revision, when, and the points at that moment.
+    private int _savedRevision;
+    private DateTimeOffset _savedAt;
+    private int _savedPoints;
 
     public event Action? Changed;
 
@@ -39,6 +45,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         var load = await store.LoadAsync();
         IsAvailable = load.Status != LoadStatus.Failed;
         _snapshot = load.Snapshot;
+        RememberSaved();
         Changed?.Invoke();
     }
 
@@ -93,6 +100,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         _snapshot = new ProgressSnapshot();
         _loading = Task.CompletedTask;
         IsAvailable = true;
+        RememberSaved();
         Changed?.Invoke();
     }
 
@@ -133,8 +141,35 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
             return;
         }
 
-        _snapshot!.UpdatedAt = now;
-        await store.SaveAsync(_snapshot);
+        await _saveLock.WaitAsync();
+        try
+        {
+            var snapshot = _snapshot!;
+
+            // Another tab may have saved since this one last read or wrote: build on its progress.
+            var stored = await store.LoadAsync();
+            if (stored.Status != LoadStatus.Failed && stored.Snapshot.Revision != _savedRevision)
+            {
+                ProgressMerge.Into(snapshot, stored.Snapshot, _savedAt, snapshot.Points - _savedPoints);
+            }
+
+            snapshot.Revision = Math.Max(snapshot.Revision, stored.Snapshot.Revision) + 1;
+            snapshot.UpdatedAt = now;
+            await store.SaveAsync(snapshot);
+            RememberSaved();
+        }
+        finally
+        {
+            _saveLock.Release();
+        }
+
         Changed?.Invoke();
+    }
+
+    private void RememberSaved()
+    {
+        _savedRevision = _snapshot!.Revision;
+        _savedAt = _snapshot.UpdatedAt;
+        _savedPoints = _snapshot.Points;
     }
 }

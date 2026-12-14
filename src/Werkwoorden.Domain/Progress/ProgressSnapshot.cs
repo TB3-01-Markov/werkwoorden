@@ -60,6 +60,9 @@ public sealed class ProgressSnapshot
 
     public DateTimeOffset UpdatedAt { get; set; }
 
+    /// <summary>Goes up by one on every save. A tab sees from it that another tab saved in between.</summary>
+    public int Revision { get; set; }
+
     /// <summary>Adds a mistake; the same verb, mode and item is stored once (its "correct in a row" restarts).</summary>
     public void AddMistake(string verbId, string mode, string? itemId, DateTimeOffset now)
     {

@@ -83,6 +83,7 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
             .ToList();
         snapshot.Points = Math.Max(0, snapshot.Points);
         snapshot.AnswerStreak = Math.Max(0, snapshot.AnswerStreak);
+        snapshot.Revision = Math.Max(0, snapshot.Revision);
         snapshot.Version = ProgressSnapshot.CurrentVersion;
         return snapshot;
     }
