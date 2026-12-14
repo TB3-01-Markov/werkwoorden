@@ -1,0 +1,73 @@
+using Microsoft.AspNetCore.Components;
+using Werkwoorden.Content;
+using Werkwoorden.Domain.Exercises;
+using Werkwoorden.Web.Services;
+
+namespace Werkwoorden.Web.Components;
+
+/// <summary>
+/// Base for Kaarten, Kiezen and Invullen: finds the verb set the page works with.
+/// A set in the URL is used at once (also during prerender); an empty URL falls back to the last
+/// set remembered in the browser after the first render, and then to the default theme.
+/// Every set gets a seed, so the same link gives the same verbs and questions.
+/// </summary>
+public abstract class ExercisePage : ComponentBase
+{
+    [Inject]
+    protected ContentStore Content { get; set; } = default!;
+
+    [Inject]
+    protected BrowserStorage Storage { get; set; } = default!;
+
+    [Inject]
+    protected NavigationManager Navigation { get; set; } = default!;
+
+    protected VerbSetRequest Request { get; private set; } = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
+
+    protected VerbSet Set { get; private set; } = new([], 0, false);
+
+    protected bool IsSetLoaded { get; private set; }
+
+    /// <summary>The page builds its exercise from <see cref="Request"/> and <see cref="Set"/>.</summary>
+    protected abstract void OnSetLoaded();
+
+    /// <summary>Work that needs the browser (localStorage, JS); runs once after the set is known.</summary>
+    protected virtual Task OnFirstRenderAsync() => Task.CompletedTask;
+
+    protected override void OnInitialized()
+    {
+        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
+        if (!fromUrl.IsEmpty)
+        {
+            LoadSet(fromUrl);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        if (!IsSetLoaded)
+        {
+            LoadSet(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
+        }
+
+        await OnFirstRenderAsync();
+        StateHasChanged();
+    }
+
+    /// <summary>The same set with a new random choice (a new series or round).</summary>
+    protected void NewRound() => LoadSet(Request with { Seed = Random.Shared.Next(1, 1_000_000) });
+
+    protected void LoadSet(VerbSetRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        Request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
+        Set = VerbSetPicker.Pick(Content.Verbs, Request);
+        IsSetLoaded = true;
+        OnSetLoaded();
+    }
+}

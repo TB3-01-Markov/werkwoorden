@@ -1,13 +1,11 @@
 @page "/kaarten"
 @rendermode InteractiveServer
+@inherits ExercisePage
 @using Werkwoorden.Content
 @using Werkwoorden.Domain.Exercises
 @using Werkwoorden.Web.Progress
 @using Werkwoorden.Web.Services
-@inject ContentStore Content
 @inject LanguageSettings Languages
-@inject BrowserStorage Storage
-@inject NavigationManager Navigation
 @inject ProgressService Progress
 
 <PageTitle>Kaarten — Werkwoorden</PageTitle>
@@ -24,7 +22,7 @@
 else
 {
     <div class="set-row">
-        <VerbSetBar Request="_request" Count="_deck.Cards.Count" Mode="kaarten" />
+        <VerbSetBar Request="Request" Count="_deck.Cards.Count" Mode="kaarten" />
         <button type="button" id="shuffle" class="btn icon-btn" aria-label="@L["Shuffle"]" @onclick="Shuffle">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
         </button>
@@ -68,37 +66,20 @@ else
             <h2>@L["Kaarten_Summary", _deck.Knew, _deck.Cards.Count]</h2>
             <div class="summary-actions">
                 <button type="button" class="btn btn-primary" @onclick="Restart">@L["Again"]</button>
-                <a class="btn" href="/kiezen?@_request.ToQueryString()">@L["Kaarten_CheckInKiezen"]</a>
+                <a class="btn" href="/kiezen?@Request.ToQueryString()">@L["Kaarten_CheckInKiezen"]</a>
             </div>
         </section>
     }
     else
     {
-        <p class="tally muted">@L["Kaarten_Tally", _deck.Knew, _deck.DidNotKnow] · <a href="/kiezen?@_request.ToQueryString()">@L["Kaarten_CheckInKiezen"]</a></p>
+        <p class="tally muted">@L["Kaarten_Tally", _deck.Knew, _deck.DidNotKnow] · <a href="/kiezen?@Request.ToQueryString()">@L["Kaarten_CheckInKiezen"]</a></p>
     }
 }
 
 @code {
-    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
     private FlashcardDeck? _deck;
 
-    protected override void OnInitialized()
-    {
-        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
-        if (!fromUrl.IsEmpty)
-        {
-            Load(fromUrl);
-        }
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender && _deck is null)
-        {
-            Load(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
-            StateHasChanged();
-        }
-    }
+    protected override void OnSetLoaded() => _deck = new FlashcardDeck(Set.Verbs);
 
     // Re-renders the toolbar when one card changes (the common side may no longer be common).
     private void CardChanged()
@@ -114,10 +95,4 @@ else
     private void Restart() => _deck?.Restart();
 
     private void Shuffle() => _deck?.Shuffle(Random.Shared);
-
-    private void Load(VerbSetRequest request)
-    {
-        _request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
-        _deck = new FlashcardDeck(VerbSetPicker.Pick(Content.Verbs, _request).Verbs);
-    }
 }
