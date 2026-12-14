@@ -1,0 +1,16 @@
+@using Kofschip.Domain.Verbs
+@* hebben = square, zijn = diamond. The shape carries the meaning for people who do not see the colour. *@
+
+@if (Auxiliary == Auxiliary.Zijn)
+{
+    <svg class="aux-icon" width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="zijn"><path d="M6 0.5L11.5 6L6 11.5L0.5 6Z" fill="currentColor" /></svg>
+}
+else
+{
+    <svg class="aux-icon" width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="hebben"><rect x="1" y="1" width="10" height="10" rx="2" fill="currentColor" /></svg>
+}
+
+@code {
+    [Parameter]
+    public Auxiliary Auxiliary { get; set; }
+}

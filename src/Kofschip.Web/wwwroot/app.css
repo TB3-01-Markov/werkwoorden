@@ -120,3 +120,28 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary)
     position: fixed; width: 100%; z-index: 1000;
 }
 #blazor-error-ui .dismiss { cursor: pointer; position: absolute; inset-inline-end: 0.75rem; top: 0.5rem; }
+
+/* ---------- hebben / zijn ---------- */
+.aux-icon { display: inline-block; vertical-align: -1px; margin-inline-end: 4px; }
+.aux-phrase { display: block; white-space: nowrap; }
+.aux-legend { margin: 0; font-size: .85rem; color: var(--muted); }
+.aux-legend .aux-hebben, .aux-legend .aux-zijn { white-space: nowrap; }
+
+/* ---------- Verb table ---------- */
+.verb-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.verb-table th, .verb-table td { padding: 10px 12px; text-align: start; vertical-align: top; border-block-end: 1px solid var(--track); }
+.verb-table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #fafbfd; }
+.verb-table tbody th { font-weight: 700; }
+.verb-table .verb-link { text-decoration: none; font-weight: 800; }
+.verb-table .translation { color: var(--muted); }
+
+@media (max-width: 720px) {
+    .verb-table, .verb-table tbody, .verb-table tr, .verb-table th, .verb-table td { display: block; width: 100%; }
+    .verb-table { background: transparent; box-shadow: none; }
+    .verb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .verb-table tr { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); margin-block-end: 10px; padding: 6px 0; }
+    .verb-table th, .verb-table td { border: 0; padding: 4px 14px; display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: 8px; overflow-wrap: anywhere; }
+    .verb-table td::before { content: attr(data-label); font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding-block-start: 2px; }
+    .verb-table tbody th { display: flex; align-items: baseline; gap: 8px; font-size: 1.15rem; }
+    .aux-phrase { white-space: normal; }
+}
