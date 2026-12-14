@@ -8,9 +8,9 @@
 @using Werkwoorden.Domain.Scoring
 @using Werkwoorden.Web.Progress
 @using Werkwoorden.Web.Services
-@inject LanguageSettings Languages
 @inject ProgressService Progress
 @inject IJSRuntime JS
+@inject Microsoft.Extensions.Options.IOptions<ExerciseOptions> Timing
 
 <PageTitle>Kiezen — Werkwoorden</PageTitle>
 
@@ -35,29 +35,7 @@ else
     @if (_index < _questions.Count)
     {
         var question = _questions[_index];
-        <div class="question card" lang="nl">
-            <p class="sentence">
-                @foreach (var segment in question.Sentence.Segments)
-                {
-                    if (segment.IsField)
-                    {
-                        if (_chosen is null)
-                        {
-                            <span class="gap" aria-label="@L["Gap"]">&nbsp;</span>
-                        }
-                        else
-                        {
-                            <span class="gap filled-ok">@question.Correct</span>
-                        }
-                    }
-                    else
-                    {
-                        @segment.Text
-                    }
-                }
-            </p>
-            <p class="hint">@KiezenGenerator.Hint(question)</p>
-        </div>
+        <GapSentence Question="question" Answered="_chosen is not null" />
 
         <div class="options">
             @foreach (var (option, number) in question.Options.Select((o, i) => (o, i + 1)))
@@ -69,46 +47,10 @@ else
             }
         </div>
 
-        @if (_chosen is { IsCorrect: true })
+        @if (_chosen is not null)
         {
-            <section class="feedback card" aria-live="polite">
-                <p class="verdict ok"><strong>@L["Correct_Points", _lastPoints]</strong>@(_lastBonus ? L["Bonus", ScoreRules.StreakBonus, ScoreRules.StreakLength] : "")</p>
-                @if (_autoNext)
-                {
-                    <div class="timer" aria-hidden="true"><div @key="_index"></div></div>
-                    <p class="muted small">@L["NextIn"]</p>
-                }
-                <button type="button" class="btn btn-primary" @onclick="Next">@L["Next"]</button>
-            </section>
-        }
-        else if (_chosen is not null)
-        {
-            var link = DistractorBuilder.RuleLink(_chosen.Error!.Value, question.Verb);
-            var explanationNl = Content.Feedback.Explain(_chosen.Error.Value, "nl", question.Verb, _chosen.Text, question.Correct);
-            var explanationTr = Languages.InterfaceLanguage == "nl"
-                ? null
-                : Content.Feedback.Explain(_chosen.Error.Value, Languages.InterfaceLanguage, question.Verb, _chosen.Text, question.Correct);
-            <section class="feedback card" aria-live="polite">
-                <p class="verdict"><strong class="bad">@L["Wrong"]</strong> @L["CorrectIs"] <strong class="ok">@question.Correct</strong></p>
-                @if (_showWhy && explanationNl is not null)
-                {
-                    <div class="explanation">
-                        <p lang="@(_translated && explanationTr is not null ? Languages.InterfaceLanguage : "nl")">@(_translated && explanationTr is not null ? explanationTr : explanationNl)</p>
-                        @if (explanationTr is not null)
-                        {
-                            <button type="button" class="btn btn-small" @onclick="() => _translated = !_translated">@(_translated ? L["Dutch"] : L["Translate"])</button>
-                        }
-                        <a href="/uitleg/@link" target="_blank" class="rule-link">@L["ReadRule"]</a>
-                    </div>
-                }
-                <div class="feedback-actions">
-                    @if (!_showWhy)
-                    {
-                        <button type="button" id="why" class="btn" @onclick="() => _showWhy = true">@L["Why"]</button>
-                    }
-                    <button type="button" id="next" class="btn btn-primary" @onclick="Next">@L["Next"]</button>
-                </div>
-            </section>
+            <AnswerFeedback @key="_answerNumber" Question="question" Chosen="_chosen" Points="_lastPoints" Bonus="_lastBonus"
+                            AutoNextMs="@(_autoNext ? Timing.Value.AutoNextDelayMs : null)" OnNext="Next" />
         }
 
         <ReportMistake ItemId="@question.Sentence.Id" />
@@ -120,37 +62,11 @@ else
     }
     else
     {
-        var correctCount = _answers.Count(a => a.Chosen.IsCorrect);
-        <section class="card summary" role="status">
-            <h2>@L["Series_Result", correctCount, _questions.Count]</h2>
-            <p class="summary-points">@L["Points_Plus", _seriesPoints]</p>
-            @if (_answers.Any(a => !a.Chosen.IsCorrect))
-            {
-                <h3>@L["Mistakes"]</h3>
-                <ul class="mistake-list" lang="nl">
-                    @foreach (var (question, chosen) in _answers.Where(a => !a.Chosen.IsCorrect))
-                    {
-                        <li>
-                            <span class="mistake-sentence">@SentenceWith(question, question.Correct)</span>
-                            <span class="mistake-forms"><s class="bad">@chosen.Text</s> → <strong class="ok">@question.Correct</strong></span>
-                        </li>
-                    }
-                </ul>
-            }
-            else
-            {
-                <p>@L["NoMistakes"]</p>
-            }
-            <div class="summary-actions">
-                <button type="button" id="again" class="btn btn-primary" @onclick="Restart">@L["Again"]</button>
-                <a id="other-theme" class="btn" href="/oefenen?mode=kiezen">@L["OtherTheme"]</a>
-            </div>
-        </section>
+        <KiezenSummary Answers="_answers" QuestionCount="_questions.Count" Points="_seriesPoints" OnAgain="NewRound" />
     }
 }
 
 @code {
-    public const int AutoNextDelayMs = 1500;
     private const string AutoNextKey = "werkwoorden.kiezen.autoNext";
 
     private IReadOnlyList<KiezenQuestion>? _questions;
@@ -159,21 +75,12 @@ else
     private int _seriesPoints;
     private int _lastPoints;
     private bool _lastBonus;
-    private bool _showWhy;
-    private bool _translated;
     private bool _autoNext = true;
     private readonly List<(KiezenQuestion Question, AnswerOption Chosen)> _answers = [];
     private int _answerNumber;
     private bool _disposed;
     private DotNetObjectReference<Kiezen>? _self;
     private IJSObjectReference? _keys;
-
-    /// <summary>The correct answer of the current question (for tests and screen readers).</summary>
-    public string? CurrentCorrect => _questions is not null && _index < _questions.Count ? _questions[_index].Correct : null;
-
-    /// <summary>Set by tests to skip the 1.5 s wait.</summary>
-    [Parameter]
-    public int? AutoNextDelayOverride { get; set; }
 
     protected override async Task OnFirstRenderAsync()
     {
@@ -258,7 +165,7 @@ else
     {
         try
         {
-            await Task.Delay(AutoNextDelayOverride ?? AutoNextDelayMs);
+            await Task.Delay(Timing.Value.AutoNextDelayMs);
             if (_disposed)
             {
                 return;
@@ -286,12 +193,7 @@ else
         return Task.CompletedTask;
     }
 
-    private void ResetAnswer()
-    {
-        _chosen = null;
-        _showWhy = false;
-        _translated = false;
-    }
+    private void ResetAnswer() => _chosen = null;
 
     private async Task ToggleAutoNext(ChangeEventArgs e)
     {
@@ -299,11 +201,6 @@ else
 
         await Storage.SetAsync(AutoNextKey, _autoNext ? "1" : "0");
     }
-
-    private void Restart() => NewRound();
-
-    private static string SentenceWith(KiezenQuestion question, string answer) =>
-        string.Concat(question.Sentence.Segments.Select(s => s.IsField ? answer : s.Text));
 
     private string OptionClass(AnswerOption option) =>
         _chosen is null ? ""

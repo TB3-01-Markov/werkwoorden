@@ -1,0 +1,42 @@
+@using Werkwoorden.Domain.Exercises
+@* End of a Kiezen series: score, points and every mistake with the correct form in its sentence. *@
+
+<section class="card summary" role="status">
+    <h2>@L["Series_Result", Answers.Count(a => a.Chosen.IsCorrect), QuestionCount]</h2>
+    <p class="summary-points">@L["Points_Plus", Points]</p>
+    @if (Answers.Any(a => !a.Chosen.IsCorrect))
+    {
+        <h3>@L["Mistakes"]</h3>
+        <ul class="mistake-list" lang="nl">
+            @foreach (var (question, chosen) in Answers.Where(a => !a.Chosen.IsCorrect))
+            {
+                <li>
+                    <span class="mistake-sentence">@string.Concat(question.Sentence.Segments.Select(s => s.IsField ? question.Correct : s.Text))</span>
+                    <span class="mistake-forms"><s class="bad">@chosen.Text</s> → <strong class="ok">@question.Correct</strong></span>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>@L["NoMistakes"]</p>
+    }
+    <div class="summary-actions">
+        <button type="button" id="again" class="btn btn-primary" @onclick="OnAgain">@L["Again"]</button>
+        <a id="other-theme" class="btn" href="/oefenen?mode=kiezen">@L["OtherTheme"]</a>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<(KiezenQuestion Question, AnswerOption Chosen)> Answers { get; set; } = [];
+
+    [Parameter]
+    public int QuestionCount { get; set; }
+
+    [Parameter]
+    public int Points { get; set; }
+
+    [Parameter]
+    public EventCallback OnAgain { get; set; }
+}

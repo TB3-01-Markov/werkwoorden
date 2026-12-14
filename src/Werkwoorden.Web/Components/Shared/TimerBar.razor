@@ -1,0 +1,10 @@
+@* A bar that fills in DurationMs; the parent re-creates it (@key) for every new countdown. *@
+
+<div class="timer" aria-hidden="true">
+    <div style="animation-duration: @(DurationMs)ms"></div>
+</div>
+
+@code {
+    [Parameter]
+    public int DurationMs { get; set; } = 1500;
+}

@@ -62,8 +62,8 @@ public class InvullenTests : BunitContext
         Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/invullen?thema=dagritme");
         var cut = Render<Invullen>();
 
-        Assert.Contains("stond", cut.Instance.AnswersFor(0));
-        Assert.Contains("op", cut.Instance.AnswersFor(1));
+        Assert.Contains("stond", TestServices.TextAnswers("dagritme", 0));
+        Assert.Contains("op", TestServices.TextAnswers("dagritme", 1));
     }
 }
 
@@ -89,7 +89,7 @@ public class InvullenCheckTests : BunitContext
     {
         var cut = Render<Invullen>();
         var count = cut.FindAll(".gap-input").Count;
-        Fill(cut, count, f => f == 1 ? "gekookd" : cut.Instance.AnswersFor(f)[0]);
+        Fill(cut, count, f => f == 1 ? "gekookd" : TestServices.TextAnswers("eten", f)[0]);
 
         cut.Find("#check").Click();
 
@@ -105,7 +105,7 @@ public class InvullenCheckTests : BunitContext
     {
         var cut = Render<Invullen>();
         var count = cut.FindAll(".gap-input").Count;
-        Fill(cut, count, f => cut.Instance.AnswersFor(f)[0].ToUpperInvariant() + "  ");
+        Fill(cut, count, f => TestServices.TextAnswers("eten", f)[0].ToUpperInvariant() + "  ");
 
         cut.Find("#check").Click();
 

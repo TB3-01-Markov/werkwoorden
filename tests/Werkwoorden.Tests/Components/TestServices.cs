@@ -1,5 +1,6 @@
 using Bunit;
 using Werkwoorden.Content;
+using Werkwoorden.Domain.Exercises;
 using Werkwoorden.Domain.Progress;
 using Werkwoorden.Domain.Reports;
 using Werkwoorden.Web.Progress;
@@ -44,7 +45,30 @@ internal sealed class InMemoryReportStore : IContentReportStore
 
 internal static class TestServices
 {
-    private static readonly ContentStore Store = ContentStore.Load();
+    public static readonly ContentStore Store = ContentStore.Load();
+
+    /// <summary>Exercise timing for this test (can be changed after services were built).</summary>
+    public static ExerciseOptions Timing(this BunitContext context) =>
+        context.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ExerciseOptions>>().Value;
+
+    /// <summary>The Kiezen series a page with this URL builds (same seed → same questions).</summary>
+    public static IReadOnlyList<KiezenQuestion> KiezenSeries(string uri)
+    {
+        var request = VerbSetRequest.Parse(QueryReader.From(uri));
+        var set = VerbSetPicker.Pick(Store.Verbs, request);
+        return KiezenGenerator.Generate(set.Verbs, Store.Sentences, new Random(request.Seed!.Value));
+    }
+
+    /// <summary>Correct answer of the question the page shows now ("3 / 10 …").</summary>
+    public static string CorrectNow(this IRenderedComponent<Werkwoorden.Web.Components.Pages.Kiezen> cut, IReadOnlyList<KiezenQuestion> series)
+    {
+        var count = cut.Find(".exercise-count").TextContent.Trim();
+        return series[int.Parse(count[..count.IndexOf(' ', StringComparison.Ordinal)], System.Globalization.CultureInfo.InvariantCulture) - 1].Correct;
+    }
+
+    /// <summary>Accepted answers of a field in the (only) text of a theme.</summary>
+    public static IReadOnlyList<string> TextAnswers(string theme, int field) =>
+        Store.Texts.Single(t => t.Theme == theme).AnswersOf(field);
 
     /// <summary>Registers everything the pages need; returns the in-memory progress store.</summary>
     public static InMemoryProgressStore AddWerkwoorden(this BunitContext context, string? uri = null)
@@ -57,6 +81,7 @@ internal static class TestServices
         context.Services.AddSingleton(TimeProvider.System);
         context.Services.AddSingleton<IProgressStore>(progress);
         context.Services.AddScoped<ProgressService>();
+        context.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new ExerciseOptions()));
         context.Services.AddSingleton<IContentReportStore>(new InMemoryReportStore());
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         if (uri is not null)

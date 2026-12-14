@@ -1,0 +1,74 @@
+@using Werkwoorden.Content
+@using Werkwoorden.Domain.Exercises
+@using Werkwoorden.Domain.Scoring
+@using Werkwoorden.Web.Services
+@inject ContentStore Content
+@inject LanguageSettings Languages
+@* Verdict after a Kiezen answer. A wrong answer offers "Why?": the exact mistake in simple Dutch
+   (with a translation) and a link to the rule that was broken. "Why?" costs no points. *@
+
+@if (Chosen.IsCorrect)
+{
+    <section class="feedback card" aria-live="polite">
+        <p class="verdict ok"><strong>@L["Correct_Points", Points]</strong>@(Bonus ? L["Bonus", ScoreRules.StreakBonus, ScoreRules.StreakLength] : "")</p>
+        @if (AutoNextMs is int delay)
+        {
+            <TimerBar DurationMs="delay" />
+            <p class="muted small">@L["NextIn"]</p>
+        }
+        <button type="button" class="btn btn-primary" @onclick="OnNext">@L["Next"]</button>
+    </section>
+}
+else
+{
+    var explanationNl = Content.Feedback.Explain(Chosen.Error!.Value, "nl", Question.Verb, Chosen.Text, Question.Correct);
+    var explanationTr = Languages.InterfaceLanguage == "nl"
+        ? null
+        : Content.Feedback.Explain(Chosen.Error.Value, Languages.InterfaceLanguage, Question.Verb, Chosen.Text, Question.Correct);
+    var showTranslation = _translated && explanationTr is not null;
+    <section class="feedback card" aria-live="polite">
+        <p class="verdict"><strong class="bad">@L["Wrong"]</strong> @L["CorrectIs"] <strong class="ok">@Question.Correct</strong></p>
+        @if (_showWhy && explanationNl is not null)
+        {
+            <div class="explanation">
+                <p lang="@(showTranslation ? Languages.InterfaceLanguage : "nl")">@(showTranslation ? explanationTr : explanationNl)</p>
+                @if (explanationTr is not null)
+                {
+                    <button type="button" class="btn btn-small" @onclick="() => _translated = !_translated">@(_translated ? L["Dutch"] : L["Translate"])</button>
+                }
+                <a href="/uitleg/@DistractorBuilder.RuleLink(Chosen.Error.Value, Question.Verb)" target="_blank" class="rule-link">@L["ReadRule"]</a>
+            </div>
+        }
+        <div class="feedback-actions">
+            @if (!_showWhy)
+            {
+                <button type="button" id="why" class="btn" @onclick="() => _showWhy = true">@L["Why"]</button>
+            }
+            <button type="button" id="next" class="btn btn-primary" @onclick="OnNext">@L["Next"]</button>
+        </div>
+    </section>
+}
+
+@code {
+    private bool _showWhy;
+    private bool _translated;
+
+    [Parameter, EditorRequired]
+    public KiezenQuestion Question { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public AnswerOption Chosen { get; set; } = default!;
+
+    [Parameter]
+    public int Points { get; set; }
+
+    [Parameter]
+    public bool Bonus { get; set; }
+
+    /// <summary>Delay of the auto-next timer, or null when auto-next is off.</summary>
+    [Parameter]
+    public int? AutoNextMs { get; set; }
+
+    [Parameter]
+    public EventCallback OnNext { get; set; }
+}

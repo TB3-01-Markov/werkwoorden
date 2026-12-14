@@ -1,4 +1,5 @@
 using Bunit;
+using Werkwoorden.Domain.Exercises;
 using Werkwoorden.Web.Components.Pages;
 
 namespace Werkwoorden.Tests.Components;
@@ -15,7 +16,9 @@ public class KiezenTests : BunitContext
     private static AngleSharp.Dom.IElement Option(IRenderedComponent<Kiezen> cut, bool correct, string answer) =>
         cut.FindAll(".option").First(o => (o.TextContent.Contains(answer) && o.TextContent.Replace(answer, "").Trim().Length <= 1) == correct);
 
-    private static string CorrectAnswer(IRenderedComponent<Kiezen> cut) => cut.Instance.CurrentCorrect!;
+    private static readonly IReadOnlyList<KiezenQuestion> Series = TestServices.KiezenSeries("/kiezen?thema=beweging&seed=11");
+
+    private static string CorrectAnswer(IRenderedComponent<Kiezen> cut) => cut.CorrectNow(Series);
 
     [Fact]
     public void Shows_a_sentence_with_a_gap_and_four_options()
@@ -30,7 +33,8 @@ public class KiezenTests : BunitContext
     [Fact]
     public void Correct_answer_is_green_with_a_point_and_a_timer()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        this.Timing().AutoNextDelayMs = 60_000;
+        var cut = Render<Kiezen>();
 
         Option(cut, true, CorrectAnswer(cut)).Click();
 
@@ -44,7 +48,8 @@ public class KiezenTests : BunitContext
     [Fact]
     public void Correct_answer_moves_on_automatically()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 10));
+        this.Timing().AutoNextDelayMs = 10;
+        var cut = Render<Kiezen>();
 
         Option(cut, true, CorrectAnswer(cut)).Click();
 
@@ -54,7 +59,8 @@ public class KiezenTests : BunitContext
     [Fact]
     public void Wrong_answer_shows_the_correct_one_and_waits_for_next()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 10));
+        this.Timing().AutoNextDelayMs = 10;
+        var cut = Render<Kiezen>();
         var correct = CorrectAnswer(cut);
 
         cut.FindAll(".option").First(o => !o.TextContent.Contains(correct)).Click();
@@ -88,7 +94,8 @@ public class KiezenTests : BunitContext
     [Fact]
     public void Keys_1_to_4_choose_and_enter_goes_on()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        this.Timing().AutoNextDelayMs = 60_000;
+        var cut = Render<Kiezen>();
 
         cut.InvokeAsync(() => cut.Instance.OnKey("2"));
         Assert.NotEmpty(cut.FindAll(".feedback"));
@@ -100,7 +107,8 @@ public class KiezenTests : BunitContext
     [Fact]
     public void Auto_next_can_be_switched_off()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 10));
+        this.Timing().AutoNextDelayMs = 10;
+        var cut = Render<Kiezen>();
         cut.Find("#auto-next").Change(false);
 
         Option(cut, true, CorrectAnswer(cut)).Click();
@@ -113,7 +121,8 @@ public class KiezenTests : BunitContext
     [Fact]
     public void Series_is_ten_questions()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        this.Timing().AutoNextDelayMs = 60_000;
+        var cut = Render<Kiezen>();
 
         for (var i = 0; i < 10; i++)
         {
@@ -127,6 +136,8 @@ public class KiezenTests : BunitContext
 
 public class KiezenSummaryTests : BunitContext
 {
+    private static readonly IReadOnlyList<KiezenQuestion> Series = TestServices.KiezenSeries("/kiezen?thema=beweging&seed=11");
+
     public KiezenSummaryTests()
     {
         this.AddWerkwoorden("/kiezen?thema=beweging&seed=11");
@@ -135,12 +146,13 @@ public class KiezenSummaryTests : BunitContext
     [Fact]
     public void Summary_shows_score_points_and_mistakes_with_correct_answers()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        this.Timing().AutoNextDelayMs = 60_000;
+        var cut = Render<Kiezen>();
         var wrong = new List<string>();
 
         for (var i = 0; i < 10; i++)
         {
-            var correct = cut.Instance.CurrentCorrect!;
+            var correct = cut.CorrectNow(Series);
             if (i < 3)
             {
                 cut.FindAll(".option").First(o => !o.TextContent.Contains(correct)).Click();
@@ -165,7 +177,8 @@ public class KiezenSummaryTests : BunitContext
     [Fact]
     public void Again_starts_a_new_series()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        this.Timing().AutoNextDelayMs = 60_000;
+        var cut = Render<Kiezen>();
         for (var i = 0; i < 10; i++)
         {
             cut.FindAll(".option")[0].Click();
@@ -180,6 +193,8 @@ public class KiezenSummaryTests : BunitContext
 
 public class KiezenDisposeTests : BunitContext
 {
+    private static readonly IReadOnlyList<KiezenQuestion> Series = TestServices.KiezenSeries("/kiezen?thema=beweging&seed=11");
+
     public KiezenDisposeTests()
     {
         this.AddWerkwoorden("/kiezen?thema=beweging&seed=11");
@@ -188,8 +203,9 @@ public class KiezenDisposeTests : BunitContext
     [Fact]
     public async Task Leaving_the_page_during_auto_next_does_not_throw()
     {
-        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 30));
-        cut.FindAll(".option").First(o => o.TextContent[1..] == cut.Instance.CurrentCorrect).Click();
+        this.Timing().AutoNextDelayMs = 30;
+        var cut = Render<Kiezen>();
+        cut.FindAll(".option").First(o => o.TextContent[1..] == cut.CorrectNow(Series)).Click();
 
         var unobserved = new List<Exception>();
         EventHandler<UnobservedTaskExceptionEventArgs> handler = (_, e) => unobserved.Add(e.Exception);

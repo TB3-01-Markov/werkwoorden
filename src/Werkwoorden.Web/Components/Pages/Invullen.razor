@@ -160,9 +160,6 @@ else
         _sessionPoints += _earned;
     }
 
-    /// <summary>Accepted answers of a field in the current text (used by tests).</summary>
-    public IReadOnlyList<string> AnswersFor(int field) => _texts![_textIndex].AnswersOf(field);
-
     private void Hint(TextGap gap)
     {
         foreach (var field in gap.Fields)
