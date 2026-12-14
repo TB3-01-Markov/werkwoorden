@@ -42,6 +42,42 @@ public class BrowserProgressStoreTests
         new(storage, Microsoft.Extensions.Logging.Abstractions.NullLogger<BrowserProgressStore>.Instance);
 
     [Fact]
+    public async Task Two_tabs_do_not_overwrite_each_other()
+    {
+        var storage = new FakeBrowserStorage();   // one localStorage, two circuits
+        var tabA = new ProgressService(Store(storage), TimeProvider.System);
+        var tabB = new ProgressService(Store(storage), TimeProvider.System);
+        await tabA.EnsureLoadedAsync();
+        await tabB.EnsureLoadedAsync();
+
+        await tabA.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
+        await tabA.RecordAnswerAsync("gaan", Modes.Kiezen, "s-2", correct: false, basePoints: 1);
+        await tabB.RecordAnswerAsync("zijn", Modes.Invullen, "t#0", correct: true, basePoints: 2);
+        await tabA.RecordAnswerAsync("lopen", Modes.Kiezen, "s-3", correct: true, basePoints: 1);
+
+        var fresh = new ProgressService(Store(storage), TimeProvider.System);
+        await fresh.EnsureLoadedAsync();
+        Assert.Equal(4, fresh.Snapshot.Points);
+        Assert.Equal(["gaan", "lopen", "zijn"], fresh.Snapshot.Verbs.Keys.Order());
+        Assert.Equal(["gaan"], fresh.Snapshot.Mistakes.Select(m => m.VerbId));
+    }
+
+    [Fact]
+    public async Task A_reset_in_another_tab_is_respected()
+    {
+        var storage = new FakeBrowserStorage();
+        var tabA = new ProgressService(Store(storage), TimeProvider.System);
+        var tabB = new ProgressService(Store(storage), TimeProvider.System);
+        await tabA.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 5);
+        await tabB.EnsureLoadedAsync();
+
+        await tabA.ResetAsync();
+        await tabB.RecordAnswerAsync("gaan", Modes.Kiezen, "s-2", correct: true, basePoints: 1);
+
+        Assert.Equal(1, tabB.Snapshot.Points);
+    }
+
+    [Fact]
     public async Task Unreadable_progress_is_never_overwritten()
     {
         var storage = new FakeBrowserStorage { FailReads = true };
@@ -260,7 +296,8 @@ public class ProgressLoadRaceTests
         await Task.WhenAll(header, answer);
         await service.EnsureLoadedAsync();
 
-        Assert.Equal(1, store.Loads);
+        // One shared load for page and header, plus the re-read before saving (other tabs).
+        Assert.Equal(2, store.Loads);
         Assert.Equal(11, service.Snapshot.Points);
         Assert.Equal(11, store.Saved!.Points);
     }

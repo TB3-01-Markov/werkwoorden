@@ -52,7 +52,8 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 
 | Step | What | PR | Tests |
 |------|------|----|-------|
-| F1 | B-01 large progress broke the connection; B-04 deep normalize of stored progress | (this PR) | 237 |
+| F1 | B-01 large progress broke the connection; B-04 deep normalize of stored progress | #36 | 237 |
+| F2 | B-02 two open tabs overwrote each other's progress | (this PR) | 243 |
 
 ## Next
 
