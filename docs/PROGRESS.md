@@ -7,8 +7,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | Scaffold: solution, projects, tests, CI | done | chore/scaffold |
 | US-01 Verb table | done | feature/us-01-verb-table |
 | US-02 Search by any form | done | feature/us-02-search |
-| US-03 Reference filters | next | |
-| US-04 Verb page | todo | |
+| US-03 Reference filters | done | feature/us-03-filters |
+| US-04 Verb page | next | |
 | US-05 Theory | todo | |
 | US-06 Choose a theme | todo | |
 | US-07 Random set | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-03: filters (theme, type, hebben/zijn, separable, level, top-N) in the URL and a "Learn this set" button.
+US-04: verb page /werkwoorden/{infinitive} with icon, forms, translation, example and themes; 404 with search.
