@@ -1,5 +1,3 @@
-using Werkwoorden.Domain.Exercises;
-using Werkwoorden.Domain.Grammar;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Content.Dto;
@@ -14,6 +12,7 @@ internal sealed class VerbDto
     public List<string>? Auxiliary { get; set; }
     public string? Type { get; set; }
     public string? SeparablePrefix { get; set; }
+    public string? Prefix { get; set; }
     public bool Reflexive { get; set; }
     public int FrequencyRank { get; set; }
     public string? Level { get; set; }
@@ -33,6 +32,7 @@ internal sealed class VerbDto
             Auxiliaries = (Auxiliary ?? []).Select(a => ContentLoader.ParseEnum<Auxiliary>(a, id, "auxiliary")).ToList(),
             Type = ContentLoader.ParseEnum<VerbType>(Type, id, "type"),
             SeparablePrefix = string.IsNullOrWhiteSpace(SeparablePrefix) ? null : SeparablePrefix,
+            InseparablePrefix = string.IsNullOrWhiteSpace(Prefix) ? null : Prefix,
             Reflexive = Reflexive,
             FrequencyRank = FrequencyRank,
             Level = ContentLoader.ParseEnum<Level>(Level, id, "level"),

@@ -56,7 +56,8 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 | F2 | B-02 two open tabs overwrote each other's progress | #37 | 243 |
 | F3 | B-03 double clicks, B-07 seed in the address, B-10 keys with modifiers, B-13 small fixes | #38 | 247 |
 | F4 | B-06 content checked at startup and /healthz, B-11 duplicate ids, B-12 strict enum names, S-01 safe theory Markdown | #39 | 268 |
-| F5 | B-05 control characters in return addresses, S-02…S-08 hosting and security | (this PR) | 277 |
+| F5 | B-05 control characters in return addresses, S-02…S-08 hosting and security | #40 | 277 |
+| F6 | B-08 realistic regularized forms, B-09 auxiliary distractors for verbs with hebben and zijn | (this PR) | 292 |
 
 ## Next
 

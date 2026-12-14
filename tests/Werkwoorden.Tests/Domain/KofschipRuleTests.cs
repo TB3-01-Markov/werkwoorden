@@ -19,25 +19,45 @@ public class KofschipRuleTests
     }
 
     [Theory]
-    [InlineData("werken", "werkte", "gewerkt")]
-    [InlineData("wonen", "woonde", "gewoond")]
-    [InlineData("verhuizen", "verhuisde", "verhuisd")]
-    [InlineData("leven", "leefde", "geleefd")]
-    [InlineData("zetten", "zette", "gezet")]
-    [InlineData("praten", "praatte", "gepraat")]
-    [InlineData("betalen", "betaalde", "betaald")]
-    [InlineData("bellen", "belde", "gebeld")]
-    [InlineData("geloven", "geloofde", "geloofd")]
-    [InlineData("wandelen", "wandelde", "gewandeld")]
-    [InlineData("eindigen", "eindigde", "geëindigd")]
-    public void Builds_regular_forms(string infinitive, string past, string participle)
+    [InlineData("werken", null, "werkte", "gewerkt")]
+    [InlineData("wonen", null, "woonde", "gewoond")]
+    [InlineData("verhuizen", "ver", "verhuisde", "verhuisd")]
+    [InlineData("leven", null, "leefde", "geleefd")]
+    [InlineData("zetten", null, "zette", "gezet")]
+    [InlineData("praten", null, "praatte", "gepraat")]
+    [InlineData("betalen", "be", "betaalde", "betaald")]
+    [InlineData("bellen", null, "belde", "gebeld")]
+    [InlineData("geloven", "ge", "geloofde", "geloofd")]
+    [InlineData("wandelen", null, "wandelde", "gewandeld")]
+    [InlineData("eindigen", null, "eindigde", "geëindigd")]
+    public void Builds_regular_forms(string infinitive, string? prefix, string past, string participle)
     {
-        var verb = TestVerbs.Werken with { Id = infinitive };
+        var verb = TestVerbs.Werken with { Id = infinitive, InseparablePrefix = prefix };
 
         var forms = KofschipRule.RegularForms(verb);
 
         Assert.Equal(past, forms.Singular);
         Assert.Equal(past + "n", forms.Plural);
+        Assert.Equal(participle, forms.Participle);
+    }
+
+    /// <summary>Review B-08: typical mistakes a learner could really write, not nonsense forms.</summary>
+    [Theory]
+    [InlineData("gaan", null, "gade", "gegaad")]
+    [InlineData("doen", null, "doede", "gedoed")]
+    [InlineData("zien", null, "ziede", "gezied")]
+    [InlineData("komen", null, "komde", "gekomd")]
+    [InlineData("geven", null, "geefde", "gegeefd")]
+    [InlineData("vergeten", "ver", "vergeette", "vergeet")]
+    [InlineData("bewegen", "be", "beweegde", "beweegd")]
+    [InlineData("ontslaan", "ont", "ontslade", "ontslaad")]
+    public void Regularized_strong_verbs_look_like_real_mistakes(string infinitive, string? prefix, string past, string participle)
+    {
+        var verb = TestVerbs.Lopen with { Id = infinitive, InseparablePrefix = prefix };
+
+        var forms = KofschipRule.RegularForms(verb);
+
+        Assert.Equal(past, forms.Singular);
         Assert.Equal(participle, forms.Participle);
     }
 
