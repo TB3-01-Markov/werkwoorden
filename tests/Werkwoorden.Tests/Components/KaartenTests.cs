@@ -235,3 +235,29 @@ public class KaartenPictureTests : BunitContext
         return Path.Combine(dir!.FullName, "src", "Werkwoorden.Web", "wwwroot", "icons");
     }
 }
+
+public class ExercisePageSetTests : BunitContext
+{
+    public ExercisePageSetTests()
+    {
+        this.AddWerkwoorden("/kaarten");
+    }
+
+    [Fact]
+    public void Without_a_set_in_the_url_the_remembered_set_is_used()
+    {
+        JSInterop.Setup<string?>("localStorage.getItem", BrowserStorage.LastSetKey).SetResult("thema=dagritme");
+
+        var cut = Render<Kaarten>();
+
+        cut.WaitForAssertion(() => Assert.Equal(8, cut.FindAll(".verb-card").Count));
+    }
+
+    [Fact]
+    public void Without_any_set_the_default_theme_is_used()
+    {
+        var cut = Render<Invullen>();
+
+        cut.WaitForAssertion(() => Assert.Contains("Een drukke week", cut.Find(".page-intro p").TextContent));
+    }
+}

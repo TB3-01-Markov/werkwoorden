@@ -1,13 +1,11 @@
 @page "/invullen"
 @rendermode InteractiveServer
+@inherits ExercisePage
 @using Werkwoorden.Content
 @using Werkwoorden.Domain.Exercises
 @using Werkwoorden.Domain.Progress
 @using Werkwoorden.Web.Progress
 @using Werkwoorden.Web.Services
-@inject ContentStore Content
-@inject BrowserStorage Storage
-@inject NavigationManager Navigation
 @inject ProgressService Progress
 
 <PageTitle>Invullen — Werkwoorden</PageTitle>
@@ -30,7 +28,7 @@ else
         <p>@L["Invullen_TextOf", _textIndex + 1, _texts.Count, text.Title]</p>
     </div>
 
-    <VerbSetBar Request="_request" Count="_setSize" Mode="invullen" />
+    <VerbSetBar Request="Request" Count="Set.Verbs.Count" Mode="invullen" />
 
     <p class="muted small">@L["Invullen_Instruction"]</p>
 
@@ -117,7 +115,7 @@ else
             <section class="card summary">
                 <h2>@L["AllTextsDone", _sessionPoints]</h2>
                 <div class="summary-actions">
-                    <button type="button" id="again" class="btn btn-primary" @onclick="() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) })">@L["Again"]</button>
+                    <button type="button" id="again" class="btn btn-primary" @onclick="NewRound">@L["Again"]</button>
                     <a class="btn" href="/oefenen?mode=invullen">@L["OtherTheme"]</a>
                 </div>
             </section>
@@ -126,40 +124,17 @@ else
 }
 
 @code {
-    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
     private IReadOnlyList<InvullenText>? _texts;
     private int _textIndex;
-    private int _setSize;
     private string[] _values = [];
     private bool[] _hinted = [];
     private TextResult? _result;
     private int _earned;
     private int _sessionPoints;
 
-    protected override void OnInitialized()
+    protected override void OnSetLoaded()
     {
-        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
-        if (!fromUrl.IsEmpty)
-        {
-            Load(fromUrl);
-        }
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender && _texts is null)
-        {
-            Load(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
-            StateHasChanged();
-        }
-    }
-
-    private void Load(VerbSetRequest request)
-    {
-        _request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
-        var set = VerbSetPicker.Pick(Content.Verbs, _request);
-        _setSize = set.Verbs.Count;
-        _texts = InvullenPicker.Pick(Content.Texts, _request, set.Verbs, new Random(_request.Seed!.Value));
+        _texts = InvullenPicker.Pick(Content.Texts, Request, Set.Verbs, new Random(Request.Seed!.Value));
         _sessionPoints = 0;
         StartText(0);
     }

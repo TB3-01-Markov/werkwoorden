@@ -1,5 +1,6 @@
 @page "/kiezen"
 @rendermode InteractiveServer
+@inherits ExercisePage
 @implements IAsyncDisposable
 @using Werkwoorden.Content
 @using Werkwoorden.Domain.Exercises
@@ -7,11 +8,8 @@
 @using Werkwoorden.Domain.Scoring
 @using Werkwoorden.Web.Progress
 @using Werkwoorden.Web.Services
-@inject ContentStore Content
 @inject LanguageSettings Languages
-@inject BrowserStorage Storage
 @inject ProgressService Progress
-@inject NavigationManager Navigation
 @inject IJSRuntime JS
 
 <PageTitle>Kiezen — Werkwoorden</PageTitle>
@@ -32,7 +30,7 @@ else
         <div style="width: @(_questions.Count == 0 ? 0 : _index * 100 / _questions.Count)%"></div>
     </div>
 
-    <VerbSetBar Request="_request" Count="_setSize" Mode="kiezen" />
+    <VerbSetBar Request="Request" Count="Set.Verbs.Count" Mode="kiezen" />
 
     @if (_index < _questions.Count)
     {
@@ -155,9 +153,7 @@ else
     public const int AutoNextDelayMs = 1500;
     private const string AutoNextKey = "werkwoorden.kiezen.autoNext";
 
-    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
     private IReadOnlyList<KiezenQuestion>? _questions;
-    private int _setSize;
     private int _index;
     private AnswerOption? _chosen;
     private int _seriesPoints;
@@ -179,31 +175,11 @@ else
     [Parameter]
     public int? AutoNextDelayOverride { get; set; }
 
-    protected override void OnInitialized()
+    protected override async Task OnFirstRenderAsync()
     {
-        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
-        if (!fromUrl.IsEmpty)
-        {
-            Load(fromUrl);
-        }
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (!firstRender)
-        {
-            return;
-        }
-
-        if (_questions is null)
-        {
-            Load(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
-        }
-
         _autoNext = await Storage.GetAsync(AutoNextKey) != "0";
         await Progress.EnsureLoadedAsync();
         await ListenToKeys();
-        StateHasChanged();
     }
 
     private async Task ListenToKeys()
@@ -243,12 +219,9 @@ else
         StateHasChanged();
     }
 
-    private void Load(VerbSetRequest request)
+    protected override void OnSetLoaded()
     {
-        _request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
-        var set = VerbSetPicker.Pick(Content.Verbs, _request);
-        _setSize = set.Verbs.Count;
-        _questions = KiezenGenerator.Generate(set.Verbs, Content.Sentences, new Random(_request.Seed!.Value));
+        _questions = KiezenGenerator.Generate(Set.Verbs, Content.Sentences, new Random(Request.Seed!.Value));
         _index = 0;
         _seriesPoints = 0;
         _answers.Clear();
@@ -327,7 +300,7 @@ else
         await Storage.SetAsync(AutoNextKey, _autoNext ? "1" : "0");
     }
 
-    private void Restart() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) });
+    private void Restart() => NewRound();
 
     private static string SentenceWith(KiezenQuestion question, string answer) =>
         string.Concat(question.Sentence.Segments.Select(s => s.IsField ? answer : s.Text));
