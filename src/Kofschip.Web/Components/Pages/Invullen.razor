@@ -15,24 +15,24 @@
 @if (_texts is null)
 {
     <h1>Invullen</h1>
-    <p class="muted" role="status">Loading…</p>
+    <p class="muted" role="status">@L["Loading"]</p>
 }
 else if (_texts.Count == 0)
 {
     <h1>Invullen</h1>
-    <p class="card">There are no texts for this set yet. <a href="/oefenen?mode=invullen">Choose another theme</a>.</p>
+    <p class="card">@L["Invullen_NoTexts"] <a href="/oefenen?mode=invullen">@L["ChooseOtherTheme"]</a>.</p>
 }
 else
 {
     var text = _texts[_textIndex];
     <div class="page-intro">
         <h1>Invullen</h1>
-        <p>Text @(_textIndex + 1) of @_texts.Count · @text.Title</p>
+        <p>@L["Invullen_TextOf", _textIndex + 1, _texts.Count, text.Title]</p>
     </div>
 
     <VerbSetBar Request="_request" Count="_setSize" Mode="invullen" />
 
-    <p class="muted small">Fill in the verb in the right form. The infinitive is in brackets.</p>
+    <p class="muted small">@L["Invullen_Instruction"]</p>
 
     <article class="invullen-text card" lang="nl">
         @foreach (var segment in text.Segments)
@@ -45,7 +45,7 @@ else
                 {
                     <GapInput Id="@($"field-{field}")" Value="@_values[field]" ValueChanged="v => _values[field] = v"
                               Placeholder="@(_hinted[field] ? text.AnswersOf(field)[0][..1] + "…" : null)"
-                              Label="@($"{gap.VerbId}, field {field - gap.FirstField + 1} of {gap.FieldCount}")" />
+                              Label="@L["Field_Label", gap.VerbId, field - gap.FirstField + 1, gap.FieldCount]" />
                 }
                 else
                 {
@@ -56,15 +56,15 @@ else
                             <span id="@($"field-{field}")" class="answer ok-answer">@r.Input ✓</span>
                             break;
                         case FieldVerdict.CorrectWithNote:
-                            <span id="@($"field-{field}")" class="answer note-answer" title="Counted: written without the trema">@r.Expected*</span>
+                            <span id="@($"field-{field}")" class="answer note-answer" title="@L["Counted_NoTrema"]">@r.Expected*</span>
                             break;
                         default:
                             <span id="@($"field-{field}")" class="answer-pair">
                                 @if (!string.IsNullOrEmpty(r.Input))
                                 {
-                                    <s class="answer bad-answer"><span class="visually-hidden">wrong: </span>@r.Input</s>
+                                    <s class="answer bad-answer"><span class="visually-hidden">@($"{L["WrongPrefix"]} ")</span>@r.Input</s>
                                 }
-                                <span class="answer ok-answer"><span class="visually-hidden">correct: </span>@r.Expected</span>
+                                <span class="answer ok-answer"><span class="visually-hidden">@($"{L["CorrectPrefix"]} ")</span>@r.Expected</span>
                             </span>
                             break;
                     }
@@ -75,7 +75,7 @@ else
                     <span class="infinitive">(@gap.VerbId)</span>
                     @if (_result is null && !gap.Fields.All(f => _hinted[f]))
                     {
-                        <button type="button" class="hint-btn" tabindex="-1" aria-label="@($"Hint for {gap.VerbId}: first letter, half points")"
+                        <button type="button" class="hint-btn" tabindex="-1" aria-label="@L["Hint_Label", gap.VerbId]"
                                 @onclick="() => Hint(gap)">?</button>
                     }
                 }
@@ -89,34 +89,34 @@ else
 
     @if (_result is null)
     {
-        <p class="muted small">“?” shows the first letter; that field then gives half the points.</p>
-        <button type="button" id="check" class="btn btn-primary" @onclick="Check">Check</button>
+        <p class="muted small">@L["Invullen_HintNote"]</p>
+        <button type="button" id="check" class="btn btn-primary" @onclick="Check">@L["Check"]</button>
     }
     else
     {
         <div class="card result-line" role="status">
-            <span><strong>@_result.CorrectCount of @_result.Fields.Count correct</strong>@(_result.Perfect ? " · no mistakes!" : "")</span>
-            <span class="ok"><strong>+@_earned points</strong></span>
+            <span><strong>@L["Series_Result", _result.CorrectCount, _result.Fields.Count]</strong>@(_result.Perfect ? L["NoMistakesShort"] : "")</span>
+            <span class="ok"><strong>@L["Points_Plus", _earned]</strong></span>
         </div>
         <ul class="legend">
-            <li><span class="swatch ok-swatch"></span>correct — +2 per field</li>
-            <li><span class="swatch bad-swatch"></span>struck through — mistake, the correct form next to it</li>
+            <li><span class="swatch ok-swatch"></span>@L["Legend_Correct"]</li>
+            <li><span class="swatch bad-swatch"></span>@L["Legend_Wrong"]</li>
             @if (_result.Fields.Any(f => f.Verdict == FieldVerdict.CorrectWithNote))
             {
-                <li><span class="swatch note-swatch"></span>* counted: written without the trema</li>
+                <li><span class="swatch note-swatch"></span>@L["Legend_Trema"]</li>
             }
         </ul>
         @if (_textIndex + 1 < _texts.Count)
         {
-            <button type="button" id="next-text" class="btn btn-primary" @onclick="() => StartText(_textIndex + 1)">Next text</button>
+            <button type="button" id="next-text" class="btn btn-primary" @onclick="() => StartText(_textIndex + 1)">@L["NextText"]</button>
         }
         else
         {
             <section class="card summary">
-                <h2>All texts done · +@_sessionPoints points</h2>
+                <h2>@L["AllTextsDone", _sessionPoints]</h2>
                 <div class="summary-actions">
-                    <button type="button" id="again" class="btn btn-primary" @onclick="() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) })">Again</button>
-                    <a class="btn" href="/oefenen?mode=invullen">Other theme</a>
+                    <button type="button" id="again" class="btn btn-primary" @onclick="() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) })">@L["Again"]</button>
+                    <a class="btn" href="/oefenen?mode=invullen">@L["OtherTheme"]</a>
                 </div>
             </section>
         }

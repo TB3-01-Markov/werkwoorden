@@ -1,7 +1,7 @@
 @* "Translate" / "Nederlands" switch. A link, so it works on static pages without JavaScript. *@
 
 <a class="btn btn-small translate-toggle" href="@Href" aria-pressed="@(Translated ? "true" : "false")">
-    @(Translated ? "Nederlands" : "Translate")
+    @(Translated ? L["Dutch"] : L["Translate"])
 </a>
 
 @code {

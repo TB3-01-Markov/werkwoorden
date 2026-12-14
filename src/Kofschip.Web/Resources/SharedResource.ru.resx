@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Again" xml:space="preserve"><value>Ещё раз</value></data>
+  <data name="All" xml:space="preserve"><value>Все</value></data>
+  <data name="AllTextsDone" xml:space="preserve"><value>Все тексты готовы · +{0} очков</value></data>
+  <data name="AllVerbs" xml:space="preserve"><value>Все глаголы</value></data>
+  <data name="AutoNext" xml:space="preserve"><value>Авто-переход после верного ответа</value></data>
+  <data name="Bonus" xml:space="preserve"><value> (бонус +{0} за {1} подряд)</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Card_Next" xml:space="preserve"><value>{0}: {1}. Следующая форма</value></data>
+  <data name="Check" xml:space="preserve"><value>Проверить</value></data>
+  <data name="ChooseOtherTheme" xml:space="preserve"><value>Выбери другую тему</value></data>
+  <data name="Col_Translation" xml:space="preserve"><value>Перевод</value></data>
+  <data name="CorrectIs" xml:space="preserve"><value>Правильно:</value></data>
+  <data name="CorrectPrefix" xml:space="preserve"><value>верно:</value></data>
+  <data name="Correct_Points" xml:space="preserve"><value>Верно! +{0}</value></data>
+  <data name="Counted_NoTrema" xml:space="preserve"><value>Засчитано: написано без трема</value></data>
+  <data name="DidntKnow" xml:space="preserve"><value>Не знал</value></data>
+  <data name="Dutch" xml:space="preserve"><value>Nederlands</value></data>
+  <data name="Error_Reload" xml:space="preserve"><value>Перезагрузить</value></data>
+  <data name="Error_Unhandled" xml:space="preserve"><value>Произошла непредвиденная ошибка.</value></data>
+  <data name="Example" xml:space="preserve"><value>Пример</value></data>
+  <data name="Field_Label" xml:space="preserve"><value>{0}, поле {1} из {2}</value></data>
+  <data name="Filter_AllLevels" xml:space="preserve"><value>Все уровни</value></data>
+  <data name="Filter_AllThemes" xml:space="preserve"><value>Все темы</value></data>
+  <data name="Filter_AllTypes" xml:space="preserve"><value>Все типы</value></data>
+  <data name="Filter_Both" xml:space="preserve"><value>Оба</value></data>
+  <data name="Filter_Clear" xml:space="preserve"><value>Сбросить фильтры</value></data>
+  <data name="Filter_Frequency" xml:space="preserve"><value>Частотность</value></data>
+  <data name="Filter_Level" xml:space="preserve"><value>Уровень</value></data>
+  <data name="Filter_SeparableOnly" xml:space="preserve"><value>Только отделяемые</value></data>
+  <data name="Filter_Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Filter_Top" xml:space="preserve"><value>Топ-{0}</value></data>
+  <data name="Filter_Type" xml:space="preserve"><value>Тип</value></data>
+  <data name="Filters" xml:space="preserve"><value>Фильтры</value></data>
+  <data name="Gap" xml:space="preserve"><value>пропуск</value></data>
+  <data name="Hint_Label" xml:space="preserve"><value>Подсказка для {0}: первая буква, вдвое меньше очков</value></data>
+  <data name="Home_Continue" xml:space="preserve"><value>Продолжить с последним набором</value></data>
+  <data name="Home_Intro" xml:space="preserve"><value>Тренируй нидерландские глаголы: imperfectum, perfectum, plusquamperfectum, неправильные глаголы и выбор hebben или zijn.</value></data>
+  <data name="Home_Modes" xml:space="preserve"><value>Режимы</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>Тренажёр нидерландских глаголов</value></data>
+  <data name="Invullen_HintNote" xml:space="preserve"><value>«?» показывает первую букву; такое поле даёт вдвое меньше очков.</value></data>
+  <data name="Invullen_Instruction" xml:space="preserve"><value>Впиши глагол в нужной форме. Инфинитив — в скобках.</value></data>
+  <data name="Invullen_NoTexts" xml:space="preserve"><value>Для этого набора пока нет текстов.</value></data>
+  <data name="Invullen_TextOf" xml:space="preserve"><value>Текст {0} из {1} · {2}</value></data>
+  <data name="Kaarten_CheckInKiezen" xml:space="preserve"><value>Проверить себя в Kiezen</value></data>
+  <data name="Kaarten_Intro" xml:space="preserve"><value>Нажми на карточку — откроется следующая форма.</value></data>
+  <data name="Kaarten_ShowAll" xml:space="preserve"><value>Показать у всех карточек</value></data>
+  <data name="Kaarten_Summary" xml:space="preserve"><value>Знал {0} из {1}</value></data>
+  <data name="Kaarten_Tally" xml:space="preserve"><value>Знал {0} · Не знал {1}</value></data>
+  <data name="Kiezen_Count" xml:space="preserve"><value>{0} / {1} · очки {2}</value></data>
+  <data name="Kind_Irregular" xml:space="preserve"><value>Неправильный</value></data>
+  <data name="Kind_Mixed" xml:space="preserve"><value>Смешанный</value></data>
+  <data name="Kind_Regular" xml:space="preserve"><value>Правильный</value></data>
+  <data name="Knew" xml:space="preserve"><value>Знал</value></data>
+  <data name="Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="LearnThisSet" xml:space="preserve"><value>Учить этот набор:</value></data>
+  <data name="Legend_Correct" xml:space="preserve"><value>верно — +2 за поле</value></data>
+  <data name="Legend_Trema" xml:space="preserve"><value>* засчитано: написано без трема</value></data>
+  <data name="Legend_Wrong" xml:space="preserve"><value>зачёркнуто — ошибка, рядом правильная форма</value></data>
+  <data name="Level_UpTo" xml:space="preserve"><value>до {0}</value></data>
+  <data name="List_Intro" xml:space="preserve"><value>Все глаголы со всеми формами. Ищи по любой форме или переводу.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="Mastered" xml:space="preserve"><value>освоен</value></data>
+  <data name="Mastered_Title" xml:space="preserve"><value>Освоен: 3 верных ответа подряд в разных упражнениях</value></data>
+  <data name="Mistakes" xml:space="preserve"><value>Ошибки</value></data>
+  <data name="Mode_Invullen_Desc" xml:space="preserve"><value>Впиши глаголы в текст</value></data>
+  <data name="Mode_Kaarten_Desc" xml:space="preserve"><value>Карточки: картинка и все формы</value></data>
+  <data name="Mode_Kiezen_Desc" xml:space="preserve"><value>Выбери правильную форму</value></data>
+  <data name="Mode_List_Desc" xml:space="preserve"><value>Все глаголы и формы</value></data>
+  <data name="Mode_Uitleg_Desc" xml:space="preserve"><value>Короткие правила с примерами</value></data>
+  <data name="Nav_Exercises" xml:space="preserve"><value>Упражнения</value></data>
+  <data name="Nav_Learn" xml:space="preserve"><value>Учить</value></data>
+  <data name="Nav_Main" xml:space="preserve"><value>Разделы</value></data>
+  <data name="Nav_Theory" xml:space="preserve"><value>Теория</value></data>
+  <data name="Nav_Verbs" xml:space="preserve"><value>Глаголы</value></data>
+  <data name="Next" xml:space="preserve"><value>Дальше</value></data>
+  <data name="NextIn" xml:space="preserve"><value>Дальше через 1,5 с</value></data>
+  <data name="NextText" xml:space="preserve"><value>Следующий текст</value></data>
+  <data name="NoMistakes" xml:space="preserve"><value>Ни одной ошибки. Отлично!</value></data>
+  <data name="NoMistakesShort" xml:space="preserve"><value> · без ошибок!</value></data>
+  <data name="NoVerbFound" xml:space="preserve"><value>Ничего не найдено.</value></data>
+  <data name="NoVerbFoundFor" xml:space="preserve"><value>По запросу «{0}» ничего не найдено.</value></data>
+  <data name="NotFound_Text" xml:space="preserve"><value>Такой страницы нет. Ищешь глагол?</value></data>
+  <data name="OtherTheme" xml:space="preserve"><value>Другая тема</value></data>
+  <data name="Points" xml:space="preserve"><value>Очки</value></data>
+  <data name="Points_Aria" xml:space="preserve"><value>Очков: {0}</value></data>
+  <data name="Points_Plus" xml:space="preserve"><value>+{0} очков</value></data>
+  <data name="Progress_Mastered" xml:space="preserve"><value>Освоенные глаголы</value></data>
+  <data name="Progress_Mistakes" xml:space="preserve"><value>Ошибки для повторения</value></data>
+  <data name="Progress_Reset" xml:space="preserve"><value>Сбросить прогресс</value></data>
+  <data name="Progress_ResetConfirm" xml:space="preserve"><value>Удалить все очки, освоенные глаголы и ошибки в этом браузере? Отменить нельзя.</value></data>
+  <data name="Progress_ResetYes" xml:space="preserve"><value>Да, сбросить</value></data>
+  <data name="Progress_StorageNote" xml:space="preserve"><value>Прогресс хранится только в этом браузере. На другом устройстве или в другом браузере всё начнётся с нуля.</value></data>
+  <data name="Progress_Title" xml:space="preserve"><value>Твой прогресс</value></data>
+  <data name="Question_Of" xml:space="preserve"><value>Вопрос {0} из {1}</value></data>
+  <data name="Random_Another" xml:space="preserve"><value>Другой набор</value></data>
+  <data name="Random_Aux" xml:space="preserve"><value>Вспомогательный глагол</value></data>
+  <data name="Random_HowMany" xml:space="preserve"><value>Сколько глаголов</value></data>
+  <data name="Random_IrregularOnly" xml:space="preserve"><value>Только неправильные глаголы</value></data>
+  <data name="Random_TooFew" xml:space="preserve"><value>Под эти фильтры подходит только {0} глаголов. Задания будут быстро повторяться.</value></data>
+  <data name="Random_Verbs" xml:space="preserve"><value>Глаголы в наборе</value></data>
+  <data name="ReadRule" xml:space="preserve"><value>Прочитать правило →</value></data>
+  <data name="Search_Button" xml:space="preserve"><value>Искать</value></data>
+  <data name="Search_Label" xml:space="preserve"><value>Найди глагол по любой форме</value></data>
+  <data name="Series_Result" xml:space="preserve"><value>Верно {0} из {1}</value></data>
+  <data name="Set_Change" xml:space="preserve"><value>Сменить набор</value></data>
+  <data name="Set_Filtered" xml:space="preserve"><value>Набор по фильтрам</value></data>
+  <data name="Set_Random" xml:space="preserve"><value>Случайные · {0}</value></data>
+  <data name="Set_Selection" xml:space="preserve"><value>Твоя подборка</value></data>
+  <data name="Sets_Intro" xml:space="preserve"><value>Выбери тему или случайный набор.</value></data>
+  <data name="Sets_Kind" xml:space="preserve"><value>Тип набора</value></data>
+  <data name="Sets_Title" xml:space="preserve"><value>Что учим?</value></data>
+  <data name="ShowAllVerbs" xml:space="preserve"><value>Показать все глаголы</value></data>
+  <data name="Shuffle" xml:space="preserve"><value>Перемешать карточки</value></data>
+  <data name="Side_Picture" xml:space="preserve"><value>Картинка</value></data>
+  <data name="Start" xml:space="preserve"><value>Начать</value></data>
+  <data name="Tab_Random" xml:space="preserve"><value>Случайные</value></data>
+  <data name="Tab_Themes" xml:space="preserve"><value>Темы</value></data>
+  <data name="Tag_Separable" xml:space="preserve"><value>отделяемый: {0}-</value></data>
+  <data name="Theme_Sub" xml:space="preserve"><value>{0} глаголов · освоено {1} из {0}</value></data>
+  <data name="Themes" xml:space="preserve"><value>Темы</value></data>
+  <data name="Translate" xml:space="preserve"><value>Перевод</value></data>
+  <data name="Uitleg_Intro" xml:space="preserve"><value>Короткие правила с примерами на простом нидерландском.</value></data>
+  <data name="VerbCount" xml:space="preserve"><value>Глаголов: {0}</value></data>
+  <data name="Why" xml:space="preserve"><value>Почему?</value></data>
+  <data name="Wrong" xml:space="preserve"><value>Неверно.</value></data>
+  <data name="WrongPrefix" xml:space="preserve"><value>неверно:</value></data>
+</root>

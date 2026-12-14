@@ -12,6 +12,7 @@ public class UitlegPageTests : BunitContext
 
     public UitlegPageTests()
     {
+        Services.AddLocalization(o => o.ResourcesPath = "Resources");
         Services.AddSingleton(ContentStore.Load());
         Services.AddSingleton(_languages);
     }

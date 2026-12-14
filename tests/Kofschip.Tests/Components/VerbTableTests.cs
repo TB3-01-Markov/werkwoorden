@@ -11,6 +11,7 @@ public class VerbTableTests : BunitContext
 
     public VerbTableTests()
     {
+        Services.AddLocalization(o => o.ResourcesPath = "Resources");
         Services.AddSingleton(_store);
     }
 

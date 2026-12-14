@@ -1,0 +1,23 @@
+@using Kofschip.Web.Services
+@inject LanguageSettings Languages
+@inject NavigationManager Navigation
+@* Plain links in a <details> menu: works on static pages without JavaScript. *@
+
+<details class="lang-switch">
+    <summary aria-label="@($"{L["Language"]}: {LanguageSettings.NativeName(Languages.InterfaceLanguage)}")">@Languages.InterfaceLanguage.ToUpperInvariant()</summary>
+    <ul>
+        @foreach (var language in LanguageSettings.InterfaceLanguages)
+        {
+            <li>
+                <a href="@($"/taal?lang={language}&terug={Uri.EscapeDataString(ReturnPath)}")" lang="@language"
+                   aria-current="@(language == Languages.InterfaceLanguage ? "true" : null)" data-enhance-nav="false">
+                    @LanguageSettings.NativeName(language)
+                </a>
+            </li>
+        }
+    </ul>
+</details>
+
+@code {
+    private string ReturnPath => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+}

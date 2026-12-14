@@ -19,15 +19,15 @@
 @if (_questions is null)
 {
     <h1>Kiezen</h1>
-    <p class="muted" role="status">Loading…</p>
+    <p class="muted" role="status">@L["Loading"]</p>
 }
 else
 {
     <div class="exercise-head">
         <h1>Kiezen</h1>
-        <span class="exercise-count">@(Math.Min(_index + 1, _questions.Count)) / @_questions.Count · @_seriesPoints points</span>
+        <span class="exercise-count">@L["Kiezen_Count", Math.Min(_index + 1, _questions.Count), _questions.Count, _seriesPoints]</span>
     </div>
-    <div class="progress" role="progressbar" aria-label="Question @(Math.Min(_index + 1, _questions.Count)) of @_questions.Count"
+    <div class="progress" role="progressbar" aria-label="@L["Question_Of", Math.Min(_index + 1, _questions.Count), _questions.Count]"
          aria-valuenow="@_index" aria-valuemin="0" aria-valuemax="@_questions.Count">
         <div style="width: @(_questions.Count == 0 ? 0 : _index * 100 / _questions.Count)%"></div>
     </div>
@@ -45,7 +45,7 @@ else
                     {
                         if (_chosen is null)
                         {
-                            <span class="gap" aria-label="gap">&nbsp;</span>
+                            <span class="gap" aria-label="@L["Gap"]">&nbsp;</span>
                         }
                         else
                         {
@@ -74,13 +74,13 @@ else
         @if (_chosen is { IsCorrect: true })
         {
             <section class="feedback card" aria-live="polite">
-                <p class="verdict ok"><strong>Correct! +@_lastPoints</strong>@(_lastBonus ? $" (bonus +{ScoreRules.StreakBonus} for {ScoreRules.StreakLength} in a row)" : "")</p>
+                <p class="verdict ok"><strong>@L["Correct_Points", _lastPoints]</strong>@(_lastBonus ? L["Bonus", ScoreRules.StreakBonus, ScoreRules.StreakLength] : "")</p>
                 @if (_autoNext)
                 {
                     <div class="timer" aria-hidden="true"><div @key="_index"></div></div>
-                    <p class="muted small">Next question in 1.5 s</p>
+                    <p class="muted small">@L["NextIn"]</p>
                 }
-                <button type="button" class="btn btn-primary" @onclick="Next">Next</button>
+                <button type="button" class="btn btn-primary" @onclick="Next">@L["Next"]</button>
             </section>
         }
         else if (_chosen is not null)
@@ -91,42 +91,42 @@ else
                 ? null
                 : Content.Feedback.Explain(_chosen.Error.Value, Languages.InterfaceLanguage, question.Verb, _chosen.Text, question.Correct);
             <section class="feedback card" aria-live="polite">
-                <p class="verdict"><strong class="bad">Wrong.</strong> Correct: <strong class="ok">@question.Correct</strong></p>
+                <p class="verdict"><strong class="bad">@L["Wrong"]</strong> @L["CorrectIs"] <strong class="ok">@question.Correct</strong></p>
                 @if (_showWhy && explanationNl is not null)
                 {
                     <div class="explanation">
                         <p lang="@(_translated && explanationTr is not null ? Languages.InterfaceLanguage : "nl")">@(_translated && explanationTr is not null ? explanationTr : explanationNl)</p>
                         @if (explanationTr is not null)
                         {
-                            <button type="button" class="btn btn-small" @onclick="() => _translated = !_translated">@(_translated ? "Nederlands" : "Translate")</button>
+                            <button type="button" class="btn btn-small" @onclick="() => _translated = !_translated">@(_translated ? L["Dutch"] : L["Translate"])</button>
                         }
-                        <a href="/uitleg/@link" target="_blank" class="rule-link">Read the rule →</a>
+                        <a href="/uitleg/@link" target="_blank" class="rule-link">@L["ReadRule"]</a>
                     </div>
                 }
                 <div class="feedback-actions">
                     @if (!_showWhy)
                     {
-                        <button type="button" id="why" class="btn" @onclick="() => _showWhy = true">Why?</button>
+                        <button type="button" id="why" class="btn" @onclick="() => _showWhy = true">@L["Why"]</button>
                     }
-                    <button type="button" id="next" class="btn btn-primary" @onclick="Next">Next</button>
+                    <button type="button" id="next" class="btn btn-primary" @onclick="Next">@L["Next"]</button>
                 </div>
             </section>
         }
 
         <label class="check">
             <input id="auto-next" type="checkbox" checked="@_autoNext" @onchange="ToggleAutoNext" />
-            Auto-next after a correct answer
+            @L["AutoNext"]
         </label>
     }
     else
     {
         var correctCount = _answers.Count(a => a.Chosen.IsCorrect);
         <section class="card summary" role="status">
-            <h2>@correctCount of @_questions.Count correct</h2>
-            <p class="summary-points">+@_seriesPoints points</p>
+            <h2>@L["Series_Result", correctCount, _questions.Count]</h2>
+            <p class="summary-points">@L["Points_Plus", _seriesPoints]</p>
             @if (_answers.Any(a => !a.Chosen.IsCorrect))
             {
-                <h3>Mistakes</h3>
+                <h3>@L["Mistakes"]</h3>
                 <ul class="mistake-list" lang="nl">
                     @foreach (var (question, chosen) in _answers.Where(a => !a.Chosen.IsCorrect))
                     {
@@ -139,11 +139,11 @@ else
             }
             else
             {
-                <p>No mistakes. Well done!</p>
+                <p>@L["NoMistakes"]</p>
             }
             <div class="summary-actions">
-                <button type="button" id="again" class="btn btn-primary" @onclick="Restart">Again</button>
-                <a id="other-theme" class="btn" href="/oefenen?mode=kiezen">Other theme</a>
+                <button type="button" id="again" class="btn btn-primary" @onclick="Restart">@L["Again"]</button>
+                <a id="other-theme" class="btn" href="/oefenen?mode=kiezen">@L["OtherTheme"]</a>
             </div>
         </section>
     }

@@ -3,24 +3,24 @@
 @using Kofschip.Web.Services
 @inject BrowserStorage Storage
 
-<PageTitle>’t Kofschip — Dutch verb trainer</PageTitle>
+<PageTitle>’t Kofschip — @L["Home_Subtitle"]</PageTitle>
 
 <div class="page-intro">
     <h1>’t Kofschip</h1>
-    <p>Train Dutch verbs: imperfectum, perfectum, plusquamperfectum, irregular verbs and hebben or zijn.</p>
+    <p>@L["Home_Intro"]</p>
 </div>
 
 @if (_lastSet is not null)
 {
-    <a id="continue" class="btn btn-primary continue" href="/kaarten?@_lastSet">Continue with the last set</a>
+    <a id="continue" class="btn btn-primary continue" href="/kaarten?@_lastSet">@L["Home_Continue"]</a>
 }
 
-<nav class="mode-grid" aria-label="Modes">
-    <a class="mode card" href="/oefenen?mode=kaarten"><strong>Kaarten</strong><span>Cards: picture and all forms</span></a>
-    <a class="mode card" href="/oefenen?mode=kiezen"><strong>Kiezen</strong><span>Choose the right form</span></a>
-    <a class="mode card" href="/oefenen?mode=invullen"><strong>Invullen</strong><span>Fill in the verbs in a text</span></a>
-    <a class="mode card" href="/werkwoorden"><strong>Werkwoordenlijst</strong><span>All verbs and forms</span></a>
-    <a class="mode card" href="/uitleg"><strong>Uitleg</strong><span>Short rules with examples</span></a>
+<nav class="mode-grid" aria-label="@L["Home_Modes"]">
+    <a class="mode card" href="/oefenen?mode=kaarten"><strong>Kaarten</strong><span>@L["Mode_Kaarten_Desc"]</span></a>
+    <a class="mode card" href="/oefenen?mode=kiezen"><strong>Kiezen</strong><span>@L["Mode_Kiezen_Desc"]</span></a>
+    <a class="mode card" href="/oefenen?mode=invullen"><strong>Invullen</strong><span>@L["Mode_Invullen_Desc"]</span></a>
+    <a class="mode card" href="/werkwoorden"><strong>Werkwoordenlijst</strong><span>@L["Mode_List_Desc"]</span></a>
+    <a class="mode card" href="/uitleg"><strong>Uitleg</strong><span>@L["Mode_Uitleg_Desc"]</span></a>
 </nav>
 
 <ProgressPanel />

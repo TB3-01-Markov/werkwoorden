@@ -5,15 +5,15 @@
 
 <div class="page-intro">
     <h1>404</h1>
-    <p>This page does not exist. Looking for a verb?</p>
+    <p>@L["NotFound_Text"]</p>
 </div>
 
 <form class="card not-found-search" method="get" action="/werkwoorden" role="search">
-    <label for="nf-search">Search a verb by any form</label>
+    <label for="nf-search">@L["Search_Label"]</label>
     <div class="row">
         <input id="nf-search" name="q" type="search" placeholder="liep, gelopen, to walk …"
                autocomplete="off" autocapitalize="off" spellcheck="false" />
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" class="btn btn-primary">@L["Search_Button"]</button>
     </div>
-    <a href="/werkwoorden">All verbs</a>
+    <a href="/werkwoorden">@L["AllVerbs"]</a>
 </form>

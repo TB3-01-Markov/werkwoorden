@@ -6,9 +6,9 @@
 @* Current set above Kaarten and the exercises, with a link to the set picker. *@
 
 <a class="set-bar btn" href="/oefenen?mode=@Mode&@Request.ToQueryString(includeSeed: false)">
-    <span>@VerbSetDescriber.Describe(Request, Content, Languages.InterfaceLanguage) · @Count</span>
+    <span>@VerbSetDescriber.Describe(Request, Content, Languages.InterfaceLanguage, L) · @Count</span>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-    <span class="visually-hidden">Change the set</span>
+    <span class="visually-hidden">@L["Set_Change"]</span>
 </a>
 
 @code {

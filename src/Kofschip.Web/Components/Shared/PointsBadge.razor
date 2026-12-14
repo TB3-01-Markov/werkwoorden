@@ -3,7 +3,7 @@
 @inject ProgressService Progress
 @* Points in the header. An interactive island in the static layout; it updates when any exercise saves. *@
 
-<span class="points-badge" aria-label="@($"{Progress.Snapshot.Points} points")" title="Points">
+<span class="points-badge" aria-label="@L["Points_Aria", Progress.Snapshot.Points]" title="@L["Points"]">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2c14e"></circle><circle cx="12" cy="12" r="5.5" fill="none" stroke="#b7791f" stroke-width="2"></circle></svg>
     @(Progress.IsLoaded ? Progress.Snapshot.Points.ToString(System.Globalization.CultureInfo.InvariantCulture) : "…")
 </span>

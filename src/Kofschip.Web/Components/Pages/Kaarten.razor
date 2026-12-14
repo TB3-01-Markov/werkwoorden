@@ -14,27 +14,27 @@
 
 <div class="page-intro">
     <h1>Kaarten</h1>
-    <p>Tap a card to see the next form.</p>
+    <p>@L["Kaarten_Intro"]</p>
 </div>
 
 @if (_deck is null)
 {
-    <p class="muted" role="status">Loading…</p>
+    <p class="muted" role="status">@L["Loading"]</p>
 }
 else
 {
     <div class="set-row">
         <VerbSetBar Request="_request" Count="_deck.Cards.Count" Mode="kaarten" />
-        <button type="button" id="shuffle" class="btn icon-btn" aria-label="Shuffle the cards" @onclick="Shuffle">
+        <button type="button" id="shuffle" class="btn icon-btn" aria-label="@L["Shuffle"]" @onclick="Shuffle">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
         </button>
     </div>
 
-    <div class="segmented side-switch" role="group" aria-label="Show on all cards">
+    <div class="segmented side-switch" role="group" aria-label="@L["Kaarten_ShowAll"]">
         @foreach (var side in Enum.GetValues<CardSide>())
         {
             <button type="button" aria-pressed="@(_deck.CommonSide == side ? "true" : "false")" @onclick="() => _deck.ShowAll(side)">
-                @VerbCard.SideLabel(side)
+                @VerbCard.SideLabel(side, L)
             </button>
         }
     </div>
@@ -48,14 +48,14 @@ else
                 @if (card.IsLastSide)
                 {
                     <div class="self-check">
-                        <button type="button" class="knew" @onclick="() => Mark(card, true)">Knew</button>
-                        <button type="button" class="didnt" @onclick="() => Mark(card, false)">Didn't know</button>
+                        <button type="button" class="knew" @onclick="() => Mark(card, true)">@L["Knew"]</button>
+                        <button type="button" class="didnt" @onclick="() => Mark(card, false)">@L["DidntKnow"]</button>
                     </div>
                 }
                 else if (card.Result is not null)
                 {
                     <span class="card-result @(card.Result == SelfCheck.Knew ? "ok" : "bad")">
-                        @(card.Result == SelfCheck.Knew ? "✓ Knew" : "✗ Didn't know")
+                        @(card.Result == SelfCheck.Knew ? $"✓ {L["Knew"]}" : $"✗ {L["DidntKnow"]}")
                     </span>
                 }
             </VerbCard>
@@ -65,16 +65,16 @@ else
     @if (_deck.IsFinished)
     {
         <section class="card summary" role="status">
-            <h2>Knew @_deck.Knew of @_deck.Cards.Count</h2>
+            <h2>@L["Kaarten_Summary", _deck.Knew, _deck.Cards.Count]</h2>
             <div class="summary-actions">
-                <button type="button" class="btn btn-primary" @onclick="Restart">Again</button>
-                <a class="btn" href="/kiezen?@_request.ToQueryString()">Check yourself in Kiezen</a>
+                <button type="button" class="btn btn-primary" @onclick="Restart">@L["Again"]</button>
+                <a class="btn" href="/kiezen?@_request.ToQueryString()">@L["Kaarten_CheckInKiezen"]</a>
             </div>
         </section>
     }
     else
     {
-        <p class="tally muted">Knew @_deck.Knew · Didn't know @_deck.DidNotKnow · <a href="/kiezen?@_request.ToQueryString()">check yourself in Kiezen</a></p>
+        <p class="tally muted">@L["Kaarten_Tally", _deck.Knew, _deck.DidNotKnow] · <a href="/kiezen?@_request.ToQueryString()">@L["Kaarten_CheckInKiezen"]</a></p>
     }
 }
 
