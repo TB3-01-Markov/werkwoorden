@@ -1,0 +1,74 @@
+[
+  {
+    "id": "t-werk-1",
+    "theme": "werk",
+    "level": "A2",
+    "title": "Een nieuwe baan",
+    "text": "Vorig jaar {0} ik bij vijf bedrijven. In mei {1} een bedrijf mij {2}. Ik {3} in juni met mijn nieuwe baan. Ik {4} hard en {5} goed. Mijn collega's {6} me veel.",
+    "gaps": [
+      {
+        "verb": "solliciteren",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "solliciteerde"
+          ]
+        ]
+      },
+      {
+        "verb": "opbellen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "belde"
+          ],
+          [
+            "op"
+          ]
+        ]
+      },
+      {
+        "verb": "beginnen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "begon"
+          ]
+        ]
+      },
+      {
+        "verb": "werken",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "werkte"
+          ]
+        ]
+      },
+      {
+        "verb": "verdienen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "verdiende"
+          ]
+        ]
+      },
+      {
+        "verb": "helpen",
+        "tense": "imperfectum",
+        "subject": "zij-mv",
+        "answers": [
+          [
+            "hielpen"
+          ]
+        ]
+      }
+    ]
+  }
+]

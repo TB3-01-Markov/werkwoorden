@@ -1,0 +1,77 @@
+[
+  {
+    "id": "t-basis-1",
+    "theme": "basis",
+    "level": "A1",
+    "title": "Een drukke week",
+    "text": "Vorige week {0} ik heel moe. Op maandag {1} mijn zus op bezoek. Ze {2} een lekkere taart. Op dinsdag {3} ik naar de dokter. Vandaag {4} ik eindelijk een rustige dag {5}. En ik {6} een mooie brief {7}.",
+    "gaps": [
+      {
+        "verb": "zijn",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "was"
+          ]
+        ]
+      },
+      {
+        "verb": "komen",
+        "tense": "imperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "kwam"
+          ]
+        ]
+      },
+      {
+        "verb": "maken",
+        "tense": "imperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "maakte"
+          ]
+        ]
+      },
+      {
+        "verb": "gaan",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ging"
+          ]
+        ]
+      },
+      {
+        "verb": "hebben",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gehad"
+          ]
+        ]
+      },
+      {
+        "verb": "krijgen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gekregen"
+          ]
+        ]
+      }
+    ]
+  }
+]

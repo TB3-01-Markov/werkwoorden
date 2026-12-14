@@ -49,6 +49,10 @@ internal static class ContentLoader
             .Select(x => x.Item.ToSentence(x.File))
             .ToList();
 
+        var texts = LoadFolder<TextDto>(dataDirectory, "texts")
+            .Select(x => x.Item.ToText(x.File))
+            .ToList();
+
         var feedback = File.Exists(Path.Combine(dataDirectory, "feedback.json"))
             ? ReadJson<Dictionary<string, Dictionary<string, string>>>(dataDirectory, "feedback.json")
             : [];
@@ -56,6 +60,7 @@ internal static class ContentLoader
         return new ContentStore(dataDirectory, verbs, themes, translations)
         {
             Sentences = sentences,
+            Texts = texts,
             Feedback = new FeedbackTexts(feedback.ToDictionary(
                 kv => kv.Key,
                 kv => (IReadOnlyDictionary<string, string>)kv.Value,
@@ -213,6 +218,61 @@ internal static class ContentLoader
                 Text = Text ?? string.Empty,
                 Answers = (Answers ?? []).Select(a => (IReadOnlyList<string>)a).ToList(),
                 Level = Level is null ? Domain.Verbs.Level.A2 : ParseEnum<Level>(Level, $"{file}: '{id}'", "level"),
+            };
+        }
+    }
+
+    private sealed class GapDto
+    {
+        public string? Verb { get; set; }
+        public string? Tense { get; set; }
+        public string? Subject { get; set; }
+        public bool Inverted { get; set; }
+        public List<List<string>>? Answers { get; set; }
+    }
+
+    private sealed class TextDto
+    {
+        public string? Id { get; set; }
+        public string? Theme { get; set; }
+        public string? Level { get; set; }
+        public string? Title { get; set; }
+        public string? Text { get; set; }
+        public List<GapDto>? Gaps { get; set; }
+
+        public InvullenText ToText(string file)
+        {
+            var id = Id ?? throw new ContentException($"{file}: a text without id.");
+            var gaps = new List<TextGap>();
+            var field = 0;
+            foreach (var (gap, index) in (Gaps ?? []).Select((g, i) => (g, i)))
+            {
+                var where = $"{file}: '{id}' gap {index + 1}";
+                if (!Domain.Grammar.Subject.TryParsePerson(gap.Subject, out var person))
+                {
+                    throw new ContentException($"{where}: invalid subject '{gap.Subject}'.");
+                }
+
+                var answers = (gap.Answers ?? []).Select(a => (IReadOnlyList<string>)a).ToList();
+                gaps.Add(new TextGap
+                {
+                    VerbId = gap.Verb ?? throw new ContentException($"{where}: no verb."),
+                    Tense = ParseEnum<Tense>(gap.Tense, where, "tense"),
+                    Subject = new Subject(person, gap.Inverted),
+                    Answers = answers,
+                    FirstField = field,
+                });
+                field += answers.Count;
+            }
+
+            return new InvullenText
+            {
+                Id = id,
+                Theme = Theme ?? string.Empty,
+                Level = ParseEnum<Level>(Level, $"{file}: '{id}'", "level"),
+                Title = Title ?? string.Empty,
+                Text = Text ?? string.Empty,
+                Gaps = gaps,
             };
         }
     }

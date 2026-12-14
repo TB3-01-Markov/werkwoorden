@@ -1,0 +1,71 @@
+[
+  {
+    "id": "t-natuur-1",
+    "theme": "natuur",
+    "level": "A2",
+    "title": "Een rare winter",
+    "text": "Vorige winter {0} het bijna niet. Het {1} vaak en het {2} hard. In februari {3} het opeens tien graden. Daarna {4} de zon en {5} de bloemen al in maart.",
+    "gaps": [
+      {
+        "verb": "sneeuwen",
+        "tense": "imperfectum",
+        "subject": "het",
+        "answers": [
+          [
+            "sneeuwde"
+          ]
+        ]
+      },
+      {
+        "verb": "regenen",
+        "tense": "imperfectum",
+        "subject": "het",
+        "answers": [
+          [
+            "regende"
+          ]
+        ]
+      },
+      {
+        "verb": "waaien",
+        "tense": "imperfectum",
+        "subject": "het",
+        "answers": [
+          [
+            "waaide"
+          ]
+        ]
+      },
+      {
+        "verb": "vriezen",
+        "tense": "imperfectum",
+        "subject": "het",
+        "answers": [
+          [
+            "vroor"
+          ]
+        ]
+      },
+      {
+        "verb": "schijnen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "scheen"
+          ]
+        ]
+      },
+      {
+        "verb": "bloeien",
+        "tense": "imperfectum",
+        "subject": "zij-mv",
+        "answers": [
+          [
+            "bloeiden"
+          ]
+        ]
+      }
+    ]
+  }
+]

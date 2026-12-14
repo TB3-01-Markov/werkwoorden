@@ -1,0 +1,71 @@
+[
+  {
+    "id": "t-positie-1",
+    "theme": "positie",
+    "level": "A2",
+    "title": "De nieuwe kamer",
+    "text": "Toen ik in mijn nieuwe kamer kwam, {0} er alleen een bed. Ik {1} de lamp op het bureau en {2} een tapijt op de vloer. Een schilderij {3} aan de muur. Ik {4} op het bed en keek rond. Mijn kat {5} al op het tapijt.",
+    "gaps": [
+      {
+        "verb": "staan",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "stond"
+          ]
+        ]
+      },
+      {
+        "verb": "zetten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "zette"
+          ]
+        ]
+      },
+      {
+        "verb": "leggen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "legde"
+          ]
+        ]
+      },
+      {
+        "verb": "hangen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "hing"
+          ]
+        ]
+      },
+      {
+        "verb": "zitten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "zat"
+          ]
+        ]
+      },
+      {
+        "verb": "liggen",
+        "tense": "imperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "lag"
+          ]
+        ]
+      }
+    ]
+  }
+]

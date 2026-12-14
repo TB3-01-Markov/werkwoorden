@@ -1,0 +1,64 @@
+[
+  {
+    "id": "t-communicatie-1",
+    "theme": "communicatie",
+    "level": "A2",
+    "title": "Een telefoontje",
+    "text": "Gisteren {0} mijn moeder me {1}. Ze {2} hoe het met me ging. Ik {3} over mijn nieuwe werk. Ze {4} dat ze trots op me was. We {5} wel een uur.",
+    "gaps": [
+      {
+        "verb": "opbellen",
+        "tense": "imperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "belde"
+          ],
+          [
+            "op"
+          ]
+        ]
+      },
+      {
+        "verb": "vragen",
+        "tense": "imperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "vroeg"
+          ]
+        ]
+      },
+      {
+        "verb": "vertellen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "vertelde"
+          ]
+        ]
+      },
+      {
+        "verb": "zeggen",
+        "tense": "imperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "zei"
+          ]
+        ]
+      },
+      {
+        "verb": "praten",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "praatten"
+          ]
+        ]
+      }
+    ]
+  }
+]

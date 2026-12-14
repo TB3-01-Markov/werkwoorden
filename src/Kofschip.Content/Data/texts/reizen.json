@@ -1,0 +1,77 @@
+[
+  {
+    "id": "t-reizen-1",
+    "theme": "reizen",
+    "level": "A2",
+    "title": "Op vakantie",
+    "text": "Deze zomer {0} we naar Italië {1}. Ik {2} in maart een hotel {3}. De avond voor vertrek {4} ik mijn koffer {5}. We {6} veel musea {7}. We {8} erg van het eten {9}.",
+    "gaps": [
+      {
+        "verb": "reizen",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "zijn"
+          ],
+          [
+            "gereisd"
+          ]
+        ]
+      },
+      {
+        "verb": "boeken",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "geboekt"
+          ]
+        ]
+      },
+      {
+        "verb": "inpakken",
+        "tense": "perfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "ingepakt"
+          ]
+        ]
+      },
+      {
+        "verb": "bezoeken",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "hebben"
+          ],
+          [
+            "bezocht"
+          ]
+        ]
+      },
+      {
+        "verb": "genieten",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "hebben"
+          ],
+          [
+            "genoten"
+          ]
+        ]
+      }
+    ]
+  }
+]

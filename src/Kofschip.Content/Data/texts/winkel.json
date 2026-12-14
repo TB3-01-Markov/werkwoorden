@@ -1,0 +1,74 @@
+[
+  {
+    "id": "t-winkel-1",
+    "theme": "winkel",
+    "level": "A2",
+    "title": "Op de markt",
+    "text": "Zaterdag {0} ik naar de markt. Ik {1} appels en kaas. De kaas {2} zeven euro. Ik {3} met mijn kaart. Op de terugweg {4} ik ook nog brood bij de bakker. Ik {5} die dag te veel geld {6}.",
+    "gaps": [
+      {
+        "verb": "gaan",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ging"
+          ]
+        ]
+      },
+      {
+        "verb": "kopen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "kocht"
+          ]
+        ]
+      },
+      {
+        "verb": "kosten",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "kostte"
+          ]
+        ]
+      },
+      {
+        "verb": "betalen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "betaalde"
+          ]
+        ]
+      },
+      {
+        "verb": "halen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "haalde"
+          ]
+        ]
+      },
+      {
+        "verb": "uitgeven",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "gaf"
+          ],
+          [
+            "uit"
+          ]
+        ]
+      }
+    ]
+  }
+]
