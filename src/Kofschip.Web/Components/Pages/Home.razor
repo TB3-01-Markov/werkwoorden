@@ -1,8 +1,42 @@
-﻿@page "/"
+@page "/"
+@rendermode InteractiveServer
+@using Kofschip.Web.Services
+@inject BrowserStorage Storage
 
-<PageTitle>’t Kofschip</PageTitle>
+<PageTitle>’t Kofschip — Dutch verb trainer</PageTitle>
 
 <div class="page-intro">
     <h1>’t Kofschip</h1>
-    <p>Dutch verb trainer: imperfectum, perfectum, plusquamperfectum.</p>
+    <p>Train Dutch verbs: imperfectum, perfectum, plusquamperfectum, irregular verbs and hebben or zijn.</p>
 </div>
+
+@if (_lastSet is not null)
+{
+    <a id="continue" class="btn btn-primary continue" href="/kaarten?@_lastSet">Continue with the last set</a>
+}
+
+<nav class="mode-grid" aria-label="Modes">
+    <a class="mode card" href="/oefenen?mode=kaarten"><strong>Kaarten</strong><span>Cards: picture and all forms</span></a>
+    <a class="mode card" href="/oefenen?mode=kiezen"><strong>Kiezen</strong><span>Choose the right form</span></a>
+    <a class="mode card" href="/oefenen?mode=invullen"><strong>Invullen</strong><span>Fill in the verbs in a text</span></a>
+    <a class="mode card" href="/werkwoorden"><strong>Werkwoordenlijst</strong><span>All verbs and forms</span></a>
+    <a class="mode card" href="/uitleg"><strong>Uitleg</strong><span>Short rules with examples</span></a>
+</nav>
+
+<ProgressPanel />
+
+@code {
+    private string? _lastSet;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _lastSet = await Storage.GetAsync(BrowserStorage.LastSetKey);
+            if (_lastSet is not null)
+            {
+                StateHasChanged();
+            }
+        }
+    }
+}

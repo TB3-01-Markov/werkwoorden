@@ -1,0 +1,53 @@
+@using Kofschip.Web.Progress
+@implements IDisposable
+@inject ProgressService Progress
+
+<section class="card progress-panel" aria-labelledby="progress-title">
+    <h2 id="progress-title">Your progress</h2>
+    <dl class="stats">
+        <div><dt>Points</dt><dd id="stat-points">@Progress.Snapshot.Points</dd></div>
+        <div><dt>Mastered verbs</dt><dd id="stat-mastered">@Progress.Snapshot.Verbs.Count(v => v.Value.Mastered)</dd></div>
+        <div><dt>Mistakes to repeat</dt><dd id="stat-mistakes">@Progress.Snapshot.Mistakes.Count</dd></div>
+    </dl>
+    <p class="muted small storage-note">Your progress is stored only in this browser. On another device or in another browser you start from zero.</p>
+
+    @if (!_confirming)
+    {
+        <button type="button" id="reset" class="btn-link" @onclick="() => _confirming = true">Reset progress</button>
+    }
+    else
+    {
+        <div class="confirm" role="alertdialog" aria-labelledby="confirm-text">
+            <p id="confirm-text">Delete all points, mastered verbs and mistakes in this browser? This cannot be undone.</p>
+            <div class="confirm-actions">
+                <button type="button" id="reset-yes" class="btn danger" @onclick="Reset">Yes, reset</button>
+                <button type="button" id="reset-no" class="btn" @onclick="() => _confirming = false">Cancel</button>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    private bool _confirming;
+
+    protected override void OnInitialized() => Progress.Changed += OnChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Progress.EnsureLoadedAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task Reset()
+    {
+        await Progress.ResetAsync();
+        _confirming = false;
+    }
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Progress.Changed -= OnChanged;
+}
