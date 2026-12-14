@@ -14,6 +14,9 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
 {
     public const string Key = BrowserStorage.ProgressKey;
 
+    /// <summary>Where unreadable progress is copied before a fresh start.</summary>
+    public const string BackupKey = BrowserStorage.ProgressKey + ".broken";
+
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
         // Leave out zeros, false and empty values: a smaller value in localStorage.
@@ -36,10 +39,17 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
         try
         {
             var snapshot = JsonSerializer.Deserialize<ProgressSnapshot>(read.Value, Json);
-            if (snapshot is null || snapshot.Version > ProgressSnapshot.CurrentVersion)
+            if (snapshot is null)
             {
-                logger.LogWarning("Stored progress has an unknown format (version {Version}); starting fresh", snapshot?.Version);
                 return ProgressLoad.Empty();
+            }
+
+            if (snapshot.Version > ProgressSnapshot.CurrentVersion)
+            {
+                // Written by a newer version of the site (e.g. before a rollback): valid data that this version
+                // cannot read. Read-only mode, so it survives until the newer version is back (N-02).
+                logger.LogWarning("Stored progress has a newer format (version {Version}); not overwriting it", snapshot.Version);
+                return ProgressLoad.Failed();
             }
 
             return new ProgressLoad(LoadStatus.Loaded, Normalize(snapshot));
@@ -47,15 +57,15 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
         catch (JsonException ex)
         {
             // Broken JSON cannot be repaired; a fresh start is better than a broken site (D-61).
-            logger.LogWarning(ex, "Stored progress is not valid JSON; starting fresh");
+            // A copy is kept first, so the data can still be recovered by hand.
+            logger.LogWarning(ex, "Stored progress is not valid JSON; keeping a copy in {BackupKey} and starting fresh", BackupKey);
+            await storage.SetAsync(BackupKey, read.Value);
             return ProgressLoad.Empty();
         }
     }
 
     public Task SaveAsync(ProgressSnapshot snapshot) =>
         storage.SetAsync(Key, Serialize(snapshot));
-
-    public Task ClearAsync() => storage.RemoveAsync(Key);
 
     public static string Serialize(ProgressSnapshot snapshot) => JsonSerializer.Serialize(snapshot, Json);
 

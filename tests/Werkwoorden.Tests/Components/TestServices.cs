@@ -24,12 +24,6 @@ internal sealed class InMemoryProgressStore : IProgressStore
         Saves++;
         return Task.CompletedTask;
     }
-
-    public Task ClearAsync()
-    {
-        Saved = new ProgressSnapshot();
-        return Task.CompletedTask;
-    }
 }
 
 internal sealed class InMemoryReportStore : IContentReportStore

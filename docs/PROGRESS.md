@@ -64,6 +64,14 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 
 Not done on purpose (see D-99): the header points badge still opens a circuit on static pages; the content security policy still allows inline scripts; analyzers are not enforced in the build.
 
+## Fixes after the second code review (2026-12-15)
+
+A second external review ("Werkwoorden — глубокий анализ кода", commit b16717b) found N-01…N-09 and a few smaller notes. Fixed in groups G1…G5.
+
+| Step | What | PR | Tests |
+|------|------|----|-------|
+| G1 | N-01 a reset could be undone by another tab; N-02 progress of a newer format or with one broken entry was wiped; N-04 non-ASCII return address gave 500 | (this PR) | 299 |
+
 ## Next
 
 v2, starting with US-25 (accounts). Before that: deploy to velixir. Checklist:

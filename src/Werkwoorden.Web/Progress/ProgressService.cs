@@ -17,9 +17,9 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     private ProgressSnapshot? _snapshot;
     private Task? _loading;
 
-    // What this tab last read or wrote: the revision, when, and the points at that moment.
+    // What this tab last read or wrote: the revision and the points at that moment, and what changed since.
+    private readonly ProgressChanges _changes = new();
     private int _savedRevision;
-    private DateTimeOffset _savedAt;
     private int _savedPoints;
 
     public event Action? Changed;
@@ -57,6 +57,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         if (!knew)
         {
             _snapshot!.AddMistake(verbId, Modes.Kaarten, null, now);
+            _changes.Mistake(verbId, Modes.Kaarten, null);
         }
 
         await SaveAsync(now);
@@ -93,14 +94,32 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
     public bool IsMastered(string verbId) => Snapshot.Verbs.TryGetValue(verbId, out var stat) && stat.Mastered;
 
-    /// <summary>Deletes all progress in this browser (after the learner confirmed).</summary>
+    /// <summary>
+    /// Deletes all progress in this browser (after the learner confirmed). An empty snapshot is written with a
+    /// higher revision instead of removing the key: the revision must never go back, or another tab that read
+    /// an old revision could take a later one for its own and overwrite the reset (second review, N-01).
+    /// </summary>
     public async Task ResetAsync()
     {
-        await store.ClearAsync();
-        _snapshot = new ProgressSnapshot();
-        _loading = Task.CompletedTask;
-        IsAvailable = true;
-        RememberSaved();
+        await _saveLock.WaitAsync();
+        try
+        {
+            var stored = await store.LoadAsync();
+            _snapshot = new ProgressSnapshot
+            {
+                Revision = Math.Max(_snapshot?.Revision ?? 0, stored.Snapshot.Revision) + 1,
+                UpdatedAt = Now(),
+            };
+            await store.SaveAsync(_snapshot);
+            _loading = Task.CompletedTask;
+            IsAvailable = true;
+            RememberSaved();
+        }
+        finally
+        {
+            _saveLock.Release();
+        }
+
         Changed?.Invoke();
     }
 
@@ -121,6 +140,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         if (!answer.Correct)
         {
             snapshot.AddMistake(answer.VerbId, mode, answer.ItemId, now);
+            _changes.Mistake(answer.VerbId, mode, answer.ItemId);
         }
 
         if (!snapshot.Verbs.TryGetValue(answer.VerbId, out var stat))
@@ -129,6 +149,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         }
 
         stat.LastSeen = now;
+        _changes.Verb(answer.VerbId);
         MasteryRules.Apply(stat, mode, answer.Correct);
         return (points, bonus);
     }
@@ -150,7 +171,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
             var stored = await store.LoadAsync();
             if (stored.Status != LoadStatus.Failed && stored.Snapshot.Revision != _savedRevision)
             {
-                ProgressMerge.Into(snapshot, stored.Snapshot, _savedAt, snapshot.Points - _savedPoints);
+                ProgressMerge.Into(snapshot, stored.Snapshot, _changes, snapshot.Points - _savedPoints);
             }
 
             snapshot.Revision = Math.Max(snapshot.Revision, stored.Snapshot.Revision) + 1;
@@ -169,7 +190,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     private void RememberSaved()
     {
         _savedRevision = _snapshot!.Revision;
-        _savedAt = _snapshot.UpdatedAt;
         _savedPoints = _snapshot.Points;
+        _changes.Clear();
     }
 }
