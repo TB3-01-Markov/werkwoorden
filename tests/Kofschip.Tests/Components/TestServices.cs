@@ -38,6 +38,7 @@ internal static class TestServices
     public static InMemoryProgressStore AddKofschip(this BunitContext context, string? uri = null)
     {
         var progress = new InMemoryProgressStore();
+        context.Services.AddLocalization(o => o.ResourcesPath = "Resources");
         context.Services.AddSingleton(Store);
         context.Services.AddScoped<LanguageSettings>();
         context.Services.AddScoped<BrowserStorage>();

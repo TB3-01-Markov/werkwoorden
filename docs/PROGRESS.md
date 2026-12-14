@@ -23,8 +23,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-16 Invullen check | done | feature/us-16-invullen-check |
 | US-17 Guest progress | done | feature/us-17-guest-progress |
 | US-18 Mastered verbs | done | feature/us-18-mastered |
-| US-19 Interface language | next | |
-| US-20 Translation language | todo | |
+| US-19 Interface language | done | feature/us-19-interface-language |
+| US-20 Translation language | next | |
 | US-21 Works on a phone | todo | |
 | US-22 About and footer | todo | |
 | US-23 Report a mistake | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-19: interface language (nl, en, fr, de, es, ru, uk) with .resx and IStringLocalizer; switcher on every page; remembered in a cookie; first visit from the browser language.
+US-20: translation language as a separate setting; default = interface language, English for a Dutch interface.

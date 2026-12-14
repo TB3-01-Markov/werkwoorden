@@ -3,16 +3,14 @@
 <header class="site-header">
     <a class="brand" href="/">’t Kofschip</a>
     <div class="header-tools">
+        <LanguageSwitcher />
         <PointsBadge @rendermode="InteractiveServer" />
     </div>
-    <nav class="site-nav" aria-label="Main">
-        <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
-        <NavLink href="/kaarten">Kaarten</NavLink>
-        <NavLink href="/oefenen">Oefenen</NavLink>
-        <NavLink href="/kiezen">Kiezen</NavLink>
-        <NavLink href="/invullen">Invullen</NavLink>
-        <NavLink href="/werkwoorden">Werkwoorden</NavLink>
-        <NavLink href="/uitleg">Uitleg</NavLink>
+    <nav class="site-nav" aria-label="@L["Nav_Main"]">
+        <NavLink href="/kaarten">@L["Nav_Learn"]</NavLink>
+        <NavLink href="/oefenen">@L["Nav_Exercises"]</NavLink>
+        <NavLink href="/werkwoorden">@L["Nav_Verbs"]</NavLink>
+        <NavLink href="/uitleg">@L["Nav_Theory"]</NavLink>
     </nav>
 </header>
 
@@ -21,7 +19,7 @@
 </main>
 
 <div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
+    @L["Error_Unhandled"]
+    <a href="." class="reload">@L["Error_Reload"]</a>
     <span class="dismiss">🗙</span>
 </div>

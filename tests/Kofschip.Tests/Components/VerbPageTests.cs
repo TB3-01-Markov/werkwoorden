@@ -10,6 +10,7 @@ public class VerbPageTests : BunitContext
 {
     public VerbPageTests()
     {
+        Services.AddLocalization(o => o.ResourcesPath = "Resources");
         Services.AddSingleton(ContentStore.Load());
         Services.AddScoped<LanguageSettings>();
     }

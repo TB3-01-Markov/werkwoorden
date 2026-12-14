@@ -7,8 +7,8 @@
 
 <div class="verb-card @(Card.Verb.UsesZijn ? "has-zijn" : "")">
     <button type="button" class="verb-card-face" @onclick="OnFlip"
-            aria-label="@($"{Card.Verb.DisplayInfinitive}: {SideLabel(Card.Side)}. Next form")">
-        <span class="side-label">@SideLabel(Card.Side)</span>
+            aria-label="@L["Card_Next", Card.Verb.DisplayInfinitive, SideLabel(Card.Side, L)]">
+        <span class="side-label">@SideLabel(Card.Side, L)</span>
         <span class="side-body" aria-live="polite">
             @switch (Card.Side)
             {
@@ -75,9 +75,9 @@
 
     private string Translation => Content.Translation(Card.Verb.Id, TranslationLanguage);
 
-    public static string SideLabel(CardSide side) => side switch
+    public static string SideLabel(CardSide side, Microsoft.Extensions.Localization.IStringLocalizer localizer) => side switch
     {
-        CardSide.Picture => "Picture",
+        CardSide.Picture => localizer["Side_Picture"],
         CardSide.Infinitive => "Infinitief",
         CardSide.Imperfectum => "Imperfectum",
         CardSide.Perfectum => "Perfectum",

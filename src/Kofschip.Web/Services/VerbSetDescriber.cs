@@ -1,5 +1,6 @@
 using Kofschip.Content;
 using Kofschip.Domain.Exercises;
+using Microsoft.Extensions.Localization;
 
 namespace Kofschip.Web.Services;
 
@@ -8,16 +9,16 @@ public static class VerbSetDescriber
 {
     public const string DefaultTheme = "basis";
 
-    public static string Describe(VerbSetRequest request, ContentStore content, string language)
+    public static string Describe(VerbSetRequest request, ContentStore content, string language, IStringLocalizer localizer)
     {
         if (request.VerbIds.Count > 0)
         {
-            return "Your selection";
+            return localizer["Set_Selection"];
         }
 
         if (request.Random)
         {
-            return $"Random · {request.Count}";
+            return localizer["Set_Random", request.Count];
         }
 
         if (request.Filter.Theme is { } themeId && request.Filter with { Theme = null } is { IsEmpty: true })
@@ -25,7 +26,7 @@ public static class VerbSetDescriber
             return content.FindTheme(themeId)?.Name(language) ?? themeId;
         }
 
-        return request.IsEmpty ? content.FindTheme(DefaultTheme)?.Name(language) ?? DefaultTheme : "Filtered set";
+        return request.IsEmpty ? content.FindTheme(DefaultTheme)?.Name(language) ?? DefaultTheme : localizer["Set_Filtered"];
     }
 
     /// <summary>The set from the URL; an empty URL falls back to the remembered set, then to the default theme.</summary>

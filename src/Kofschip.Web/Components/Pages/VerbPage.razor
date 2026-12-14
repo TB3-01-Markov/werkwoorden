@@ -24,7 +24,7 @@
                     <span class="tag">@_verb.Level</span>
                     @if (_verb.IsSeparable)
                     {
-                        <span class="tag">separable: @_verb.SeparablePrefix-</span>
+                        <span class="tag">@L["Tag_Separable", _verb.SeparablePrefix!]</span>
                     }
                 </p>
             </div>
@@ -56,14 +56,14 @@
         </dl>
 
         <section>
-            <h2>Voorbeeld</h2>
+            <h2>@L["Example"]</h2>
             <p class="example" lang="nl"><Highlight Text="@_verb.Example" Words="ExampleForms" /></p>
         </section>
 
         @if (_verb.Themes.Count > 0)
         {
             <section>
-                <h2>Thema’s</h2>
+                <h2>@L["Themes"]</h2>
                 <ul class="theme-links">
                     @foreach (var themeId in _verb.Themes)
                     {
@@ -84,9 +84,9 @@
 
     private string KindLabel => VerbFilter.KindOf(_verb!) switch
     {
-        VerbKind.Regular => "regular",
-        VerbKind.Mixed => "mixed",
-        _ => "irregular",
+        VerbKind.Regular => L["Kind_Regular"],
+        VerbKind.Mixed => L["Kind_Mixed"],
+        _ => L["Kind_Irregular"],
     };
 
     private IReadOnlyList<string> ExampleForms =>

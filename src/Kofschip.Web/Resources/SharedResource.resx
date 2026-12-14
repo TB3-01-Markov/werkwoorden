@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Again" xml:space="preserve"><value>Again</value></data>
+  <data name="All" xml:space="preserve"><value>All</value></data>
+  <data name="AllTextsDone" xml:space="preserve"><value>All texts done · +{0} points</value></data>
+  <data name="AllVerbs" xml:space="preserve"><value>All verbs</value></data>
+  <data name="AutoNext" xml:space="preserve"><value>Auto-next after a correct answer</value></data>
+  <data name="Bonus" xml:space="preserve"><value> (bonus +{0} for {1} in a row)</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Card_Next" xml:space="preserve"><value>{0}: {1}. Next form</value></data>
+  <data name="Check" xml:space="preserve"><value>Check</value></data>
+  <data name="ChooseOtherTheme" xml:space="preserve"><value>Choose another theme</value></data>
+  <data name="Col_Translation" xml:space="preserve"><value>Translation</value></data>
+  <data name="CorrectIs" xml:space="preserve"><value>Correct:</value></data>
+  <data name="CorrectPrefix" xml:space="preserve"><value>correct:</value></data>
+  <data name="Correct_Points" xml:space="preserve"><value>Correct! +{0}</value></data>
+  <data name="Counted_NoTrema" xml:space="preserve"><value>Counted: written without the trema</value></data>
+  <data name="DidntKnow" xml:space="preserve"><value>Didn't know</value></data>
+  <data name="Dutch" xml:space="preserve"><value>Nederlands</value></data>
+  <data name="Error_Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Error_Unhandled" xml:space="preserve"><value>An unexpected error has occurred.</value></data>
+  <data name="Example" xml:space="preserve"><value>Example</value></data>
+  <data name="Field_Label" xml:space="preserve"><value>{0}, field {1} of {2}</value></data>
+  <data name="Filter_AllLevels" xml:space="preserve"><value>All levels</value></data>
+  <data name="Filter_AllThemes" xml:space="preserve"><value>All themes</value></data>
+  <data name="Filter_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Filter_Both" xml:space="preserve"><value>Both</value></data>
+  <data name="Filter_Clear" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Filter_Frequency" xml:space="preserve"><value>Frequency</value></data>
+  <data name="Filter_Level" xml:space="preserve"><value>Level</value></data>
+  <data name="Filter_SeparableOnly" xml:space="preserve"><value>Separable only</value></data>
+  <data name="Filter_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Filter_Top" xml:space="preserve"><value>Top {0}</value></data>
+  <data name="Filter_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="Gap" xml:space="preserve"><value>gap</value></data>
+  <data name="Hint_Label" xml:space="preserve"><value>Hint for {0}: first letter, half points</value></data>
+  <data name="Home_Continue" xml:space="preserve"><value>Continue with the last set</value></data>
+  <data name="Home_Intro" xml:space="preserve"><value>Train Dutch verbs: imperfectum, perfectum, plusquamperfectum, irregular verbs and hebben or zijn.</value></data>
+  <data name="Home_Modes" xml:space="preserve"><value>Modes</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>Dutch verb trainer</value></data>
+  <data name="Invullen_HintNote" xml:space="preserve"><value>“?” shows the first letter; that field then gives half the points.</value></data>
+  <data name="Invullen_Instruction" xml:space="preserve"><value>Fill in the verb in the right form. The infinitive is in brackets.</value></data>
+  <data name="Invullen_NoTexts" xml:space="preserve"><value>There are no texts for this set yet.</value></data>
+  <data name="Invullen_TextOf" xml:space="preserve"><value>Text {0} of {1} · {2}</value></data>
+  <data name="Kaarten_CheckInKiezen" xml:space="preserve"><value>Check yourself in Kiezen</value></data>
+  <data name="Kaarten_Intro" xml:space="preserve"><value>Tap a card to see the next form.</value></data>
+  <data name="Kaarten_ShowAll" xml:space="preserve"><value>Show on all cards</value></data>
+  <data name="Kaarten_Summary" xml:space="preserve"><value>Knew {0} of {1}</value></data>
+  <data name="Kaarten_Tally" xml:space="preserve"><value>Knew {0} · Didn't know {1}</value></data>
+  <data name="Kiezen_Count" xml:space="preserve"><value>{0} / {1} · {2} points</value></data>
+  <data name="Kind_Irregular" xml:space="preserve"><value>Irregular</value></data>
+  <data name="Kind_Mixed" xml:space="preserve"><value>Mixed</value></data>
+  <data name="Kind_Regular" xml:space="preserve"><value>Regular</value></data>
+  <data name="Knew" xml:space="preserve"><value>Knew</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LearnThisSet" xml:space="preserve"><value>Learn this set:</value></data>
+  <data name="Legend_Correct" xml:space="preserve"><value>correct — +2 per field</value></data>
+  <data name="Legend_Trema" xml:space="preserve"><value>* counted: written without the trema</value></data>
+  <data name="Legend_Wrong" xml:space="preserve"><value>struck through — mistake, the correct form next to it</value></data>
+  <data name="Level_UpTo" xml:space="preserve"><value>up to {0}</value></data>
+  <data name="List_Intro" xml:space="preserve"><value>All verbs with all forms. Search by any form or translation.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Mastered" xml:space="preserve"><value>mastered</value></data>
+  <data name="Mastered_Title" xml:space="preserve"><value>Mastered: 3 correct answers in a row in different exercises</value></data>
+  <data name="Mistakes" xml:space="preserve"><value>Mistakes</value></data>
+  <data name="Mode_Invullen_Desc" xml:space="preserve"><value>Fill in the verbs in a text</value></data>
+  <data name="Mode_Kaarten_Desc" xml:space="preserve"><value>Cards: picture and all forms</value></data>
+  <data name="Mode_Kiezen_Desc" xml:space="preserve"><value>Choose the right form</value></data>
+  <data name="Mode_List_Desc" xml:space="preserve"><value>All verbs and forms</value></data>
+  <data name="Mode_Uitleg_Desc" xml:space="preserve"><value>Short rules with examples</value></data>
+  <data name="Nav_Exercises" xml:space="preserve"><value>Exercises</value></data>
+  <data name="Nav_Learn" xml:space="preserve"><value>Learn</value></data>
+  <data name="Nav_Main" xml:space="preserve"><value>Sections</value></data>
+  <data name="Nav_Theory" xml:space="preserve"><value>Theory</value></data>
+  <data name="Nav_Verbs" xml:space="preserve"><value>Verbs</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="NextIn" xml:space="preserve"><value>Next question in 1.5 s</value></data>
+  <data name="NextText" xml:space="preserve"><value>Next text</value></data>
+  <data name="NoMistakes" xml:space="preserve"><value>No mistakes. Well done!</value></data>
+  <data name="NoMistakesShort" xml:space="preserve"><value> · no mistakes!</value></data>
+  <data name="NoVerbFound" xml:space="preserve"><value>No verb found.</value></data>
+  <data name="NoVerbFoundFor" xml:space="preserve"><value>No verb found for “{0}”.</value></data>
+  <data name="NotFound_Text" xml:space="preserve"><value>This page does not exist. Looking for a verb?</value></data>
+  <data name="OtherTheme" xml:space="preserve"><value>Other theme</value></data>
+  <data name="Points" xml:space="preserve"><value>Points</value></data>
+  <data name="Points_Aria" xml:space="preserve"><value>{0} points</value></data>
+  <data name="Points_Plus" xml:space="preserve"><value>+{0} points</value></data>
+  <data name="Progress_Mastered" xml:space="preserve"><value>Mastered verbs</value></data>
+  <data name="Progress_Mistakes" xml:space="preserve"><value>Mistakes to repeat</value></data>
+  <data name="Progress_Reset" xml:space="preserve"><value>Reset progress</value></data>
+  <data name="Progress_ResetConfirm" xml:space="preserve"><value>Delete all points, mastered verbs and mistakes in this browser? This cannot be undone.</value></data>
+  <data name="Progress_ResetYes" xml:space="preserve"><value>Yes, reset</value></data>
+  <data name="Progress_StorageNote" xml:space="preserve"><value>Your progress is stored only in this browser. On another device or in another browser you start from zero.</value></data>
+  <data name="Progress_Title" xml:space="preserve"><value>Your progress</value></data>
+  <data name="Question_Of" xml:space="preserve"><value>Question {0} of {1}</value></data>
+  <data name="Random_Another" xml:space="preserve"><value>Another set</value></data>
+  <data name="Random_Aux" xml:space="preserve"><value>Auxiliary verb</value></data>
+  <data name="Random_HowMany" xml:space="preserve"><value>How many verbs</value></data>
+  <data name="Random_IrregularOnly" xml:space="preserve"><value>Irregular verbs only</value></data>
+  <data name="Random_TooFew" xml:space="preserve"><value>Only {0} verbs match these filters. The exercises will repeat quickly.</value></data>
+  <data name="Random_Verbs" xml:space="preserve"><value>Verbs in this set</value></data>
+  <data name="ReadRule" xml:space="preserve"><value>Read the rule →</value></data>
+  <data name="Search_Button" xml:space="preserve"><value>Search</value></data>
+  <data name="Search_Label" xml:space="preserve"><value>Search a verb by any form</value></data>
+  <data name="Series_Result" xml:space="preserve"><value>{0} of {1} correct</value></data>
+  <data name="Set_Change" xml:space="preserve"><value>Change the set</value></data>
+  <data name="Set_Filtered" xml:space="preserve"><value>Filtered set</value></data>
+  <data name="Set_Random" xml:space="preserve"><value>Random · {0}</value></data>
+  <data name="Set_Selection" xml:space="preserve"><value>Your selection</value></data>
+  <data name="Sets_Intro" xml:space="preserve"><value>Choose a theme or a random set.</value></data>
+  <data name="Sets_Kind" xml:space="preserve"><value>Kind of set</value></data>
+  <data name="Sets_Title" xml:space="preserve"><value>What do we learn?</value></data>
+  <data name="ShowAllVerbs" xml:space="preserve"><value>Show all verbs</value></data>
+  <data name="Shuffle" xml:space="preserve"><value>Shuffle the cards</value></data>
+  <data name="Side_Picture" xml:space="preserve"><value>Picture</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Tab_Random" xml:space="preserve"><value>Random</value></data>
+  <data name="Tab_Themes" xml:space="preserve"><value>Themes</value></data>
+  <data name="Tag_Separable" xml:space="preserve"><value>separable: {0}-</value></data>
+  <data name="Theme_Sub" xml:space="preserve"><value>{0} verbs · mastered {1} of {0}</value></data>
+  <data name="Themes" xml:space="preserve"><value>Themes</value></data>
+  <data name="Translate" xml:space="preserve"><value>Translate</value></data>
+  <data name="Uitleg_Intro" xml:space="preserve"><value>Short rules with examples, in simple Dutch.</value></data>
+  <data name="VerbCount" xml:space="preserve"><value>{0} verbs</value></data>
+  <data name="Why" xml:space="preserve"><value>Why?</value></data>
+  <data name="Wrong" xml:space="preserve"><value>Wrong.</value></data>
+  <data name="WrongPrefix" xml:space="preserve"><value>wrong:</value></data>
+</root>

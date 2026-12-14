@@ -11,21 +11,21 @@
 @inject BrowserStorage Storage
 @inject NavigationManager Navigation
 
-<PageTitle>What do we learn? — ’t Kofschip</PageTitle>
+<PageTitle>@L["Sets_Title"] — ’t Kofschip</PageTitle>
 
 <div class="page-intro">
-    <h1>What do we learn?</h1>
-    <p>Choose a theme or a random set.</p>
+    <h1>@L["Sets_Title"]</h1>
+    <p>@L["Sets_Intro"]</p>
 </div>
 
-<div class="segmented stretch" role="group" aria-label="Kind of set">
-    <button type="button" id="tab-themes" aria-pressed="@(!_request.Random ? "true" : "false")" @onclick="ShowThemes">Themes</button>
-    <button type="button" id="tab-random" aria-pressed="@(_request.Random ? "true" : "false")" @onclick="ShowRandom">Random</button>
+<div class="segmented stretch" role="group" aria-label="@L["Sets_Kind"]">
+    <button type="button" id="tab-themes" aria-pressed="@(!_request.Random ? "true" : "false")" @onclick="ShowThemes">@L["Tab_Themes"]</button>
+    <button type="button" id="tab-random" aria-pressed="@(_request.Random ? "true" : "false")" @onclick="ShowRandom">@L["Tab_Random"]</button>
 </div>
 
 @if (!_request.Random)
 {
-    <ul class="theme-list card" aria-label="Themes">
+    <ul class="theme-list card" aria-label="@L["Tab_Themes"]">
         @foreach (var theme in Content.Themes)
         {
             var themeVerbs = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id));
@@ -37,7 +37,7 @@
                         @onclick="() => SelectTheme(theme.Id)">
                     <span class="theme-text">
                         <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
-                        <span class="theme-sub">@count verbs · mastered @mastered of @count</span>
+                        <span class="theme-sub">@L["Theme_Sub", count, mastered]</span>
                     </span>
                     <span class="mastery-bar" aria-hidden="true"><span style="width: @(mastered * 100 / count)%"></span></span>
                     <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
@@ -48,9 +48,9 @@
 }
 else
 {
-    <section class="card random-panel" aria-label="Random set">
+    <section class="card random-panel" aria-label="@L["Tab_Random"]">
         <div class="field">
-            <span class="field-label" id="lbl-count">How many verbs</span>
+            <span class="field-label" id="lbl-count">@L["Random_HowMany"]</span>
             <div class="segmented" role="group" aria-labelledby="lbl-count">
                 @foreach (var n in VerbSetRequest.RandomSizes)
                 {
@@ -60,10 +60,10 @@ else
             </div>
         </div>
         <div class="field">
-            <span class="field-label" id="lbl-aux">Auxiliary verb</span>
+            <span class="field-label" id="lbl-aux">@L["Random_Aux"]</span>
             <div class="segmented" role="group" aria-labelledby="lbl-aux">
                 <button type="button" aria-pressed="@(_request.Filter.Auxiliary is null ? "true" : "false")"
-                        @onclick="() => UpdateRandom(_request with { Filter = _request.Filter with { Auxiliary = null } })">All</button>
+                        @onclick="() => UpdateRandom(_request with { Filter = _request.Filter with { Auxiliary = null } })">@L["All"]</button>
                 <button type="button" aria-pressed="@(_request.Filter.Auxiliary == Auxiliary.Hebben ? "true" : "false")"
                         @onclick="() => UpdateRandom(_request with { Filter = _request.Filter with { Auxiliary = Auxiliary.Hebben } })">hebben</button>
                 <button type="button" aria-pressed="@(_request.Filter.Auxiliary == Auxiliary.Zijn ? "true" : "false")"
@@ -73,35 +73,35 @@ else
         <label class="check">
             <input id="random-irregular" type="checkbox" checked="@_request.IrregularOnly"
                    @onchange="e => UpdateRandom(_request with { IrregularOnly = e.Value is true })" />
-            Irregular verbs only
+            @L["Random_IrregularOnly"]
         </label>
         <label class="field">
-            <span class="field-label">Level</span>
+            <span class="field-label">@L["Filter_Level"]</span>
             <select id="random-level" value="@(_request.Filter.Level?.ToString() ?? "")" @onchange="OnLevel">
-                <option value="">All levels</option>
-                <option value="A1">up to A1</option>
-                <option value="A2">up to A2</option>
-                <option value="B1">up to B1</option>
+                <option value="">@L["Filter_AllLevels"]</option>
+                <option value="A1">@L["Level_UpTo", "A1"]</option>
+                <option value="A2">@L["Level_UpTo", "A2"]</option>
+                <option value="B1">@L["Level_UpTo", "B1"]</option>
             </select>
         </label>
 
         @if (_set.TooFew)
         {
-            <p class="warning" role="status">Only @_set.Available verbs match these filters. The exercises will repeat quickly.</p>
+            <p class="warning" role="status">@L["Random_TooFew", _set.Available]</p>
         }
 
-        <ul class="verb-chips" aria-label="Verbs in this set">
+        <ul class="verb-chips" aria-label="@L["Random_Verbs"]">
             @foreach (var verb in _set.Verbs)
             {
                 <li>@verb.DisplayInfinitive</li>
             }
         </ul>
-        <button type="button" id="another-set" class="btn" @onclick="AnotherSet">Another set</button>
+        <button type="button" id="another-set" class="btn" @onclick="AnotherSet">@L["Random_Another"]</button>
     </section>
 }
 
 <div class="start-bar">
-    <span class="start-label">Start</span>
+    <span class="start-label">@L["Start"]</span>
     <div class="start-buttons">
         <a class="btn @(Mode == "kaarten" ? "btn-primary" : "")" href="@Link("/kaarten")">Kaarten</a>
         <a class="btn @(Mode == "kiezen" ? "btn-primary" : "")" href="@Link("/kiezen")">Kiezen</a>
