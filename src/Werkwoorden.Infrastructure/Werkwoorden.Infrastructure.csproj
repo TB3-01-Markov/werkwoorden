@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\Werkwoorden.Domain\Werkwoorden.Domain.csproj" />
@@ -14,8 +14,6 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    
-    
   </PropertyGroup>
 
 </Project>

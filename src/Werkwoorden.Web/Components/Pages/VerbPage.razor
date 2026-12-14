@@ -31,22 +31,22 @@
         </header>
 
         <dl class="forms">
-            <dt>Infinitief</dt>
+            <dt>@FormLabels.Infinitive</dt>
             <dd>@_verb.DisplayInfinitive</dd>
-            <dt>Imperfectum (ev)</dt>
+            <dt>@FormLabels.ImperfectumSingular</dt>
             <dd>@FormBuilder.Build(_verb, Tense.Imperfectum, FormBuilder.ThirdPerson).ReferenceDisplay</dd>
-            <dt>Imperfectum (mv)</dt>
+            <dt>@FormLabels.ImperfectumPlural</dt>
             <dd>@FormBuilder.Build(_verb, Tense.Imperfectum, new Subject(Person.Wij)).ReferenceDisplay</dd>
-            <dt>Voltooid deelwoord</dt>
+            <dt>@FormLabels.Participle</dt>
             <dd>@_verb.Participle</dd>
-            <dt>Perfectum</dt>
+            <dt>@FormLabels.Perfectum</dt>
             <dd>
                 @foreach (var phrase in FormBuilder.BuildAll(_verb, Tense.Perfectum, FormBuilder.ThirdPerson))
                 {
                     <AuxPhrase Phrase="phrase" />
                 }
             </dd>
-            <dt>Plusquamperfectum</dt>
+            <dt>@FormLabels.Plusquamperfectum</dt>
             <dd>
                 @foreach (var phrase in FormBuilder.BuildAll(_verb, Tense.Plusquamperfectum, FormBuilder.ThirdPerson))
                 {

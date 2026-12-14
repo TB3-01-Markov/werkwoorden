@@ -99,7 +99,7 @@ internal static class TestServices
         context.Services.AddSingleton(TimeProvider.System);
         context.Services.AddSingleton<IProgressStore>(progress);
         context.Services.AddScoped<ProgressService>();
-        context.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new ExerciseOptions()));
+        context.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new ExerciseOptions { SearchDelayMs = 0 }));
         context.Services.AddSingleton<IContentReportStore>(new InMemoryReportStore());
         context.Services.AddSingleton<DailyReportLimit>();
         context.Services.AddScoped<ReportLimits>();

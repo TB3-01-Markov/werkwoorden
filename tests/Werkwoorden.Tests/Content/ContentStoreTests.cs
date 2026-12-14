@@ -40,4 +40,16 @@ public class ContentStoreTests
     {
         Assert.Equal(expected, Store.Translation("lopen", language));
     }
+
+    [Fact]
+    public void Verbs_of_a_theme_match_the_theme_filter()
+    {
+        var store = ContentStore.Load();
+        foreach (var theme in store.Themes)
+        {
+            Assert.Equal(
+                Werkwoorden.Domain.Exercises.VerbSetPicker.Candidates(store.Verbs, Werkwoorden.Domain.Exercises.VerbSetRequest.ForTheme(theme.Id)),
+                store.VerbsOfTheme(theme.Id));
+        }
+    }
 }
