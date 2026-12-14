@@ -13,6 +13,12 @@ public static class LanguageEndpoints
             settings.InterfaceLanguage = culture is not null && LanguageSettings.InterfaceLanguages.Contains(culture)
                 ? culture
                 : LanguageSettings.DefaultInterfaceLanguage;
+
+            var chosen = context.Request.Cookies[LanguageSettings.TranslationCookie];
+            settings.TranslationChosen = chosen is not null && Content.ContentStore.TranslationLanguages.Contains(chosen);
+            settings.TranslationLanguage = settings.TranslationChosen
+                ? chosen!
+                : LanguageSettings.DefaultTranslationFor(settings.InterfaceLanguage);
             await next(context);
         });
 
@@ -26,6 +32,24 @@ public static class LanguageEndpoints
                 context.Response.Cookies.Append(
                     CookieRequestCultureProvider.DefaultCookieName,
                     CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(lang)),
+                    new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax, HttpOnly = true });
+            }
+
+            return Results.LocalRedirect(SafeReturnUrl(terug));
+        });
+
+        // GET /vertaling?lang=ru&terug=… — translation language; "auto" follows the interface language again.
+        endpoints.MapGet("/vertaling", (HttpContext context, string? lang, string? terug) =>
+        {
+            if (lang == "auto")
+            {
+                context.Response.Cookies.Delete(LanguageSettings.TranslationCookie);
+            }
+            else if (lang is not null && Content.ContentStore.TranslationLanguages.Contains(lang))
+            {
+                context.Response.Cookies.Append(
+                    LanguageSettings.TranslationCookie,
+                    lang,
                     new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax, HttpOnly = true });
             }
 

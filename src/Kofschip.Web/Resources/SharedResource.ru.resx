@@ -43,6 +43,7 @@
   <data name="Home_Intro" xml:space="preserve"><value>Тренируй нидерландские глаголы: imperfectum, perfectum, plusquamperfectum, неправильные глаголы и выбор hebben или zijn.</value></data>
   <data name="Home_Modes" xml:space="preserve"><value>Режимы</value></data>
   <data name="Home_Subtitle" xml:space="preserve"><value>Тренажёр нидерландских глаголов</value></data>
+  <data name="InterfaceLanguage" xml:space="preserve"><value>Интерфейс</value></data>
   <data name="Invullen_HintNote" xml:space="preserve"><value>«?» показывает первую букву; такое поле даёт вдвое меньше очков.</value></data>
   <data name="Invullen_Instruction" xml:space="preserve"><value>Впиши глагол в нужной форме. Инфинитив — в скобках.</value></data>
   <data name="Invullen_NoTexts" xml:space="preserve"><value>Для этого набора пока нет текстов.</value></data>
@@ -105,6 +106,7 @@
   <data name="Random_TooFew" xml:space="preserve"><value>Под эти фильтры подходит только {0} глаголов. Задания будут быстро повторяться.</value></data>
   <data name="Random_Verbs" xml:space="preserve"><value>Глаголы в наборе</value></data>
   <data name="ReadRule" xml:space="preserve"><value>Прочитать правило →</value></data>
+  <data name="SameAsInterface" xml:space="preserve"><value>Как язык интерфейса</value></data>
   <data name="Search_Button" xml:space="preserve"><value>Искать</value></data>
   <data name="Search_Label" xml:space="preserve"><value>Найди глагол по любой форме</value></data>
   <data name="Series_Result" xml:space="preserve"><value>Верно {0} из {1}</value></data>
@@ -125,6 +127,7 @@
   <data name="Theme_Sub" xml:space="preserve"><value>{0} глаголов · освоено {1} из {0}</value></data>
   <data name="Themes" xml:space="preserve"><value>Темы</value></data>
   <data name="Translate" xml:space="preserve"><value>Перевод</value></data>
+  <data name="TranslationLanguage" xml:space="preserve"><value>Перевод глаголов</value></data>
   <data name="Uitleg_Intro" xml:space="preserve"><value>Короткие правила с примерами на простом нидерландском.</value></data>
   <data name="VerbCount" xml:space="preserve"><value>Глаголов: {0}</value></data>
   <data name="Why" xml:space="preserve"><value>Почему?</value></data>

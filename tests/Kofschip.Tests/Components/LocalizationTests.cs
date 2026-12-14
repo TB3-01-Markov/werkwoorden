@@ -69,7 +69,7 @@ public class LocalizationTests : BunitContext
     {
         var cut = Render<LanguageSwitcher>();
 
-        var links = cut.FindAll("a");
+        var links = cut.FindAll(".lang-interface a");
         Assert.Equal(7, links.Count);
         Assert.Equal("/taal?lang=ru&terug=%2Fkiezen", links.Single(a => a.GetAttribute("lang") == "ru").GetAttribute("href"));
     }
@@ -83,5 +83,45 @@ public class LocalizationTests : BunitContext
     public void Return_address_must_be_local(string? url, string expected)
     {
         Assert.Equal(expected, LanguageEndpoints.SafeReturnUrl(url));
+    }
+}
+
+public class TranslationLanguageTests : BunitContext
+{
+    [Theory]
+    [InlineData("ru", "ru")]
+    [InlineData("fr", "fr")]
+    [InlineData("nl", "en")]
+    [InlineData("en", "en")]
+    public void Default_translation_follows_the_interface_and_dutch_gets_english(string ui, string expected)
+    {
+        Assert.Equal(expected, LanguageSettings.DefaultTranslationFor(ui));
+    }
+
+    [Fact]
+    public void Cards_use_the_translation_language_not_the_interface_language()
+    {
+        this.AddKofschip("/kaarten?thema=basis");
+        var settings = Services.GetRequiredService<LanguageSettings>();
+        settings.InterfaceLanguage = "en";
+        settings.TranslationLanguage = "uk";
+
+        var cut = Render<Kaarten>();
+        cut.FindAll(".side-switch button")[1].Click();
+
+        Assert.Contains(cut.FindAll(".form-small"), s => s.TextContent == "бути");
+    }
+
+    [Fact]
+    public void Switcher_lists_translation_languages_and_automatic()
+    {
+        this.AddKofschip("/werkwoorden");
+
+        var cut = Render<LanguageSwitcher>();
+
+        var links = cut.FindAll(".lang-translation a");
+        Assert.Equal(7, links.Count);
+        Assert.Equal("/vertaling?lang=auto&terug=%2Fwerkwoorden", links[0].GetAttribute("href"));
+        Assert.Equal("true", links[0].GetAttribute("aria-current"));
     }
 }

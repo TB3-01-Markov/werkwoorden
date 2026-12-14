@@ -1,3 +1,4 @@
+@using Kofschip.Content
 @using Kofschip.Web.Services
 @inject LanguageSettings Languages
 @inject NavigationManager Navigation
@@ -5,19 +6,34 @@
 
 <details class="lang-switch">
     <summary aria-label="@($"{L["Language"]}: {LanguageSettings.NativeName(Languages.InterfaceLanguage)}")">@Languages.InterfaceLanguage.ToUpperInvariant()</summary>
-    <ul>
-        @foreach (var language in LanguageSettings.InterfaceLanguages)
-        {
+    <div class="lang-menu">
+        <p class="lang-heading">@L["InterfaceLanguage"]</p>
+        <ul class="lang-interface">
+            @foreach (var language in LanguageSettings.InterfaceLanguages)
+            {
+                <li>
+                    <a href="@($"/taal?lang={language}&terug={Return}")" lang="@language" data-enhance-nav="false"
+                       aria-current="@(language == Languages.InterfaceLanguage ? "true" : null)">@LanguageSettings.NativeName(language)</a>
+                </li>
+            }
+        </ul>
+        <p class="lang-heading">@L["TranslationLanguage"]</p>
+        <ul class="lang-translation">
             <li>
-                <a href="@($"/taal?lang={language}&terug={Uri.EscapeDataString(ReturnPath)}")" lang="@language"
-                   aria-current="@(language == Languages.InterfaceLanguage ? "true" : null)" data-enhance-nav="false">
-                    @LanguageSettings.NativeName(language)
-                </a>
+                <a href="@($"/vertaling?lang=auto&terug={Return}")" data-enhance-nav="false"
+                   aria-current="@(!Languages.TranslationChosen ? "true" : null)">@L["SameAsInterface"]</a>
             </li>
-        }
-    </ul>
+            @foreach (var language in ContentStore.TranslationLanguages)
+            {
+                <li>
+                    <a href="@($"/vertaling?lang={language}&terug={Return}")" lang="@language" data-enhance-nav="false"
+                       aria-current="@(Languages.TranslationChosen && language == Languages.TranslationLanguage ? "true" : null)">@LanguageSettings.NativeName(language)</a>
+                </li>
+            }
+        </ul>
+    </div>
 </details>
 
 @code {
-    private string ReturnPath => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+    private string Return => Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri));
 }

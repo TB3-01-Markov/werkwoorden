@@ -24,12 +24,12 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-17 Guest progress | done | feature/us-17-guest-progress |
 | US-18 Mastered verbs | done | feature/us-18-mastered |
 | US-19 Interface language | done | feature/us-19-interface-language |
-| US-20 Translation language | next | |
-| US-21 Works on a phone | todo | |
+| US-20 Translation language | done | feature/us-20-translation-language |
+| US-21 Works on a phone | next | |
 | US-22 About and footer | todo | |
 | US-23 Report a mistake | todo | |
 | US-24 Content validation in the build | todo | |
 
 ## Next
 
-US-20: translation language as a separate setting; default = interface language, English for a Dutch interface.
+US-21: phone layout check — all MVP pages usable at 360 px; buttons and cards at least 44 px.

@@ -43,6 +43,7 @@
   <data name="Home_Intro" xml:space="preserve"><value>Übe niederländische Verben: Imperfectum, Perfectum, Plusquamperfectum, unregelmäßige Verben und hebben oder zijn.</value></data>
   <data name="Home_Modes" xml:space="preserve"><value>Modi</value></data>
   <data name="Home_Subtitle" xml:space="preserve"><value>Trainer für niederländische Verben</value></data>
+  <data name="InterfaceLanguage" xml:space="preserve"><value>Oberfläche</value></data>
   <data name="Invullen_HintNote" xml:space="preserve"><value>„?“ zeigt den ersten Buchstaben; das Feld gibt dann halbe Punkte.</value></data>
   <data name="Invullen_Instruction" xml:space="preserve"><value>Setze das Verb in der richtigen Form ein. Der Infinitiv steht in Klammern.</value></data>
   <data name="Invullen_NoTexts" xml:space="preserve"><value>Für dieses Set gibt es noch keine Texte.</value></data>
@@ -105,6 +106,7 @@
   <data name="Random_TooFew" xml:space="preserve"><value>Nur {0} Verben passen zu diesen Filtern. Die Übungen wiederholen sich schnell.</value></data>
   <data name="Random_Verbs" xml:space="preserve"><value>Verben in diesem Set</value></data>
   <data name="ReadRule" xml:space="preserve"><value>Regel lesen →</value></data>
+  <data name="SameAsInterface" xml:space="preserve"><value>Wie die Oberfläche</value></data>
   <data name="Search_Button" xml:space="preserve"><value>Suchen</value></data>
   <data name="Search_Label" xml:space="preserve"><value>Suche ein Verb nach jeder Form</value></data>
   <data name="Series_Result" xml:space="preserve"><value>{0} von {1} richtig</value></data>
@@ -125,6 +127,7 @@
   <data name="Theme_Sub" xml:space="preserve"><value>{0} Verben · {1} von {0} gelernt</value></data>
   <data name="Themes" xml:space="preserve"><value>Themen</value></data>
   <data name="Translate" xml:space="preserve"><value>Übersetzen</value></data>
+  <data name="TranslationLanguage" xml:space="preserve"><value>Übersetzung der Verben</value></data>
   <data name="Uitleg_Intro" xml:space="preserve"><value>Kurze Regeln mit Beispielen, in einfachem Niederländisch.</value></data>
   <data name="VerbCount" xml:space="preserve"><value>{0} Verben</value></data>
   <data name="Why" xml:space="preserve"><value>Warum?</value></data>
