@@ -32,7 +32,11 @@
   <data name="Counted_NoTrema" xml:space="preserve"><value>Accepté : écrit sans tréma</value></data>
   <data name="DidntKnow" xml:space="preserve"><value>Je ne savais pas</value></data>
   <data name="Dutch" xml:space="preserve"><value>Nederlands</value></data>
+  <data name="Error_Home" xml:space="preserve"><value>Vers la page d’accueil</value></data>
+  <data name="Error_Reference" xml:space="preserve"><value>Référence : {0}</value></data>
   <data name="Error_Reload" xml:space="preserve"><value>Recharger</value></data>
+  <data name="Error_Text" xml:space="preserve"><value>Cette page n’a pas pu être affichée. Ta progression est en sécurité. Réessaie ou retourne à la page d’accueil.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Un problème est survenu</value></data>
   <data name="Error_Unhandled" xml:space="preserve"><value>Une erreur inattendue s’est produite.</value></data>
   <data name="Example" xml:space="preserve"><value>Exemple</value></data>
   <data name="Field_Label" xml:space="preserve"><value>{0}, champ {1} sur {2}</value></data>
@@ -121,6 +125,7 @@
   <data name="Report" xml:space="preserve"><value>Signaler une erreur</value></data>
   <data name="Report_Comment" xml:space="preserve"><value>Qu’est-ce qui ne va pas ? (facultatif)</value></data>
   <data name="Report_Failed" xml:space="preserve"><value>L’envoi a échoué. Réessaie plus tard.</value></data>
+  <data name="Report_Limited" xml:space="preserve"><value>Merci ! Tu as envoyé beaucoup de signalements en peu de temps. Réessaie plus tard.</value></data>
   <data name="Report_Send" xml:space="preserve"><value>Envoyer</value></data>
   <data name="Report_Thanks" xml:space="preserve"><value>Merci ! Nous allons vérifier cet exercice.</value></data>
   <data name="SameAsInterface" xml:space="preserve"><value>Comme l’interface</value></data>

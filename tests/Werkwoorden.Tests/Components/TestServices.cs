@@ -101,6 +101,8 @@ internal static class TestServices
         context.Services.AddScoped<ProgressService>();
         context.Services.AddSingleton(Microsoft.Extensions.Options.Options.Create(new ExerciseOptions()));
         context.Services.AddSingleton<IContentReportStore>(new InMemoryReportStore());
+        context.Services.AddSingleton<DailyReportLimit>();
+        context.Services.AddScoped<ReportLimits>();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
         if (uri is not null)
         {

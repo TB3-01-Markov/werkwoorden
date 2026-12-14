@@ -32,7 +32,11 @@
   <data name="Counted_NoTrema" xml:space="preserve"><value>Counted: written without the trema</value></data>
   <data name="DidntKnow" xml:space="preserve"><value>Didn't know</value></data>
   <data name="Dutch" xml:space="preserve"><value>Nederlands</value></data>
+  <data name="Error_Home" xml:space="preserve"><value>To the start page</value></data>
+  <data name="Error_Reference" xml:space="preserve"><value>Reference: {0}</value></data>
   <data name="Error_Reload" xml:space="preserve"><value>Reload</value></data>
+  <data name="Error_Text" xml:space="preserve"><value>This page could not be shown. Your progress is safe. Try again, or go back to the start page.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Something went wrong</value></data>
   <data name="Error_Unhandled" xml:space="preserve"><value>An unexpected error has occurred.</value></data>
   <data name="Example" xml:space="preserve"><value>Example</value></data>
   <data name="Field_Label" xml:space="preserve"><value>{0}, field {1} of {2}</value></data>
@@ -121,6 +125,7 @@
   <data name="Report" xml:space="preserve"><value>Report a mistake</value></data>
   <data name="Report_Comment" xml:space="preserve"><value>What is wrong? (optional)</value></data>
   <data name="Report_Failed" xml:space="preserve"><value>Sending failed. Please try again later.</value></data>
+  <data name="Report_Limited" xml:space="preserve"><value>Thank you! You have sent many reports in a short time. Please try again later.</value></data>
   <data name="Report_Send" xml:space="preserve"><value>Send</value></data>
   <data name="Report_Thanks" xml:space="preserve"><value>Thank you! We will check this task.</value></data>
   <data name="SameAsInterface" xml:space="preserve"><value>Same as the interface</value></data>

@@ -55,8 +55,14 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 | F1 | B-01 large progress broke the connection; B-04 deep normalize of stored progress | #36 | 237 |
 | F2 | B-02 two open tabs overwrote each other's progress | #37 | 243 |
 | F3 | B-03 double clicks, B-07 seed in the address, B-10 keys with modifiers, B-13 small fixes | #38 | 247 |
-| F4 | B-06 content checked at startup and /healthz, B-11 duplicate ids, B-12 strict enum names, S-01 safe theory Markdown | (this PR) | 268 |
+| F4 | B-06 content checked at startup and /healthz, B-11 duplicate ids, B-12 strict enum names, S-01 safe theory Markdown | #39 | 268 |
+| F5 | B-05 control characters in return addresses, S-02…S-08 hosting and security | (this PR) | 277 |
 
 ## Next
 
-v2, starting with US-25 (accounts). Before that: deploy to velixir (check WebSockets, a persistent volume for SQLite, .NET 10 support).
+v2, starting with US-25 (accounts). Before that: deploy to velixir. Checklist:
+- WebSockets through the proxy, .NET 10 support;
+- a persistent volume for SQLite and `ConnectionStrings__Werkwoorden="Data Source=/data/werkwoorden.db"` (the site does not start if the folder is missing, D-94);
+- `Hosting__KnownProxies__0=<proxy address>` or `Hosting__TrustAllProxies=true` (D-93);
+- `AllowedHosts=<the site's domain>`;
+- health check on `/healthz`.

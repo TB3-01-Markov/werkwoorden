@@ -32,7 +32,7 @@ public static class LanguageEndpoints
                 context.Response.Cookies.Append(
                     CookieRequestCultureProvider.DefaultCookieName,
                     CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(lang)),
-                    new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax, HttpOnly = true });
+                    new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax, HttpOnly = true, Secure = context.Request.IsHttps });
             }
 
             return Results.LocalRedirect(SafeReturnUrl(terug));
@@ -50,7 +50,7 @@ public static class LanguageEndpoints
                 context.Response.Cookies.Append(
                     LanguageSettings.TranslationCookie,
                     lang,
-                    new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax, HttpOnly = true });
+                    new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax, HttpOnly = true, Secure = context.Request.IsHttps });
             }
 
             return Results.LocalRedirect(SafeReturnUrl(terug));
@@ -58,9 +58,16 @@ public static class LanguageEndpoints
         return endpoints;
     }
 
-    /// <summary>Only local paths are allowed as a return address (no open redirects).</summary>
+    /// <summary>
+    /// Only local paths are allowed as a return address (no open redirects). Control characters are refused
+    /// too: browsers drop tabs and line breaks, so "/\t/evil.example" would become "//evil.example",
+    /// and <c>Results.LocalRedirect</c> throws on them (a 500 instead of a redirect).
+    /// </summary>
     public static string SafeReturnUrl(string? url) =>
-        !string.IsNullOrEmpty(url) && url.StartsWith('/') && !url.StartsWith("//", StringComparison.Ordinal) && !url.StartsWith("/\\", StringComparison.Ordinal)
+        !string.IsNullOrEmpty(url)
+        && url[0] == '/'
+        && (url.Length == 1 || (url[1] != '/' && url[1] != '\\'))
+        && !url.Any(char.IsControl)
             ? url
             : "/";
 }

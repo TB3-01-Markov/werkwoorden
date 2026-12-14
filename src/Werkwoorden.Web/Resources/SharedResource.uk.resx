@@ -32,7 +32,11 @@
   <data name="Counted_NoTrema" xml:space="preserve"><value>Зараховано: написано без треми</value></data>
   <data name="DidntKnow" xml:space="preserve"><value>Не знав</value></data>
   <data name="Dutch" xml:space="preserve"><value>Nederlands</value></data>
+  <data name="Error_Home" xml:space="preserve"><value>На головну</value></data>
+  <data name="Error_Reference" xml:space="preserve"><value>Код помилки: {0}</value></data>
   <data name="Error_Reload" xml:space="preserve"><value>Перезавантажити</value></data>
+  <data name="Error_Text" xml:space="preserve"><value>Цю сторінку не вдалося показати. Твій прогрес збережено. Спробуй ще раз або повернись на головну.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Щось пішло не так</value></data>
   <data name="Error_Unhandled" xml:space="preserve"><value>Сталася неочікувана помилка.</value></data>
   <data name="Example" xml:space="preserve"><value>Приклад</value></data>
   <data name="Field_Label" xml:space="preserve"><value>{0}, поле {1} з {2}</value></data>
@@ -121,6 +125,7 @@
   <data name="Report" xml:space="preserve"><value>Повідомити про помилку</value></data>
   <data name="Report_Comment" xml:space="preserve"><value>Що не так? (необов’язково)</value></data>
   <data name="Report_Failed" xml:space="preserve"><value>Не вдалося надіслати. Спробуй пізніше.</value></data>
+  <data name="Report_Limited" xml:space="preserve"><value>Дякуємо! Ти надіслав багато повідомлень за короткий час. Спробуй пізніше.</value></data>
   <data name="Report_Send" xml:space="preserve"><value>Надіслати</value></data>
   <data name="Report_Thanks" xml:space="preserve"><value>Дякуємо! Ми перевіримо це завдання.</value></data>
   <data name="SameAsInterface" xml:space="preserve"><value>Як мова інтерфейсу</value></data>

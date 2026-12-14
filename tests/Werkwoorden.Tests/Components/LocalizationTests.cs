@@ -98,6 +98,9 @@ public class LocalizationTests : BunitContext
     [InlineData("https://evil.example", "/")]
     [InlineData("//evil.example", "/")]
     [InlineData("/\\evil.example", "/")]
+    [InlineData("/\t/evil.example", "/")]
+    [InlineData("/\r\n/evil.example", "/")]
+    [InlineData("/", "/")]
     [InlineData(null, "/")]
     public void Return_address_must_be_local(string? url, string expected)
     {
