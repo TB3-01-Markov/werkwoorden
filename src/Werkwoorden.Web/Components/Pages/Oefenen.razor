@@ -28,7 +28,7 @@
     <ul class="theme-list card" aria-label="@L["Tab_Themes"]">
         @foreach (var theme in Content.Themes)
         {
-            var themeVerbs = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id));
+            var themeVerbs = Content.VerbsOfTheme(theme.Id);
             var count = themeVerbs.Count;
             var mastered = themeVerbs.Count(v => Progress.IsMastered(v.Id));
             var selected = _request.Filter.Theme == theme.Id;

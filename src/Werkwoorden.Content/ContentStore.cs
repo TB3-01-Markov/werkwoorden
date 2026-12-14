@@ -15,6 +15,7 @@ public sealed class ContentStore
     private readonly Dictionary<string, Verb> _verbsById;
     private readonly Dictionary<string, Theme> _themesById;
     private readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> _translations;
+    private readonly Dictionary<string, IReadOnlyList<Verb>> _verbsByTheme;
 
     /// <summary>Builds the in-memory store and its indexes from raw content.</summary>
     public ContentStore(ContentData data)
@@ -28,6 +29,10 @@ public sealed class ContentStore
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
         _themesById = data.Themes.GroupBy(t => t.Id, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        _verbsByTheme = _themesById.Keys.ToDictionary(
+            id => id,
+            id => (IReadOnlyList<Verb>)data.Verbs.Where(v => v.Themes.Contains(id, StringComparer.OrdinalIgnoreCase)).ToList(),
+            StringComparer.OrdinalIgnoreCase);
         Feedback = new FeedbackTexts(data.Feedback);
         SearchIndex = new VerbSearchIndex(data.Verbs, v => _translations.Values
             .Select(map => map.GetValueOrDefault(v.Id))
@@ -56,6 +61,9 @@ public sealed class ContentStore
     public Verb? FindVerb(string id) => _verbsById.GetValueOrDefault(id.Trim());
 
     public Theme? FindTheme(string id) => _themesById.GetValueOrDefault(id.Trim());
+
+    /// <summary>The verbs of a theme in frequency order; computed once (content does not change).</summary>
+    public IReadOnlyList<Verb> VerbsOfTheme(string themeId) => _verbsByTheme.GetValueOrDefault(themeId.Trim()) ?? [];
 
     /// <summary>Translation of a verb in <paramref name="language"/>; falls back to English.</summary>
     public string Translation(string verbId, string language)

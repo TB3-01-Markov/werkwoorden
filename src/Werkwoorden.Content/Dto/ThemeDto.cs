@@ -1,5 +1,3 @@
-using Werkwoorden.Domain.Exercises;
-using Werkwoorden.Domain.Grammar;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Content.Dto;

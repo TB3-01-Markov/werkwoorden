@@ -78,10 +78,10 @@
     public static string SideLabel(CardSide side, Microsoft.Extensions.Localization.IStringLocalizer localizer) => side switch
     {
         CardSide.Picture => localizer["Side_Picture"],
-        CardSide.Infinitive => "Infinitief",
-        CardSide.Imperfectum => "Imperfectum",
-        CardSide.Perfectum => "Perfectum",
-        _ => "Plusquamperfectum",
+        CardSide.Infinitive => FormLabels.Infinitive,
+        CardSide.Imperfectum => FormLabels.Imperfectum,
+        CardSide.Perfectum => FormLabels.Perfectum,
+        _ => FormLabels.Plusquamperfectum,
     };
 
     private async Task OnFlip()

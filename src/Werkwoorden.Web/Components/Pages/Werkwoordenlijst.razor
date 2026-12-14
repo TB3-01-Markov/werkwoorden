@@ -9,6 +9,7 @@
 @inject ProgressService Progress
 @inject LanguageSettings Languages
 @inject NavigationManager Navigation
+@inject Microsoft.Extensions.Options.IOptions<ExerciseOptions> Timing
 
 <PageTitle>Werkwoordenlijst — Werkwoorden</PageTitle>
 
@@ -116,8 +117,23 @@ else
     private VerbFilter _filter = new();
     private string _query = string.Empty;
 
-    private IReadOnlyList<Verb> Shown =>
-        _filter.Apply(string.IsNullOrWhiteSpace(_query) ? Content.Verbs : Content.SearchIndex.Search(_query));
+    private IReadOnlyList<Verb> _shown = [];
+    private int _searchNumber;
+    private bool _skipRender;
+    private bool _disposed;
+
+    /// <summary>The verbs on screen; computed once per change of search or filter, not on every use.</summary>
+    private IReadOnlyList<Verb> Shown => _shown;
+
+    private void Refresh() =>
+        _shown = _filter.Apply(string.IsNullOrWhiteSpace(_query) ? Content.Verbs : Content.SearchIndex.Search(_query));
+
+    protected override bool ShouldRender()
+    {
+        var render = !_skipRender;
+        _skipRender = false;
+        return render;
+    }
 
     private int FilterCount => _filter.ToQuery().Count;
 
@@ -142,7 +158,11 @@ else
 
     private void OnProgressChanged() => InvokeAsync(StateHasChanged);
 
-    public void Dispose() => Progress.Changed -= OnProgressChanged;
+    public void Dispose()
+    {
+        _disposed = true;
+        Progress.Changed -= OnProgressChanged;
+    }
 
     protected override void OnInitialized()
     {
@@ -150,6 +170,7 @@ else
         var query = QueryReader.From(Navigation.Uri);
         _filter = VerbFilter.Parse(query);
         _query = query("q") ?? string.Empty;
+        Refresh();
     }
 
     /// <summary>
@@ -167,10 +188,33 @@ else
         return query.Length == 0 ? page : $"{page}?{query}";
     }
 
-    private void OnSearch(ChangeEventArgs e)
+    /// <summary>
+    /// Searches after a short pause instead of on every key: fewer round trips, and no re-render that could
+    /// overwrite letters typed in the meantime on a slow connection.
+    /// </summary>
+    private async Task OnSearch(ChangeEventArgs e)
     {
         _query = e.Value?.ToString() ?? string.Empty;
+        var delay = Timing.Value.SearchDelayMs;
+        if (delay <= 0)
+        {
+            Refresh();
+            SyncUrl();
+            return;
+        }
+
+        var search = ++_searchNumber;
+        _skipRender = true;
+        await Task.Delay(delay);
+        if (_disposed || search != _searchNumber)
+        {
+            _skipRender = true;
+            return;   // a newer key press will search
+        }
+
+        Refresh();
         SyncUrl();
+        StateHasChanged();
     }
 
     private void OnKind(ChangeEventArgs e) => Update(_filter with
@@ -196,6 +240,7 @@ else
     private void Update(VerbFilter filter)
     {
         _filter = filter;
+        Refresh();
         SyncUrl();
     }
 
@@ -203,6 +248,8 @@ else
     {
         _query = string.Empty;
         _filter = new VerbFilter();
+        _searchNumber++;
+        Refresh();
         SyncUrl();
     }
 

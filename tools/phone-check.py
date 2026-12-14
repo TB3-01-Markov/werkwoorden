@@ -1,12 +1,19 @@
 # Checks every MVP page at 360 px: no horizontal scrolling, touch targets >= 44 px, no JS errors.
-# Usage: run the site on http://localhost:5199, then: python3 tools/phone-check.py (needs: pip install playwright, Chrome).
-import sys, json
+# Usage: run the site, then: python3 tools/phone-check.py [--base URL] [--chrome PATH] [--shots DIR]
+# Needs: pip install playwright, and Chrome (or omit --chrome to use Playwright's own Chromium).
+import argparse, os, tempfile
 from playwright.sync_api import sync_playwright
-base = "http://localhost:5199"
+parser = argparse.ArgumentParser(description="Phone layout check for every MVP page.")
+parser.add_argument("--base", default="http://localhost:5199", help="address of the running site")
+parser.add_argument("--chrome", default="/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None,
+                    help="Chrome executable (default: /usr/bin/google-chrome if present)")
+parser.add_argument("--shots", default=tempfile.gettempdir(), help="folder for screenshots")
+args = parser.parse_args()
+base = args.base.rstrip("/")
 pages = ["/", "/oefenen", "/kaarten?thema=beweging", "/kiezen?thema=beweging&seed=3", "/invullen?thema=beweging",
          "/werkwoorden", "/werkwoorden/lopen", "/uitleg", "/uitleg/kofschip", "/over", "/nope"]
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=args.chrome, args=["--no-sandbox"])
     ctx = b.new_context(viewport={"width": 360, "height": 740}, device_scale_factor=1, is_mobile=True, has_touch=True)
     pg = ctx.new_page()
     errors = []
@@ -23,7 +30,7 @@ with sync_playwright() as p:
           return {over, small: small.slice(0,6)};
         }""")
         name = path.strip("/").replace("/", "_").replace("?", "_").replace("&", "_").replace("=", "-") or "home"
-        pg.screenshot(path=f"/tmp/werkwoorden-shots-{name}.png", full_page=False)
+        pg.screenshot(path=os.path.join(args.shots, f"werkwoorden-shots-{name}.png"), full_page=False)
         print(path, "overflow:", r["over"], "small:", r["small"])
     print("js errors:", errors[:3])
     b.close()
