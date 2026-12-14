@@ -21,13 +21,28 @@
 }
 else
 {
-    <VerbSetBar Request="_request" Count="_deck.Cards.Count" Mode="kaarten" />
+    <div class="set-row">
+        <VerbSetBar Request="_request" Count="_deck.Cards.Count" Mode="kaarten" />
+        <button type="button" id="shuffle" class="btn icon-btn" aria-label="Shuffle the cards" @onclick="Shuffle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>
+        </button>
+    </div>
+
+    <div class="segmented side-switch" role="group" aria-label="Show on all cards">
+        @foreach (var side in Enum.GetValues<CardSide>())
+        {
+            <button type="button" aria-pressed="@(_deck.CommonSide == side ? "true" : "false")" @onclick="() => _deck.ShowAll(side)">
+                @VerbCard.SideLabel(side)
+            </button>
+        }
+    </div>
+
     <AuxLegend />
 
     <div class="card-grid">
         @foreach (var card in _deck.Cards)
         {
-            <VerbCard @key="card.Verb.Id" Card="card" TranslationLanguage="@Languages.TranslationLanguage" />
+            <VerbCard @key="card.Verb.Id" Card="card" TranslationLanguage="@Languages.TranslationLanguage" OnFlipped="CardChanged" />
         }
     </div>
 }
@@ -53,6 +68,13 @@ else
             StateHasChanged();
         }
     }
+
+    // Re-renders the toolbar when one card changes (the common side may no longer be common).
+    private void CardChanged()
+    {
+    }
+
+    private void Shuffle() => _deck?.Shuffle(Random.Shared);
 
     private void Load(VerbSetRequest request)
     {
