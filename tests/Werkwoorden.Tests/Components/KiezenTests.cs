@@ -177,3 +177,35 @@ public class KiezenSummaryTests : BunitContext
         Assert.StartsWith("1 / 10", cut.Find(".exercise-count").TextContent.Trim());
     }
 }
+
+public class KiezenDisposeTests : BunitContext
+{
+    public KiezenDisposeTests()
+    {
+        this.AddWerkwoorden("/kiezen?thema=beweging&seed=11");
+    }
+
+    [Fact]
+    public async Task Leaving_the_page_during_auto_next_does_not_throw()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 30));
+        cut.FindAll(".option").First(o => o.TextContent[1..] == cut.Instance.CurrentCorrect).Click();
+
+        var unobserved = new List<Exception>();
+        EventHandler<UnobservedTaskExceptionEventArgs> handler = (_, e) => unobserved.Add(e.Exception);
+        TaskScheduler.UnobservedTaskException += handler;
+        try
+        {
+            await DisposeComponentsAsync();
+            await Task.Delay(150);
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+        finally
+        {
+            TaskScheduler.UnobservedTaskException -= handler;
+        }
+
+        Assert.Empty(unobserved);
+    }
+}
