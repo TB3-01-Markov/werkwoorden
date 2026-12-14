@@ -66,3 +66,51 @@ public class InvullenTests : BunitContext
         Assert.Contains("op", cut.Instance.AnswersFor(1));
     }
 }
+
+public class InvullenCheckTests : BunitContext
+{
+    private readonly InMemoryProgressStore _progress;
+
+    public InvullenCheckTests()
+    {
+        _progress = this.AddKofschip("/invullen?thema=eten");
+    }
+
+    private static void Fill(IRenderedComponent<Invullen> cut, int count, Func<int, string> value)
+    {
+        for (var f = 0; f < count; f++)
+        {
+            cut.Find($"#field-{f}").Input(value(f));
+        }
+    }
+
+    [Fact]
+    public void Correct_fields_are_green_and_wrong_ones_struck_through_with_the_correct_form()
+    {
+        var cut = Render<Invullen>();
+        var count = cut.FindAll(".gap-input").Count;
+        Fill(cut, count, f => f == 1 ? "gekookd" : cut.Instance.AnswersFor(f)[0]);
+
+        cut.Find("#check").Click();
+
+        Assert.Contains("ok-answer", cut.Find("#field-0").ClassList);
+        Assert.Equal("gekookd", cut.Find("#field-1 s").TextContent.Replace("wrong: ", ""));
+        Assert.Equal("gekookt", cut.Find("#field-1 .ok-answer").TextContent.Replace("correct: ", ""));
+        Assert.Contains($"{count - 1} of {count} correct", cut.Find(".result-line").TextContent);
+        Assert.Single(_progress.Saved.Mistakes);
+    }
+
+    [Fact]
+    public void Perfect_text_gets_the_bonus_and_next_needs_a_button()
+    {
+        var cut = Render<Invullen>();
+        var count = cut.FindAll(".gap-input").Count;
+        Fill(cut, count, f => cut.Instance.AnswersFor(f)[0].ToUpperInvariant() + "  ");
+
+        cut.Find("#check").Click();
+
+        Assert.Contains("no mistakes", cut.Find(".result-line").TextContent);
+        Assert.True(_progress.Saved.Points >= count * 2 + 3);
+        Assert.NotNull(cut.Find(".summary"));
+    }
+}
