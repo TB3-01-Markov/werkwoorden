@@ -94,7 +94,7 @@
 
     protected override void OnParametersSet()
     {
-        _verb = Content.FindVerb(Uri.UnescapeDataString(Id));
+        _verb = Content.FindVerb(Id);
         if (_verb is null)
         {
             Navigation.NotFound();

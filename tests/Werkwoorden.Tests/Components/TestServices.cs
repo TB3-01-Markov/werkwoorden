@@ -45,6 +45,24 @@ internal sealed class InMemoryReportStore : IContentReportStore
 
 internal static class TestServices
 {
+    /// <summary>
+    /// A second click that arrives before the browser has the new screen. Blazor Server still runs the
+    /// old button's handler then; bUnit drops old handlers at once, so the page method is called directly.
+    /// </summary>
+    public static Task SecondClick<T>(Bunit.IRenderedComponent<T> cut, string method)
+        where T : Microsoft.AspNetCore.Components.IComponent
+    {
+        var info = typeof(T).GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            ?? throw new InvalidOperationException($"{typeof(T).Name}.{method} not found");
+        return cut.InvokeAsync(async () =>
+        {
+            if (info.Invoke(cut.Instance, null) is Task task)
+            {
+                await task;
+            }
+        });
+    }
+
     public static readonly ContentStore Store = ContentStore.Load();
 
     /// <summary>Exercise timing for this test (can be changed after services were built).</summary>

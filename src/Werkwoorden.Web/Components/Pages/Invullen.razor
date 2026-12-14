@@ -108,7 +108,7 @@ else
         </ul>
         @if (_textIndex + 1 < _texts.Count)
         {
-            <button type="button" id="next-text" class="btn btn-primary" @onclick="() => StartText(_textIndex + 1)">@L["NextText"]</button>
+            <button type="button" id="next-text" class="btn btn-primary" @onclick="NextText">@L["NextText"]</button>
         }
         else
         {
@@ -149,9 +149,28 @@ else
         _earned = 0;
     }
 
+    /// <summary>
+    /// In Blazor Server a second click can arrive before the browser has the new screen,
+    /// so every state change checks that it is still allowed (review B-03).
+    /// </summary>
+    private void NextText()
+    {
+        if (_texts is null || _result is null || _textIndex + 1 >= _texts.Count)
+        {
+            return;
+        }
+
+        StartText(_textIndex + 1);
+    }
+
     private async Task Check()
     {
-        var text = _texts![_textIndex];
+        if (_texts is not { Count: > 0 } || _result is not null)
+        {
+            return;   // already checked (double click)
+        }
+
+        var text = _texts[_textIndex];
         _result = AnswerChecker.CheckText(text, _values, _hinted);
         _earned = await Progress.RecordAnswersAsync(
             Modes.Invullen,

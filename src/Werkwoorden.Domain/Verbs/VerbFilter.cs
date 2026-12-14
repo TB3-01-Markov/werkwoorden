@@ -1,6 +1,10 @@
 namespace Werkwoorden.Domain.Verbs;
 
-/// <summary>Kind of verb for filtering. Irregular = strong or mixed.</summary>
+/// <summary>
+/// Kind of verb for the reference filter (<c>type=</c>): <see cref="Irregular"/> means strong verbs only;
+/// mixed verbs have their own kind. (The random set's "irregular only" option is wider: strong and mixed,
+/// see <see cref="Verb.IsIrregular"/>.)
+/// </summary>
 public enum VerbKind
 {
     Regular,

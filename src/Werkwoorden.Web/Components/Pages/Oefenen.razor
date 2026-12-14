@@ -39,7 +39,7 @@
                         <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
                         <span class="theme-sub">@L["Theme_Sub", count, mastered]</span>
                     </span>
-                    <span class="mastery-bar" aria-hidden="true"><span style="width: @(mastered * 100 / count)%"></span></span>
+                    <span class="mastery-bar" aria-hidden="true"><span style="width: @(count == 0 ? 0 : mastered * 100 / count)%"></span></span>
                     <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
                 </button>
             </li>

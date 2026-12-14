@@ -41,9 +41,18 @@ public abstract class ExercisePage : ComponentBase
     protected override void OnInitialized()
     {
         var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
-        if (!fromUrl.IsEmpty)
+        if (fromUrl.IsEmpty)
         {
-            LoadSet(fromUrl);
+            return;
+        }
+
+        LoadSet(fromUrl);
+        if (fromUrl.Seed is null)
+        {
+            // Put the chosen seed in the address (review B-07). During prerender this answers with a
+            // redirect, so the prerendered and the interactive page show the same questions,
+            // and the address can be shared.
+            Navigation.NavigateTo(Navigation.GetUriWithQueryParameter("seed", Request.Seed), replace: true);
         }
     }
 

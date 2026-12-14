@@ -93,10 +93,24 @@ else
         try
         {
             _self = DotNetObjectReference.Create(this);
-            var module = await JS.InvokeAsync<IJSObjectReference?>("import", "./js/keys.js");
-            _keys = module is null ? null : await module.InvokeAsync<IJSObjectReference?>("listen", _self);
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/keys.js");
+            if (_disposed)
+            {
+                return;
+            }
+
+            var keys = await module.InvokeAsync<IJSObjectReference>("listen", _self);
+            if (_disposed)
+            {
+                // The page was closed while the listener was being set up: remove it again.
+                await keys.InvokeVoidAsync("dispose");
+                await keys.DisposeAsync();
+                return;
+            }
+
+            _keys = keys;
         }
-        catch (Exception ex) when (ex is JSException or InvalidOperationException or TaskCanceledException)
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException or OperationCanceledException)
         {
             // Keyboard shortcuts are a convenience; the buttons still work.
         }
@@ -187,6 +201,12 @@ else
 
     private Task Next()
     {
+        // A double click (or Enter right after a click) must not skip a question (review B-03).
+        if (_chosen is null || _questions is null || _index >= _questions.Count)
+        {
+            return Task.CompletedTask;
+        }
+
         _index++;
         ResetAnswer();
         return Task.CompletedTask;

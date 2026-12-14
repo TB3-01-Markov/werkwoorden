@@ -113,4 +113,35 @@ public class InvullenCheckTests : BunitContext
         Assert.True(_progress.Saved.Points >= count * 2 + 3);
         Assert.NotNull(cut.Find(".summary"));
     }
+
+    [Fact]
+    public async Task Double_click_on_check_counts_the_text_once()
+    {
+        var cut = Render<Invullen>();
+        var count = cut.FindAll(".gap-input").Count;
+        Fill(cut, count, f => TestServices.TextAnswers("eten", f)[0]);
+
+        cut.Find("#check").Click();
+        var points = _progress.Saved.Points;
+        await TestServices.SecondClick(cut, "Check");
+
+        Assert.Equal(points, _progress.Saved.Points);
+        Assert.Equal(1, _progress.Saves);
+    }
+
+    [Fact]
+    public async Task Double_click_on_next_text_does_not_skip_or_crash()
+    {
+        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/invullen?set=willekeurig&n=10&seed=3");
+        var cut = Render<Invullen>();
+        cut.Find("#check").Click();
+        var first = cut.Find(".invullen-text").TextContent;
+
+        cut.Find("#next-text").Click();
+        await TestServices.SecondClick(cut, "NextText");
+
+        Assert.NotEqual(first, cut.Find(".invullen-text").TextContent);
+        Assert.NotNull(cut.Find("#check"));
+        Assert.Contains("Text 2 of", cut.Markup);
+    }
 }
