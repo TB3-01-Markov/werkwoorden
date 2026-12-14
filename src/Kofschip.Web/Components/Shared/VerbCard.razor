@@ -1,0 +1,89 @@
+@using Kofschip.Content
+@using Kofschip.Domain.Exercises
+@using Kofschip.Domain.Grammar
+@using Kofschip.Domain.Verbs
+@inject ContentStore Content
+@* One flip card. The whole card is a button: click, tap, Enter or Space shows the next side. *@
+
+<div class="verb-card @(Card.Verb.UsesZijn ? "has-zijn" : "")">
+    <button type="button" class="verb-card-face" @onclick="OnFlip"
+            aria-label="@($"{Card.Verb.DisplayInfinitive}: {SideLabel(Card.Side)}. Next form")">
+        <span class="side-label">@SideLabel(Card.Side)</span>
+        <span class="side-body" aria-live="polite">
+            @switch (Card.Side)
+            {
+                case CardSide.Picture:
+                    <span class="side-picture">
+                        @if (Card.Verb.Icon is not null)
+                        {
+                            <VerbIcon Verb="Card.Verb" Size="68" />
+                        }
+                        else
+                        {
+                            <span class="form-big">@Card.Verb.DisplayInfinitive</span>
+                        }
+                    </span>
+                    break;
+                case CardSide.Infinitive:
+                    <span class="form-big">@Card.Verb.DisplayInfinitive</span>
+                    <span class="form-small">@Content.Translation(Card.Verb.Id, TranslationLanguage)</span>
+                    break;
+                case CardSide.Imperfectum:
+                    <span class="form-big">@FormBuilder.Build(Card.Verb, Tense.Imperfectum, FormBuilder.ThirdPerson).ReferenceDisplay</span>
+                    <span class="form-small">mv. @FormBuilder.Build(Card.Verb, Tense.Imperfectum, new Subject(Person.Wij)).ReferenceDisplay</span>
+                    break;
+                default:
+                    var tense = Card.Side == CardSide.Perfectum ? Tense.Perfectum : Tense.Plusquamperfectum;
+                    <span class="form-aux">
+                        @foreach (var (phrase, index) in FormBuilder.BuildAll(Card.Verb, tense, FormBuilder.ThirdPerson).Select((p, i) => (p, i)))
+                        {
+                            @if (index > 0)
+                            {
+                                <span class="muted"> / </span>
+                            }
+                            <span class="@(phrase.Auxiliary == Auxiliary.Zijn ? "aux-zijn" : "aux-hebben")"><AuxIcon Auxiliary="phrase.Auxiliary!.Value" />@phrase.Parts[0].Main</span>
+                        }
+                    </span>
+                    <span class="form-big">@Card.Verb.Participle</span>
+                    break;
+            }
+        </span>
+        <span class="dots" aria-hidden="true">
+            @for (var i = 0; i < Flashcard.SideCount; i++)
+            {
+                <span class="dot @(i == (int)Card.Side ? "on" : "")"></span>
+            }
+        </span>
+    </button>
+    @ChildContent
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Flashcard Card { get; set; } = default!;
+
+    [Parameter]
+    public string TranslationLanguage { get; set; } = "en";
+
+    [Parameter]
+    public EventCallback OnFlipped { get; set; }
+
+    /// <summary>Extra content under the face (self-check buttons).</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    public static string SideLabel(CardSide side) => side switch
+    {
+        CardSide.Picture => "Picture",
+        CardSide.Infinitive => "Infinitief",
+        CardSide.Imperfectum => "Imperfectum",
+        CardSide.Perfectum => "Perfectum",
+        _ => "Plusquamperfectum",
+    };
+
+    private async Task OnFlip()
+    {
+        Card.Flip();
+        await OnFlipped.InvokeAsync();
+    }
+}

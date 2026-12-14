@@ -1,0 +1,88 @@
+using Bunit;
+using Kofschip.Content;
+using Kofschip.Domain.Exercises;
+using Kofschip.Web.Components.Pages;
+using Kofschip.Web.Components.Shared;
+using Kofschip.Web.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Kofschip.Tests.Components;
+
+public class KaartenTests : BunitContext
+{
+    public KaartenTests()
+    {
+        Services.AddSingleton(ContentStore.Load());
+        Services.AddScoped<LanguageSettings>();
+        Services.AddScoped<BrowserStorage>();
+        JSInterop.Mode = JSRuntimeMode.Loose;
+    }
+
+    private Flashcard Card(string id) => new(Services.GetRequiredService<ContentStore>().FindVerb(id)!);
+
+    [Fact]
+    public void Card_cycles_picture_infinitive_imperfectum_perfectum_plusquamperfectum()
+    {
+        var cut = Render<VerbCard>(p => p.Add(c => c.Card, Card("lopen")));
+        var labels = new List<string>();
+        var bodies = new List<string>();
+
+        for (var i = 0; i < 6; i++)
+        {
+            labels.Add(cut.Find(".side-label").TextContent);
+            bodies.Add(cut.Find(".side-body").TextContent);
+            cut.Find(".verb-card-face").Click();
+        }
+
+        Assert.Equal(["Picture", "Infinitief", "Imperfectum", "Perfectum", "Plusquamperfectum", "Picture"], labels);
+        Assert.Contains("liep", bodies[2]);
+        Assert.Contains("liepen", bodies[2]);
+        Assert.Contains("heeft", bodies[3]);
+        Assert.Contains("is", bodies[3]);
+        Assert.Contains("gelopen", bodies[3]);
+        Assert.Contains("had", bodies[4]);
+        Assert.Contains("was", bodies[4]);
+    }
+
+    [Fact]
+    public void Every_side_shows_five_dots_with_the_current_one_on()
+    {
+        var cut = Render<VerbCard>(p => p.Add(c => c.Card, Card("lopen")));
+        cut.Find(".verb-card-face").Click();
+
+        var dots = cut.FindAll(".dot");
+        Assert.Equal(5, dots.Count);
+        Assert.Contains("on", dots[1].ClassList);
+    }
+
+    [Fact]
+    public void Card_is_a_button_so_enter_and_space_work()
+    {
+        var cut = Render<VerbCard>(p => p.Add(c => c.Card, Card("lopen")));
+
+        Assert.Equal("BUTTON", cut.Find(".verb-card-face").TagName);
+    }
+
+    [Fact]
+    public void Hebben_and_zijn_differ_on_the_perfectum_side()
+    {
+        var card = Card("lopen");
+        card.Show(CardSide.Perfectum);
+
+        var cut = Render<VerbCard>(p => p.Add(c => c.Card, card));
+
+        Assert.NotNull(cut.Find(".aux-hebben svg[aria-label=hebben]"));
+        Assert.NotNull(cut.Find(".aux-zijn svg[aria-label=zijn]"));
+    }
+
+    [Fact]
+    public void Page_shows_the_theme_from_the_url()
+    {
+        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/kaarten?thema=dagritme");
+
+        var cut = Render<Kaarten>();
+
+        Assert.Equal(8, cut.FindAll(".verb-card").Count);
+        Assert.Contains("Daily routine · 8", cut.Find(".set-bar").TextContent);
+    }
+}
