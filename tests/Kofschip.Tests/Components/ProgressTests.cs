@@ -115,3 +115,36 @@ public class ProgressPanelTests : BunitContext
         cut.WaitForAssertion(() => Assert.Contains("43", cut.Markup));
     }
 }
+
+public class MasteredDisplayTests : BunitContext
+{
+    public MasteredDisplayTests()
+    {
+        var progress = this.AddKofschip();
+        var snapshot = new ProgressSnapshot();
+        snapshot.Verbs["opstaan"] = new VerbStat { Mastered = true };
+        snapshot.Verbs["slapen"] = new VerbStat { Mastered = true };
+        progress.SaveAsync(snapshot).Wait();
+    }
+
+    [Fact]
+    public void Reference_shows_a_badge_for_mastered_verbs()
+    {
+        var cut = Render<Kofschip.Web.Components.Pages.Werkwoorden>();
+
+        cut.WaitForAssertion(() =>
+        {
+            var rows = cut.FindAll("tbody tr").Where(r => r.QuerySelector(".mastered-badge") is not null)
+                .Select(r => r.QuerySelector("th a")!.TextContent).ToList();
+            Assert.Equal(["slapen", "opstaan"], rows);
+        });
+    }
+
+    [Fact]
+    public void Theme_list_shows_mastered_of_total()
+    {
+        var cut = Render<Kofschip.Web.Components.Pages.Oefenen>();
+
+        cut.WaitForAssertion(() => Assert.Contains(cut.FindAll(".theme-sub"), s => s.TextContent == "8 verbs · mastered 2 of 8"));
+    }
+}

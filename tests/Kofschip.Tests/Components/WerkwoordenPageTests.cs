@@ -10,8 +10,7 @@ public class WerkwoordenPageTests : BunitContext
 {
     public WerkwoordenPageTests()
     {
-        Services.AddSingleton(ContentStore.Load());
-        Services.AddScoped<LanguageSettings>();
+        this.AddKofschip();
     }
 
     [Fact]
@@ -42,8 +41,7 @@ public class WerkwoordenFilterTests : BunitContext
 {
     public WerkwoordenFilterTests()
     {
-        Services.AddSingleton(ContentStore.Load());
-        Services.AddScoped<LanguageSettings>();
+        this.AddKofschip();
     }
 
     [Fact]

@@ -343,3 +343,4 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .confirm p { margin: 0 0 8px; }
 .confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn.danger { background: var(--bad-strong); border-color: var(--bad-strong); color: #fff; }
+.mastered-badge { display: inline-flex; vertical-align: middle; margin-inline-start: 6px; }

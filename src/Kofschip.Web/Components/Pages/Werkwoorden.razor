@@ -2,8 +2,11 @@
 @rendermode InteractiveServer
 @using Kofschip.Content
 @using Kofschip.Domain.Verbs
+@using Kofschip.Web.Progress
 @using Kofschip.Web.Services
+@implements IDisposable
 @inject ContentStore Content
+@inject ProgressService Progress
 @inject LanguageSettings Languages
 @inject NavigationManager Navigation
 
@@ -99,7 +102,14 @@ else
         <a class="btn btn-primary" href="@LearnLink("/kaarten")">Kaarten</a>
         <a class="btn" href="@LearnLink("/kiezen")">Kiezen</a>
     </div>
-    <VerbTable Verbs="Shown" TranslationLanguage="@Languages.TranslationLanguage" />
+    <VerbTable Verbs="Shown" TranslationLanguage="@Languages.TranslationLanguage">
+        <RowBadge Context="verb">
+            @if (Progress.IsMastered(verb.Id))
+            {
+                <MasteredBadge />
+            }
+        </RowBadge>
+    </VerbTable>
 }
 
 @code {
@@ -121,8 +131,22 @@ else
 
     private string AuxValue => _filter.Auxiliary?.ToString().ToLowerInvariant() ?? "";
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Progress.EnsureLoadedAsync();
+            StateHasChanged();
+        }
+    }
+
+    private void OnProgressChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Progress.Changed -= OnProgressChanged;
+
     protected override void OnInitialized()
     {
+        Progress.Changed += OnProgressChanged;
         var query = QueryReader.From(Navigation.Uri);
         _filter = VerbFilter.Parse(query);
         _query = query("q") ?? string.Empty;

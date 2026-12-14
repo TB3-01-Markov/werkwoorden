@@ -3,8 +3,10 @@
 @using Kofschip.Content
 @using Kofschip.Domain.Exercises
 @using Kofschip.Domain.Verbs
+@using Kofschip.Web.Progress
 @using Kofschip.Web.Services
 @inject ContentStore Content
+@inject ProgressService Progress
 @inject LanguageSettings Languages
 @inject BrowserStorage Storage
 @inject NavigationManager Navigation
@@ -26,15 +28,18 @@
     <ul class="theme-list card" aria-label="Themes">
         @foreach (var theme in Content.Themes)
         {
-            var count = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id)).Count;
+            var themeVerbs = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id));
+            var count = themeVerbs.Count;
+            var mastered = themeVerbs.Count(v => Progress.IsMastered(v.Id));
             var selected = _request.Filter.Theme == theme.Id;
             <li>
                 <button type="button" class="theme-row @(selected ? "on" : "")" aria-pressed="@(selected ? "true" : "false")"
                         @onclick="() => SelectTheme(theme.Id)">
                     <span class="theme-text">
                         <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
-                        <span class="theme-sub">@count verbs</span>
+                        <span class="theme-sub">@count verbs · mastered @mastered of @count</span>
                     </span>
+                    <span class="mastery-bar" aria-hidden="true"><span style="width: @(mastered * 100 / count)%"></span></span>
                     <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
                 </button>
             </li>
@@ -125,6 +130,12 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (firstRender)
+        {
+            await Progress.EnsureLoadedAsync();
+            StateHasChanged();
+        }
+
         if (firstRender && VerbSetRequest.Parse(QueryReader.From(Navigation.Uri)).IsEmpty)
         {
             _request = VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey));
