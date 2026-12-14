@@ -53,7 +53,8 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 | Step | What | PR | Tests |
 |------|------|----|-------|
 | F1 | B-01 large progress broke the connection; B-04 deep normalize of stored progress | #36 | 237 |
-| F2 | B-02 two open tabs overwrote each other's progress | (this PR) | 243 |
+| F2 | B-02 two open tabs overwrote each other's progress | #37 | 243 |
+| F3 | B-03 double clicks, B-07 seed in the address, B-10 keys with modifiers, B-13 small fixes | (this PR) | 247 |
 
 ## Next
 

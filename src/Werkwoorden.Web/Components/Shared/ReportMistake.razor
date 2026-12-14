@@ -1,6 +1,7 @@
 @using Werkwoorden.Domain.Reports
 @inject IContentReportStore Reports
 @inject TimeProvider Clock
+@inject ILogger<ReportMistake> Logger
 @* "Report a mistake" under every task. The comment is optional; the task id is saved with it. *@
 
 <div class="report">
@@ -63,8 +64,10 @@
             await Reports.AddAsync(new ContentReport { ItemId = ItemId, Comment = comment, CreatedAt = Clock.GetUtcNow() });
             _state = State.Sent;
         }
-        catch (Exception ex) when (ex is InvalidOperationException or Microsoft.EntityFrameworkCore.DbUpdateException)
+        catch (Exception ex) when (ex is InvalidOperationException or System.Data.Common.DbException
+                                       or Microsoft.EntityFrameworkCore.DbUpdateException or OperationCanceledException)
         {
+            Logger.LogError(ex, "Saving a content report for {ItemId} failed", ItemId);
             _state = State.Failed;
         }
     }

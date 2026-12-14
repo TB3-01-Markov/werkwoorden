@@ -105,6 +105,36 @@ public class KiezenTests : BunitContext
     }
 
     [Fact]
+    public async Task Double_click_on_next_does_not_skip_a_question()
+    {
+        this.Timing().AutoNextDelayMs = 10;
+        var cut = Render<Kiezen>();
+        var correct = CorrectAnswer(cut);
+        cut.FindAll(".option").First(o => !o.TextContent.Contains(correct)).Click();
+
+        cut.Find("#next").Click();
+        await TestServices.SecondClick(cut, "Next");
+
+        Assert.StartsWith("2 / 10", cut.Find(".exercise-count").TextContent.Trim());
+    }
+
+    [Fact]
+    public void A_link_without_seed_gets_one_in_the_address()
+    {
+        var navigation = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions
+            .GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>(Services);
+        navigation.NavigateTo("/kiezen?thema=beweging");
+        var cut = Render<Kiezen>();
+
+        Assert.Matches(@"[?&]seed=\d+", navigation.Uri);
+        var first = cut.Find(".sentence").TextContent;
+
+        // Opening the new address again (the interactive render after prerender) shows the same question.
+        var again = Render<Kiezen>();
+        Assert.Equal(first, again.Find(".sentence").TextContent);
+    }
+
+    [Fact]
     public void Auto_next_can_be_switched_off()
     {
         this.Timing().AutoNextDelayMs = 10;
