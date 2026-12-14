@@ -4,6 +4,17 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="About_Author" xml:space="preserve"><value>Made by {0}.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>A trainer for Dutch past tenses, irregular verbs and hebben or zijn — on a laptop and on a phone.</value></data>
+  <data name="About_Icons" xml:space="preserve"><value>Verb icons: {0}, licensed under {1}.</value></data>
+  <data name="About_MadeWith" xml:space="preserve"><value>Developed with the help of Claude.</value></data>
+  <data name="About_Sister" xml:space="preserve"><value>Sister project: {0} — practise de and het.</value></data>
+  <data name="About_Stored" xml:space="preserve"><value>What is stored</value></data>
+  <data name="About_Stored_Browser" xml:space="preserve"><value>In your browser (localStorage): points, mastered verbs, the list of mistakes, the last chosen set and the auto-next setting. Nothing of this is sent to the server.</value></data>
+  <data name="About_Stored_Cookies" xml:space="preserve"><value>Cookies: only your interface language and translation language.</value></data>
+  <data name="About_Stored_Server" xml:space="preserve"><value>On the server: only mistake reports you send (the task id, your comment and the time). No account, no name, no e-mail.</value></data>
+  <data name="About_Updated" xml:space="preserve"><value>Last updated: {0}</value></data>
   <data name="Again" xml:space="preserve"><value>Again</value></data>
   <data name="All" xml:space="preserve"><value>All</value></data>
   <data name="AllTextsDone" xml:space="preserve"><value>All texts done · +{0} points</value></data>

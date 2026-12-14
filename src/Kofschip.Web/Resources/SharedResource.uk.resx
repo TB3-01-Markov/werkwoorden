@@ -4,6 +4,17 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About" xml:space="preserve"><value>Про сайт</value></data>
+  <data name="About_Author" xml:space="preserve"><value>Автор: {0}.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>Тренажер минулих часів нідерландської мови, неправильних дієслів і вибору hebben чи zijn — на ноутбуці й на телефоні.</value></data>
+  <data name="About_Icons" xml:space="preserve"><value>Іконки дієслів: {0}, ліцензія {1}.</value></data>
+  <data name="About_MadeWith" xml:space="preserve"><value>Розроблено за допомогою Claude.</value></data>
+  <data name="About_Sister" xml:space="preserve"><value>Споріднений проєкт: {0} — тренажер артиклів de і het.</value></data>
+  <data name="About_Stored" xml:space="preserve"><value>Що зберігається</value></data>
+  <data name="About_Stored_Browser" xml:space="preserve"><value>У твоєму браузері (localStorage): бали, опановані дієслова, список помилок, останній обраний набір і налаштування автопереходу. На сервер це не надсилається.</value></data>
+  <data name="About_Stored_Cookies" xml:space="preserve"><value>Cookies: лише мова інтерфейсу та мова перекладу.</value></data>
+  <data name="About_Stored_Server" xml:space="preserve"><value>На сервері: лише твої повідомлення про помилки (id завдання, коментар і час). Без акаунта, імені та e-mail.</value></data>
+  <data name="About_Updated" xml:space="preserve"><value>Оновлено: {0}</value></data>
   <data name="Again" xml:space="preserve"><value>Ще раз</value></data>
   <data name="All" xml:space="preserve"><value>Усі</value></data>
   <data name="AllTextsDone" xml:space="preserve"><value>Усі тексти готові · +{0} балів</value></data>

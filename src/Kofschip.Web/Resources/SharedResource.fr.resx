@@ -4,6 +4,17 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About" xml:space="preserve"><value>À propos</value></data>
+  <data name="About_Author" xml:space="preserve"><value>Réalisé par {0}.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>Un entraîneur pour les temps du passé néerlandais, les verbes irréguliers et hebben ou zijn — sur ordinateur et sur téléphone.</value></data>
+  <data name="About_Icons" xml:space="preserve"><value>Icônes des verbes : {0}, sous licence {1}.</value></data>
+  <data name="About_MadeWith" xml:space="preserve"><value>Développé avec l’aide de Claude.</value></data>
+  <data name="About_Sister" xml:space="preserve"><value>Projet frère : {0} — entraîne-toi à de et het.</value></data>
+  <data name="About_Stored" xml:space="preserve"><value>Ce qui est enregistré</value></data>
+  <data name="About_Stored_Browser" xml:space="preserve"><value>Dans ton navigateur (localStorage) : points, verbes maîtrisés, liste des erreurs, dernière série choisie et réglage « passer automatiquement ». Rien n’est envoyé au serveur.</value></data>
+  <data name="About_Stored_Cookies" xml:space="preserve"><value>Cookies : seulement la langue de l’interface et celle des traductions.</value></data>
+  <data name="About_Stored_Server" xml:space="preserve"><value>Sur le serveur : seulement les signalements d’erreur que tu envoies (identifiant de l’exercice, ton commentaire et l’heure). Pas de compte, ni nom, ni e-mail.</value></data>
+  <data name="About_Updated" xml:space="preserve"><value>Dernière mise à jour : {0}</value></data>
   <data name="Again" xml:space="preserve"><value>Recommencer</value></data>
   <data name="All" xml:space="preserve"><value>Tous</value></data>
   <data name="AllTextsDone" xml:space="preserve"><value>Tous les textes terminés · +{0} points</value></data>

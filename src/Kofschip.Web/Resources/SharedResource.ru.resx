@@ -4,6 +4,17 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About" xml:space="preserve"><value>О сайте</value></data>
+  <data name="About_Author" xml:space="preserve"><value>Автор: {0}.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>Тренажёр прошедших времён нидерландского языка, неправильных глаголов и выбора hebben или zijn — на ноутбуке и на телефоне.</value></data>
+  <data name="About_Icons" xml:space="preserve"><value>Иконки глаголов: {0}, лицензия {1}.</value></data>
+  <data name="About_MadeWith" xml:space="preserve"><value>Разработано с помощью Claude.</value></data>
+  <data name="About_Sister" xml:space="preserve"><value>Родственный проект: {0} — тренажёр артиклей de и het.</value></data>
+  <data name="About_Stored" xml:space="preserve"><value>Что хранится</value></data>
+  <data name="About_Stored_Browser" xml:space="preserve"><value>В твоём браузере (localStorage): очки, освоенные глаголы, список ошибок, последний выбранный набор и настройка авто-перехода. На сервер это не отправляется.</value></data>
+  <data name="About_Stored_Cookies" xml:space="preserve"><value>Cookies: только язык интерфейса и язык перевода.</value></data>
+  <data name="About_Stored_Server" xml:space="preserve"><value>На сервере: только твои сообщения об ошибках (id задания, комментарий и время). Без аккаунта, имени и e-mail.</value></data>
+  <data name="About_Updated" xml:space="preserve"><value>Обновлено: {0}</value></data>
   <data name="Again" xml:space="preserve"><value>Ещё раз</value></data>
   <data name="All" xml:space="preserve"><value>Все</value></data>
   <data name="AllTextsDone" xml:space="preserve"><value>Все тексты готовы · +{0} очков</value></data>
