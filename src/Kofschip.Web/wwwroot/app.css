@@ -91,7 +91,7 @@ h1:focus { outline: none; }
 /* Segmented control */
 .segmented { display: flex; gap: 3px; background: var(--track); border-radius: 10px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
 .segmented button, .segmented a {
-    flex: none; border: 0; border-radius: 8px; padding: 8px 12px; min-height: 40px;
+    flex: none; border: 0; border-radius: 8px; padding: 8px 12px; min-height: 44px;
     font-weight: 600; background: transparent; color: var(--muted); text-decoration: none;
     display: inline-flex; align-items: center; justify-content: center;
 }
@@ -197,7 +197,7 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .uitleg-body li { margin-block: 4px; }
 .uitleg-body del { color: var(--bad); }
 .uitleg-pager { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.btn-small { min-height: 36px; padding: 0 10px; font-size: .85rem; border-color: #e2c98a; }
+.btn-small { min-height: 44px; padding: 0 12px; font-size: .85rem; border-color: #e2c98a; }
 
 /* ---------- Set picker ---------- */
 .theme-list { list-style: none; margin: 0; padding: 0; overflow: hidden; }
@@ -312,8 +312,10 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .infinitive { color: var(--muted); font-size: .9rem; margin-inline: 2px; }
 .hint-btn {
     min-width: 28px; min-height: 28px; border-radius: 50%; border: 1px solid #e2c98a; background: var(--warn-soft);
-    color: var(--warn); font-weight: 800; padding: 0; margin-inline-start: 2px; vertical-align: middle;
+    color: var(--warn); font-weight: 800; padding: 0; margin-inline-start: 2px; vertical-align: middle; position: relative;
 }
+/* The hint button looks small inside the text line but has a 44 × 44 px touch area. */
+.hint-btn::before { content: ""; position: absolute; inset: -8px; }
 .answer { padding: 2px 6px; border-radius: 6px; font-weight: 700; border: 1px solid; }
 .ok-answer { border-color: var(--ok-strong); background: var(--ok-soft); color: var(--ok); }
 .bad-answer { border-color: var(--bad-strong); background: var(--bad-soft); color: var(--bad); margin-inline-end: 4px; }
@@ -361,3 +363,13 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .lang-menu a { display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 8px; text-decoration: none; color: var(--text); }
 .lang-menu a:hover { background: var(--bg); }
 .lang-menu a[aria-current="true"] { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+
+/* ---------- Phones (US-21) ---------- */
+@media (max-width: 480px) {
+    .page { padding: 12px; }
+    h1 { font-size: 1.45rem; }
+    .sentence { font-size: 1.3rem; }
+    .option { min-height: 64px; font-size: 1.15rem; }
+    .stats { grid-template-columns: 1fr; }
+    .lang-menu { position: fixed; inset-inline: 12px; top: 56px; min-width: 0; }
+}
