@@ -14,8 +14,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-07 Random set | done | feature/us-07-random |
 | US-08 Flip a card | done | feature/us-08-flip-card |
 | US-09 Card toolbar | done | feature/us-09-card-toolbar |
-| US-10 Self-check | next | |
-| US-11 Icon or translation | todo | |
+| US-10 Self-check | done | feature/us-10-self-check |
+| US-11 Icon or translation | next | |
 | US-12 Kiezen task | todo | |
 | US-13 Kiezen answer | todo | |
 | US-14 Series result | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-10: self-check — Knew / Didn't know after all forms; Didn't know goes into the mistake list; summary "Knew 12 of 18".
+US-11: picture side — OpenMoji icon with a screen-reader text, or the translation when a verb has no icon.

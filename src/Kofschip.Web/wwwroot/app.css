@@ -248,3 +248,14 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .set-row .set-bar { flex: 1; min-width: 0; }
 .icon-btn { width: 44px; padding: 0; flex: none; }
 .side-switch button { font-size: .9rem; }
+.self-check { display: grid; grid-template-columns: 1fr 1fr; border-block-start: 1px solid var(--border); }
+.self-check button { min-height: 44px; border: 0; font-weight: 700; }
+.self-check .knew { background: var(--ok-soft); color: var(--ok); }
+.self-check .didnt { background: var(--bad-soft); color: var(--bad); border-inline-start: 1px solid var(--border); }
+.card-result { text-align: center; font-size: .85rem; font-weight: 700; padding: 6px; border-block-start: 1px solid var(--track); }
+.card-result.ok { color: var(--ok); }
+.card-result.bad { color: var(--bad); }
+.tally { text-align: center; margin: 0; }
+.summary { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+.summary h2 { margin: 0; }
+.summary-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
