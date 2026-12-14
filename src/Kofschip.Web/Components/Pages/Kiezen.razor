@@ -120,9 +120,31 @@ else
     }
     else
     {
+        var correctCount = _answers.Count(a => a.Chosen.IsCorrect);
         <section class="card summary" role="status">
-            <h2>Done</h2>
-            <button type="button" class="btn btn-primary" @onclick="Restart">Again</button>
+            <h2>@correctCount of @_questions.Count correct</h2>
+            <p class="summary-points">+@_seriesPoints points</p>
+            @if (_answers.Any(a => !a.Chosen.IsCorrect))
+            {
+                <h3>Mistakes</h3>
+                <ul class="mistake-list" lang="nl">
+                    @foreach (var (question, chosen) in _answers.Where(a => !a.Chosen.IsCorrect))
+                    {
+                        <li>
+                            <span class="mistake-sentence">@SentenceWith(question, question.Correct)</span>
+                            <span class="mistake-forms"><s class="bad">@chosen.Text</s> → <strong class="ok">@question.Correct</strong></span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p>No mistakes. Well done!</p>
+            }
+            <div class="summary-actions">
+                <button type="button" id="again" class="btn btn-primary" @onclick="Restart">Again</button>
+                <a id="other-theme" class="btn" href="/oefenen?mode=kiezen">Other theme</a>
+            </div>
         </section>
     }
 }
@@ -142,6 +164,7 @@ else
     private bool _showWhy;
     private bool _translated;
     private bool _autoNext = true;
+    private readonly List<(KiezenQuestion Question, AnswerOption Chosen)> _answers = [];
     private int _answerNumber;
     private bool _disposed;
     private DotNetObjectReference<Kiezen>? _self;
@@ -226,6 +249,7 @@ else
         _questions = KiezenGenerator.Generate(set.Verbs, Content.Sentences, new Random(_request.Seed!.Value));
         _index = 0;
         _seriesPoints = 0;
+        _answers.Clear();
         ResetAnswer();
     }
 
@@ -238,6 +262,7 @@ else
 
         _chosen = option;
         var question = _questions[_index];
+        _answers.Add((question, option));
         (_lastPoints, _lastBonus) = await Progress.RecordAnswerAsync(
             question.Verb.Id, Modes.Kiezen, question.Sentence.Id, option.IsCorrect, ScoreRules.KiezenCorrect);
         _seriesPoints += _lastPoints;
@@ -288,6 +313,9 @@ else
     }
 
     private void Restart() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) });
+
+    private static string SentenceWith(KiezenQuestion question, string answer) =>
+        string.Concat(question.Sentence.Segments.Select(s => s.IsField ? answer : s.Text));
 
     private string OptionClass(AnswerOption option) =>
         _chosen is null ? ""
