@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Werkwoorden.Content/Werkwoorden.Content.csproj" />
+    <Project Path="src/Werkwoorden.Domain/Werkwoorden.Domain.csproj" />
+    <Project Path="src/Werkwoorden.Infrastructure/Werkwoorden.Infrastructure.csproj" />
+    <Project Path="src/Werkwoorden.Web/Werkwoorden.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Werkwoorden.Tests/Werkwoorden.Tests.csproj" />
+  </Folder>
+</Solution>

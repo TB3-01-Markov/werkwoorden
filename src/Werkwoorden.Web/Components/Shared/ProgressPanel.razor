@@ -1,0 +1,53 @@
+@using Werkwoorden.Web.Progress
+@implements IDisposable
+@inject ProgressService Progress
+
+<section class="card progress-panel" aria-labelledby="progress-title">
+    <h2 id="progress-title">@L["Progress_Title"]</h2>
+    <dl class="stats">
+        <div><dt>@L["Points"]</dt><dd id="stat-points">@Progress.Snapshot.Points</dd></div>
+        <div><dt>@L["Progress_Mastered"]</dt><dd id="stat-mastered">@Progress.Snapshot.Verbs.Count(v => v.Value.Mastered)</dd></div>
+        <div><dt>@L["Progress_Mistakes"]</dt><dd id="stat-mistakes">@Progress.Snapshot.Mistakes.Count</dd></div>
+    </dl>
+    <p class="muted small storage-note">@L["Progress_StorageNote"]</p>
+
+    @if (!_confirming)
+    {
+        <button type="button" id="reset" class="btn-link" @onclick="() => _confirming = true">@L["Progress_Reset"]</button>
+    }
+    else
+    {
+        <div class="confirm" role="alertdialog" aria-labelledby="confirm-text">
+            <p id="confirm-text">@L["Progress_ResetConfirm"]</p>
+            <div class="confirm-actions">
+                <button type="button" id="reset-yes" class="btn danger" @onclick="Reset">@L["Progress_ResetYes"]</button>
+                <button type="button" id="reset-no" class="btn" @onclick="() => _confirming = false">@L["Cancel"]</button>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    private bool _confirming;
+
+    protected override void OnInitialized() => Progress.Changed += OnChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Progress.EnsureLoadedAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task Reset()
+    {
+        await Progress.ResetAsync();
+        _confirming = false;
+    }
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Progress.Changed -= OnChanged;
+}

@@ -1,0 +1,12 @@
+@using Werkwoorden.Domain.Grammar
+@using Werkwoorden.Domain.Verbs
+@* A perfect-tense phrase marked by colour AND an icon, so hebben/zijn is never shown by colour alone. *@
+
+<span class="aux-phrase @(Phrase.Auxiliary == Auxiliary.Zijn ? "aux-zijn" : "aux-hebben")">
+    <AuxIcon Auxiliary="Phrase.Auxiliary ?? Auxiliary.Hebben" />@Phrase.Display
+</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public VerbPhrase Phrase { get; set; } = default!;
+}

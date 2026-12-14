@@ -1,4 +1,4 @@
-# Progress
+# Progress — Werkwoorden
 
 MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
 

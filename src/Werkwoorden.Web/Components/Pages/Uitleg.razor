@@ -1,0 +1,28 @@
+@page "/uitleg"
+@using Werkwoorden.Content
+@using Werkwoorden.Web.Services
+@inject ContentStore Content
+@inject LanguageSettings Languages
+
+<PageTitle>Uitleg — Werkwoorden</PageTitle>
+
+<div class="page-intro">
+    <h1>Uitleg</h1>
+    <p>@L["Uitleg_Intro"]</p>
+</div>
+
+<ol class="uitleg-list">
+    @foreach (var item in Content.Uitleg)
+    {
+        var translation = Content.FindUitlegTranslation(item.Slug, Languages.InterfaceLanguage);
+        <li>
+            <a class="card" href="/uitleg/@item.Slug">
+                <span class="title" lang="nl">@item.Title</span>
+                @if (translation is not null && Languages.InterfaceLanguage != "nl")
+                {
+                    <span class="muted">@translation.Title</span>
+                }
+            </a>
+        </li>
+    }
+</ol>

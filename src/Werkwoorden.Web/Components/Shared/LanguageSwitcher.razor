@@ -1,0 +1,39 @@
+@using Werkwoorden.Content
+@using Werkwoorden.Web.Services
+@inject LanguageSettings Languages
+@inject NavigationManager Navigation
+@* Plain links in a <details> menu: works on static pages without JavaScript. *@
+
+<details class="lang-switch">
+    <summary aria-label="@($"{L["Language"]}: {LanguageSettings.NativeName(Languages.InterfaceLanguage)}")">@Languages.InterfaceLanguage.ToUpperInvariant()</summary>
+    <div class="lang-menu">
+        <p class="lang-heading">@L["InterfaceLanguage"]</p>
+        <ul class="lang-interface">
+            @foreach (var language in LanguageSettings.InterfaceLanguages)
+            {
+                <li>
+                    <a href="@($"/taal?lang={language}&terug={Return}")" lang="@language" data-enhance-nav="false"
+                       aria-current="@(language == Languages.InterfaceLanguage ? "true" : null)">@LanguageSettings.NativeName(language)</a>
+                </li>
+            }
+        </ul>
+        <p class="lang-heading">@L["TranslationLanguage"]</p>
+        <ul class="lang-translation">
+            <li>
+                <a href="@($"/vertaling?lang=auto&terug={Return}")" data-enhance-nav="false"
+                   aria-current="@(!Languages.TranslationChosen ? "true" : null)">@L["SameAsInterface"]</a>
+            </li>
+            @foreach (var language in ContentStore.TranslationLanguages)
+            {
+                <li>
+                    <a href="@($"/vertaling?lang={language}&terug={Return}")" lang="@language" data-enhance-nav="false"
+                       aria-current="@(Languages.TranslationChosen && language == Languages.TranslationLanguage ? "true" : null)">@LanguageSettings.NativeName(language)</a>
+                </li>
+            }
+        </ul>
+    </div>
+</details>
+
+@code {
+    private string Return => Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri));
+}

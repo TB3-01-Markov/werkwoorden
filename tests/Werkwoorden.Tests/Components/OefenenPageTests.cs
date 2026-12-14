@@ -1,0 +1,115 @@
+using Bunit;
+using Werkwoorden.Content;
+using Werkwoorden.Domain.Exercises;
+using Werkwoorden.Web.Components.Pages;
+using Werkwoorden.Web.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Werkwoorden.Tests.Components;
+
+public class OefenenPageTests : BunitContext
+{
+    public OefenenPageTests()
+    {
+        this.AddWerkwoorden();
+    }
+
+    [Fact]
+    public void Lists_every_theme_with_its_verb_count()
+    {
+        var cut = Render<Oefenen>();
+
+        var rows = cut.FindAll(".theme-row");
+        Assert.Equal(22, rows.Count);
+        Assert.Contains(rows, r => r.TextContent.Contains("Daily routine") && r.TextContent.Contains("8 verbs"));
+    }
+
+    [Fact]
+    public void Choosing_a_theme_updates_start_links_and_is_remembered()
+    {
+        var cut = Render<Oefenen>();
+
+        cut.FindAll(".theme-row").First(r => r.TextContent.Contains("Daily routine")).Click();
+
+        Assert.Equal("/kiezen?thema=dagritme", cut.FindAll(".start-buttons a")[1].GetAttribute("href"));
+        var call = JSInterop.VerifyInvoke("localStorage.setItem");
+        Assert.Equal(BrowserStorage.LastSetKey, call.Arguments[0]);
+        Assert.Equal("thema=dagritme", call.Arguments[1]);
+    }
+
+    [Fact]
+    public void Remembered_theme_is_used_when_url_has_none()
+    {
+        JSInterop.Setup<string?>("localStorage.getItem", BrowserStorage.LastSetKey).SetResult("thema=werk");
+
+        var cut = Render<Oefenen>();
+
+        cut.WaitForAssertion(() =>
+            Assert.Equal("/kaarten?thema=werk", cut.FindAll(".start-buttons a")[0].GetAttribute("href")));
+    }
+
+    [Fact]
+    public void Url_without_set_falls_back_to_default_theme()
+    {
+        Assert.Equal("basis", VerbSetDescriber.Resolve("http://x/kaarten", null).Filter.Theme);
+        Assert.Equal("werk", VerbSetDescriber.Resolve("http://x/kaarten", "thema=werk").Filter.Theme);
+        Assert.Equal("eten", VerbSetDescriber.Resolve("http://x/kaarten?thema=eten", "thema=werk").Filter.Theme);
+    }
+}
+
+public class OefenenRandomTests : BunitContext
+{
+    public OefenenRandomTests()
+    {
+        this.AddWerkwoorden();
+    }
+
+    [Fact]
+    public void Random_tab_shows_a_set_of_10_or_20()
+    {
+        var cut = Render<Oefenen>();
+
+        cut.Find("#tab-random").Click();
+        Assert.Equal(10, cut.FindAll(".verb-chips li").Count);
+
+        cut.FindAll(".count-option").First(b => b.TextContent == "20").Click();
+        Assert.Equal(20, cut.FindAll(".verb-chips li").Count);
+        Assert.StartsWith("/kaarten?set=willekeurig&n=20", cut.FindAll(".start-buttons a")[0].GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Another_set_changes_the_seed()
+    {
+        var cut = Render<Oefenen>();
+        cut.Find("#tab-random").Click();
+        var before = cut.FindAll(".start-buttons a")[0].GetAttribute("href");
+
+        cut.Find("#another-set").Click();
+
+        Assert.NotEqual(before, cut.FindAll(".start-buttons a")[0].GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Filters_apply_and_warn_when_fewer_than_8_verbs_match()
+    {
+        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>()
+            .NavigateTo("/oefenen?set=willekeurig&n=10&scheidbaar=1&onregelmatig=1&hulp=zijn");
+
+        var cut = Render<Oefenen>();
+
+        Assert.Contains("only", cut.Find(".warning").TextContent, StringComparison.OrdinalIgnoreCase);
+        Assert.All(cut.FindAll(".verb-chips li"), li => Assert.Contains(li.TextContent, new[] { "aankomen", "opstaan" }));
+    }
+
+    [Fact]
+    public void Irregular_only_keeps_only_irregular_verbs()
+    {
+        var store = Services.GetRequiredService<ContentStore>();
+        var request = new VerbSetRequest { Random = true, Count = 20, IrregularOnly = true, Seed = 3 };
+
+        var set = VerbSetPicker.Pick(store.Verbs, request);
+
+        Assert.Equal(20, set.Verbs.Count);
+        Assert.All(set.Verbs, v => Assert.True(v.IsIrregular));
+    }
+}

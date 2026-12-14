@@ -1,0 +1,19 @@
+@page "/not-found"
+@layout MainLayout
+
+<PageTitle>404 — Werkwoorden</PageTitle>
+
+<div class="page-intro">
+    <h1>404</h1>
+    <p>@L["NotFound_Text"]</p>
+</div>
+
+<form class="card not-found-search" method="get" action="/werkwoorden" role="search">
+    <label for="nf-search">@L["Search_Label"]</label>
+    <div class="row">
+        <input id="nf-search" name="q" type="search" placeholder="liep, gelopen, to walk …"
+               autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button type="submit" class="btn btn-primary">@L["Search_Button"]</button>
+    </div>
+    <a href="/werkwoorden">@L["AllVerbs"]</a>
+</form>
