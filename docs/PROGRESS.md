@@ -2,6 +2,8 @@
 
 MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
 
+> **Status (2026-12-15):** MVP is done, and the findings of the external code review are fixed (#36 – #47, 293 tests).
+>
 > **Status (2026-12-14):** MVP is done. Every step was merged through its own pull request (#1 – #25) after a green CI run.
 
 MVP final state: 211 tests, all green in CI. Current test count: see the latest section below.
@@ -58,7 +60,7 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 | F4 | B-06 content checked at startup and /healthz, B-11 duplicate ids, B-12 strict enum names, S-01 safe theory Markdown | #39 | 268 |
 | F5 | B-05 control characters in return addresses, S-02…S-08 hosting and security | #40 | 277 |
 | F6 | B-08 realistic regularized forms, B-09 auxiliary distractors for verbs with hebben and zijn | #46 | 292 |
-| F7 | Refactoring notes: verb list computed once and search after a pause, theme verbs cached, Markdown cached (F4), form labels in one class, `.editorconfig`, project file and DTO cleanup, `phone-check.py` arguments | (this PR) | 293 |
+| F7 | Refactoring notes: verb list computed once and search after a pause, theme verbs cached, Markdown cached (F4), form labels in one class, `.editorconfig`, project file and DTO cleanup, `phone-check.py` arguments | #47 | 293 |
 
 Not done on purpose (see D-99): the header points badge still opens a circuit on static pages; the content security policy still allows inline scripts; analyzers are not enforced in the build.
 
