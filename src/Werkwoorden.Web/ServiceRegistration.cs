@@ -62,12 +62,39 @@ public static class ServiceRegistration
     }
 
     /// <summary>User data in SQLite. In production the file must be on a persistent volume.</summary>
-    public static IServiceCollection AddWerkwoordenData(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddWerkwoordenData(this IServiceCollection services, IConfiguration configuration, string contentRoot)
     {
-        services.AddDbContextFactory<WerkwoordenDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("Werkwoorden") ?? "Data Source=werkwoorden.db"));
+        var connectionString = SqliteConnection(configuration.GetConnectionString("Werkwoorden") ?? "Data Source=werkwoorden.db", contentRoot);
+        services.AddDbContextFactory<WerkwoordenDbContext>(options => options.UseSqlite(connectionString));
         services.AddSingleton<IContentReportStore, EfContentReportStore>();
+        services.AddSingleton<DailyReportLimit>();
+        services.AddScoped<ReportLimits>();
         return services;
+    }
+
+    /// <summary>
+    /// A relative database path is taken from the app folder, not from the folder the process happened to
+    /// start in. The folder must exist: on a hosting it is a mounted volume (e.g.
+    /// <c>ConnectionStrings__Werkwoorden="Data Source=/data/werkwoorden.db"</c>), and a missing volume must stop
+    /// the start instead of silently writing into the container, where the data would be lost at the next deploy.
+    /// </summary>
+    public static string SqliteConnection(string connectionString, string contentRoot)
+    {
+        var builder = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(connectionString);
+        var path = builder.DataSource;
+        if (string.IsNullOrEmpty(path) || path == ":memory:" || path.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
+        {
+            return connectionString;
+        }
+
+        builder.DataSource = Path.GetFullPath(path, contentRoot);
+        var folder = Path.GetDirectoryName(builder.DataSource);
+        if (folder is not null && !Directory.Exists(folder))
+        {
+            throw new InvalidOperationException($"The database folder '{folder}' does not exist. Create it or mount the volume (ConnectionStrings:Werkwoorden).");
+        }
+
+        return builder.ToString();
     }
 
     /// <summary>Applies EF Core migrations at startup.</summary>

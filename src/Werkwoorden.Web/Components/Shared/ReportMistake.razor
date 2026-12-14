@@ -2,6 +2,7 @@
 @inject IContentReportStore Reports
 @inject TimeProvider Clock
 @inject ILogger<ReportMistake> Logger
+@inject Werkwoorden.Web.Services.ReportLimits Limits
 @* "Report a mistake" under every task. The comment is optional; the task id is saved with it. *@
 
 <div class="report">
@@ -24,6 +25,10 @@
     {
         <p class="report-thanks" role="status">@L["Report_Thanks"]</p>
     }
+    else if (_state == State.Limited)
+    {
+        <p class="report-thanks" role="status">@L["Report_Limited"]</p>
+    }
     else
     {
         <p class="report-failed" role="alert">@L["Report_Failed"]</p>
@@ -31,7 +36,7 @@
 </div>
 
 @code {
-    private enum State { Closed, Open, Sent, Failed }
+    private enum State { Closed, Open, Sent, Failed, Limited }
 
     private State _state;
     private string? _comment;
@@ -53,6 +58,19 @@
 
     private async Task Send()
     {
+        if (_state != State.Open)
+        {
+            return;   // sent already (double click)
+        }
+
+        if (!Limits.TryTake(ItemId))
+        {
+            Logger.LogWarning("Content report for {ItemId} refused: report limit reached", ItemId);
+            _state = State.Limited;
+            return;
+        }
+
+        _state = State.Sent;
         var comment = string.IsNullOrWhiteSpace(_comment) ? null : _comment.Trim();
         if (comment is { Length: > ContentReport.MaxCommentLength })
         {

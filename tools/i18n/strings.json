@@ -251,6 +251,24 @@
     "ru": "Nederlands",
     "uk": "Nederlands"
   },
+  "Error_Home": {
+    "en": "To the start page",
+    "nl": "Naar de startpagina",
+    "fr": "Vers la page d’accueil",
+    "de": "Zur Startseite",
+    "es": "Ir a la página de inicio",
+    "ru": "На главную",
+    "uk": "На головну"
+  },
+  "Error_Reference": {
+    "en": "Reference: {0}",
+    "nl": "Kenmerk: {0}",
+    "fr": "Référence : {0}",
+    "de": "Kennung: {0}",
+    "es": "Referencia: {0}",
+    "ru": "Код ошибки: {0}",
+    "uk": "Код помилки: {0}"
+  },
   "Error_Reload": {
     "en": "Reload",
     "nl": "Opnieuw laden",
@@ -259,6 +277,24 @@
     "es": "Recargar",
     "ru": "Перезагрузить",
     "uk": "Перезавантажити"
+  },
+  "Error_Text": {
+    "en": "This page could not be shown. Your progress is safe. Try again, or go back to the start page.",
+    "nl": "Deze pagina kon niet worden getoond. Je voortgang is veilig. Probeer het opnieuw of ga terug naar de startpagina.",
+    "fr": "Cette page n’a pas pu être affichée. Ta progression est en sécurité. Réessaie ou retourne à la page d’accueil.",
+    "de": "Diese Seite konnte nicht angezeigt werden. Dein Fortschritt ist sicher. Versuche es erneut oder geh zurück zur Startseite.",
+    "es": "No se pudo mostrar esta página. Tu progreso está a salvo. Inténtalo de nuevo o vuelve a la página de inicio.",
+    "ru": "Эту страницу не удалось показать. Твой прогресс сохранён. Попробуй ещё раз или вернись на главную.",
+    "uk": "Цю сторінку не вдалося показати. Твій прогрес збережено. Спробуй ще раз або повернись на головну."
+  },
+  "Error_Title": {
+    "en": "Something went wrong",
+    "nl": "Er ging iets mis",
+    "fr": "Un problème est survenu",
+    "de": "Etwas ist schiefgelaufen",
+    "es": "Algo salió mal",
+    "ru": "Что-то пошло не так",
+    "uk": "Щось пішло не так"
   },
   "Error_Unhandled": {
     "en": "An unexpected error has occurred.",
@@ -1051,6 +1087,15 @@
     "es": "No se pudo enviar. Inténtalo más tarde.",
     "ru": "Не удалось отправить. Попробуй позже.",
     "uk": "Не вдалося надіслати. Спробуй пізніше."
+  },
+  "Report_Limited": {
+    "en": "Thank you! You have sent many reports in a short time. Please try again later.",
+    "nl": "Bedankt! Je hebt veel meldingen in korte tijd gestuurd. Probeer het later opnieuw.",
+    "fr": "Merci ! Tu as envoyé beaucoup de signalements en peu de temps. Réessaie plus tard.",
+    "de": "Danke! Du hast in kurzer Zeit viele Meldungen geschickt. Bitte versuche es später erneut.",
+    "es": "¡Gracias! Has enviado muchos avisos en poco tiempo. Inténtalo más tarde.",
+    "ru": "Спасибо! Ты отправил много сообщений за короткое время. Попробуй позже.",
+    "uk": "Дякуємо! Ти надіслав багато повідомлень за короткий час. Спробуй пізніше."
   },
   "Report_Send": {
     "en": "Send",

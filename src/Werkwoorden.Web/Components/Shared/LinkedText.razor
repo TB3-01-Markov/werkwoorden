@@ -1,0 +1,38 @@
+@* A translated sentence with links in it, e.g. "Icons: {0}, license {1}". The text stays plain text
+   (Razor encodes it), so a translator's "<" or "&" cannot break the page; only the links are markup. *@
+@foreach (var part in Parts)
+{
+    if (part.Link is { } link)
+    {
+        <a href="@link.Url">@link.Text</a>
+    }
+    else
+    {
+        @part.Text
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Format { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public IReadOnlyList<(string Text, string Url)> Links { get; set; } = [];
+
+    private IEnumerable<(string? Text, (string Text, string Url)? Link)> Parts
+    {
+        get
+        {
+            var position = 0;
+            foreach (System.Text.RegularExpressions.Match match in System.Text.RegularExpressions.Regex.Matches(Format, @"\{(\d+)\}"))
+            {
+                yield return (Format[position..match.Index], null);
+                var index = int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                yield return index < Links.Count ? (null, Links[index]) : (match.Value, null);
+                position = match.Index + match.Length;
+            }
+
+            yield return (Format[position..], null);
+        }
+    }
+}
