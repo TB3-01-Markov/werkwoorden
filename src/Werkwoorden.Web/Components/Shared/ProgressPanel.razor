@@ -9,6 +9,10 @@
         <div><dt>@L["Progress_Mastered"]</dt><dd id="stat-mastered">@Progress.Snapshot.Verbs.Count(v => v.Value.Mastered)</dd></div>
         <div><dt>@L["Progress_Mistakes"]</dt><dd id="stat-mistakes">@Progress.Snapshot.Mistakes.Count</dd></div>
     </dl>
+    @if (!Progress.IsAvailable)
+    {
+        <p class="warning progress-unavailable" role="alert">@L["Progress_Unavailable"]</p>
+    }
     <p class="muted small storage-note">@L["Progress_StorageNote"]</p>
 
     @if (!_confirming)

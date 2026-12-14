@@ -16,7 +16,7 @@ internal sealed class InMemoryProgressStore : IProgressStore
 
     public int Saves { get; private set; }
 
-    public Task<ProgressSnapshot> LoadAsync() => Task.FromResult(Saved);
+    public Task<ProgressLoad> LoadAsync() => Task.FromResult(new ProgressLoad(LoadStatus.Loaded, Saved));
 
     public Task SaveAsync(ProgressSnapshot snapshot)
     {

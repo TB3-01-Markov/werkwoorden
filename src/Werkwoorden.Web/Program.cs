@@ -7,6 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
+
+    // Safety margin for browser → server messages; large values (progress) are read as streams anyway.
+    .AddHubOptions(options => options.MaximumReceiveMessageSize = 256 * 1024)
     .RegisterPersistentService<LanguageSettings>(RenderMode.InteractiveServer);
 
 builder.Services

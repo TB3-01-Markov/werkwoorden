@@ -4,7 +4,7 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 > **Status (2026-12-14):** MVP is done. Every step was merged through its own pull request (#1 – #25) after a green CI run.
 
-Final state: 211 tests, all green in CI.
+MVP final state: 211 tests, all green in CI. Current test count: see the latest section below.
 
 | Step | Status | PR |
 |------|--------|----|
@@ -45,6 +45,14 @@ Final state: 211 tests, all green in CI.
 | R5 | `IExerciseGenerator` per mode, `Shuffled()`, filter parse helpers | #33 |
 | R6 | `ContentData` record, DTOs in their own files | #34 |
 | R7 | Service registration per area, footer from settings, explicit auxiliary in "Why?", `tools/i18n` | #35 |
+
+## Fixes after the code review (2026-12-14)
+
+An external review ("Werkwoorden — анализ кода") listed bugs B-01…B-13 and security notes S-01…S-08. They are fixed in groups F1…F6, one PR each.
+
+| Step | What | PR | Tests |
+|------|------|----|-------|
+| F1 | B-01 large progress broke the connection; B-04 deep normalize of stored progress | (this PR) | 237 |
 
 ## Next
 

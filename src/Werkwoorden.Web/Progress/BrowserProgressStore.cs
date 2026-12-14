@@ -1,47 +1,88 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Werkwoorden.Domain.Progress;
 using Werkwoorden.Web.Services;
 
 namespace Werkwoorden.Web.Progress;
 
 /// <summary>
-/// Guest progress as JSON in localStorage, with a format version. Unreadable or newer-format data
-/// is ignored (the learner starts fresh) instead of breaking the page.
+/// Guest progress as JSON in localStorage, with a format version. The value is read as a stream,
+/// so its size is not limited by SignalR. Three outcomes are kept apart: nothing stored (new learner),
+/// stored and read, or stored but unreadable — the last one must never be overwritten.
 /// </summary>
-public sealed class BrowserProgressStore(BrowserStorage storage) : IProgressStore
+public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<BrowserProgressStore> logger) : IProgressStore
 {
-    public const string Key = "werkwoorden.progress";
+    public const string Key = BrowserStorage.ProgressKey;
 
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-
-    public async Task<ProgressSnapshot> LoadAsync()
+    internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
-        var json = await storage.GetAsync(Key);
-        if (string.IsNullOrWhiteSpace(json))
+        // Leave out zeros, false and empty values: a smaller value in localStorage.
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+    };
+
+    public async Task<ProgressLoad> LoadAsync()
+    {
+        var read = await storage.ReadLargeAsync(Key);
+        if (read.Status == StorageStatus.Failed)
         {
-            return new ProgressSnapshot();
+            return ProgressLoad.Failed();
+        }
+
+        if (read.Status == StorageStatus.Missing || string.IsNullOrWhiteSpace(read.Value))
+        {
+            return ProgressLoad.Empty();
         }
 
         try
         {
-            var snapshot = JsonSerializer.Deserialize<ProgressSnapshot>(json, Json);
-            return snapshot is { Version: <= ProgressSnapshot.CurrentVersion } ? Normalize(snapshot) : new ProgressSnapshot();
+            var snapshot = JsonSerializer.Deserialize<ProgressSnapshot>(read.Value, Json);
+            if (snapshot is null || snapshot.Version > ProgressSnapshot.CurrentVersion)
+            {
+                logger.LogWarning("Stored progress has an unknown format (version {Version}); starting fresh", snapshot?.Version);
+                return ProgressLoad.Empty();
+            }
+
+            return new ProgressLoad(LoadStatus.Loaded, Normalize(snapshot));
         }
-        catch (JsonException)
+        catch (JsonException ex)
         {
-            return new ProgressSnapshot();
+            // Broken JSON cannot be repaired; a fresh start is better than a broken site (D-61).
+            logger.LogWarning(ex, "Stored progress is not valid JSON; starting fresh");
+            return ProgressLoad.Empty();
         }
     }
 
     public Task SaveAsync(ProgressSnapshot snapshot) =>
-        storage.SetAsync(Key, JsonSerializer.Serialize(snapshot, Json));
+        storage.SetAsync(Key, Serialize(snapshot));
 
     public Task ClearAsync() => storage.RemoveAsync(Key);
 
-    private static ProgressSnapshot Normalize(ProgressSnapshot snapshot)
+    public static string Serialize(ProgressSnapshot snapshot) => JsonSerializer.Serialize(snapshot, Json);
+
+    /// <summary>
+    /// Valid JSON can still hold nulls or nonsense (an old bug, a manual edit). Everything that could
+    /// throw later is dropped or repaired here, so the pages never see it.
+    /// </summary>
+    public static ProgressSnapshot Normalize(ProgressSnapshot snapshot)
     {
-        snapshot.Verbs = new Dictionary<string, VerbStat>(snapshot.Verbs ?? [], StringComparer.Ordinal);
-        snapshot.Mistakes ??= [];
+        ArgumentNullException.ThrowIfNull(snapshot);
+        snapshot.Verbs = (snapshot.Verbs ?? [])
+            .Where(kv => !string.IsNullOrWhiteSpace(kv.Key) && kv.Value is not null)
+            .ToDictionary(
+                kv => kv.Key,
+                kv =>
+                {
+                    kv.Value.ModesInStreak = (kv.Value.ModesInStreak ?? []).Where(m => !string.IsNullOrWhiteSpace(m)).Distinct().ToList();
+                    kv.Value.CorrectStreak = Math.Max(0, kv.Value.CorrectStreak);
+                    return kv.Value;
+                },
+                StringComparer.Ordinal);
+        snapshot.Mistakes = (snapshot.Mistakes ?? [])
+            .Where(m => m is not null && !string.IsNullOrWhiteSpace(m.VerbId) && !string.IsNullOrWhiteSpace(m.Mode))
+            .TakeLast(ProgressSnapshot.MaxMistakes)
+            .ToList();
+        snapshot.Points = Math.Max(0, snapshot.Points);
+        snapshot.AnswerStreak = Math.Max(0, snapshot.AnswerStreak);
         snapshot.Version = ProgressSnapshot.CurrentVersion;
         return snapshot;
     }

@@ -9,9 +9,17 @@ using Microsoft.JSInterop;
 namespace Werkwoorden.Tests.Components;
 
 /// <summary>localStorage replacement for tests: a dictionary that survives "reloads".</summary>
-internal sealed class FakeBrowserStorage() : BrowserStorage(null!)
+internal sealed class FakeBrowserStorage() : BrowserStorage(null!, Microsoft.Extensions.Logging.Abstractions.NullLogger<BrowserStorage>.Instance)
 {
     public Dictionary<string, string> Items { get; } = [];
+
+    /// <summary>Simulates a value that exists but cannot be read (e.g. a broken connection).</summary>
+    public bool FailReads { get; set; }
+
+    public override Task<StorageRead> ReadLargeAsync(string key) => Task.FromResult(
+        FailReads ? new StorageRead(StorageStatus.Failed, null)
+        : Items.TryGetValue(key, out var value) ? new StorageRead(StorageStatus.Found, value)
+        : new StorageRead(StorageStatus.Missing, null));
 
     public override Task<string?> GetAsync(string key) => Task.FromResult(Items.GetValueOrDefault(key));
 
@@ -30,15 +38,79 @@ internal sealed class FakeBrowserStorage() : BrowserStorage(null!)
 
 public class BrowserProgressStoreTests
 {
+    internal static BrowserProgressStore Store(BrowserStorage storage) =>
+        new(storage, Microsoft.Extensions.Logging.Abstractions.NullLogger<BrowserProgressStore>.Instance);
+
+    [Fact]
+    public async Task Unreadable_progress_is_never_overwritten()
+    {
+        var storage = new FakeBrowserStorage { FailReads = true };
+        storage.Items[BrowserProgressStore.Key] = "{\"version\":1,\"points\":500}";
+        var service = new ProgressService(Store(storage), TimeProvider.System);
+
+        await service.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
+
+        Assert.False(service.IsAvailable);
+        Assert.Equal("{\"version\":1,\"points\":500}", storage.Items[BrowserProgressStore.Key]);
+    }
+
+    [Theory]
+    [InlineData("{\"version\":1,\"verbs\":{\"lopen\":null}}")]
+    [InlineData("{\"version\":1,\"verbs\":{\"lopen\":{\"modesInStreak\":null}}}")]
+    [InlineData("{\"version\":1,\"verbs\":null,\"mistakes\":[null,{\"verbId\":null}]}")]
+    [InlineData("{\"version\":-3,\"points\":-10,\"mistakes\":null}")]
+    public async Task Valid_json_with_nulls_does_not_break_answers(string json)
+    {
+        var storage = new FakeBrowserStorage();
+        storage.Items[BrowserProgressStore.Key] = json;
+        var service = new ProgressService(Store(storage), TimeProvider.System);
+
+        await service.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: false, basePoints: 1);
+        await service.RecordAnswerAsync("lopen", Modes.Invullen, "t#0", correct: true, basePoints: 2);
+
+        Assert.True(service.Snapshot.Points >= 0);
+        Assert.False(service.IsMastered("gaan"));
+    }
+
+    [Fact]
+    public async Task Heavy_use_stays_small()
+    {
+        var storage = new FakeBrowserStorage();
+        var service = new ProgressService(Store(storage), TimeProvider.System);
+        var store = Werkwoorden.Content.ContentStore.Load();
+
+        // Every verb answered, every sentence and text field wrong once, every card "didn't know".
+        foreach (var verb in store.Verbs)
+        {
+            await service.RecordSelfCheckAsync(verb.Id, knew: false);
+            await service.RecordAnswerAsync(verb.Id, Modes.Kiezen, "ex-" + verb.Id, correct: true, basePoints: 1);
+        }
+
+        foreach (var sentence in store.Sentences)
+        {
+            await service.RecordAnswerAsync(sentence.VerbId, Modes.Kiezen, sentence.Id, correct: false, basePoints: 1);
+        }
+
+        foreach (var text in store.Texts)
+        {
+            await service.RecordAnswersAsync(Modes.Invullen,
+                text.Gaps.Select(g => new Answer(g.VerbId, $"{text.Id}#{g.FirstField}", false, 2)), 0);
+        }
+
+        var size = storage.Items[BrowserProgressStore.Key].Length;
+        Assert.Equal(ProgressSnapshot.MaxMistakes, service.Snapshot.Mistakes.Count);
+        Assert.True(size < 64 * 1024, $"stored progress is {size} characters");
+    }
+
     [Fact]
     public async Task Progress_survives_a_reload()
     {
         var storage = new FakeBrowserStorage();
-        var first = new ProgressService(new BrowserProgressStore(storage), TimeProvider.System);
+        var first = new ProgressService(Store(storage), TimeProvider.System);
         await first.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
         await first.RecordAnswerAsync("gaan", Modes.Kiezen, "s-2", correct: false, basePoints: 1);
 
-        var afterReload = new ProgressService(new BrowserProgressStore(storage), TimeProvider.System);
+        var afterReload = new ProgressService(Store(storage), TimeProvider.System);
         await afterReload.EnsureLoadedAsync();
 
         Assert.Equal(1, afterReload.Snapshot.Points);
@@ -50,17 +122,17 @@ public class BrowserProgressStoreTests
     {
         var storage = new FakeBrowserStorage();
         storage.Items[BrowserProgressStore.Key] = "{not json";
-        Assert.Equal(0, (await new BrowserProgressStore(storage).LoadAsync()).Points);
+        Assert.Equal(0, (await Store(storage).LoadAsync()).Snapshot.Points);
 
         storage.Items[BrowserProgressStore.Key] = "{\"version\":99,\"points\":5}";
-        Assert.Equal(0, (await new BrowserProgressStore(storage).LoadAsync()).Points);
+        Assert.Equal(0, (await Store(storage).LoadAsync()).Snapshot.Points);
     }
 
     [Fact]
     public async Task Reset_removes_everything()
     {
         var storage = new FakeBrowserStorage();
-        var service = new ProgressService(new BrowserProgressStore(storage), TimeProvider.System);
+        var service = new ProgressService(Store(storage), TimeProvider.System);
         await service.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
 
         await service.ResetAsync();
@@ -160,11 +232,11 @@ public class ProgressLoadRaceTests
 
         public ProgressSnapshot? Saved { get; private set; }
 
-        public Task<ProgressSnapshot> LoadAsync()
+        public Task<ProgressLoad> LoadAsync()
         {
             Loads++;
             // Every load returns its own copy, like reading localStorage again.
-            return Gate.Task.ContinueWith(t => new ProgressSnapshot { Points = t.Result.Points }, TaskScheduler.Default);
+            return Gate.Task.ContinueWith(t => new ProgressLoad(LoadStatus.Loaded, new ProgressSnapshot { Points = t.Result.Points }), TaskScheduler.Default);
         }
 
         public Task SaveAsync(ProgressSnapshot snapshot)

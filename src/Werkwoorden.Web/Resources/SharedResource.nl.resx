@@ -109,6 +109,7 @@
   <data name="Progress_ResetYes" xml:space="preserve"><value>Ja, wissen</value></data>
   <data name="Progress_StorageNote" xml:space="preserve"><value>Je voortgang staat alleen in deze browser. Op een ander apparaat of in een andere browser begin je opnieuw.</value></data>
   <data name="Progress_Title" xml:space="preserve"><value>Je voortgang</value></data>
+  <data name="Progress_Unavailable" xml:space="preserve"><value>Je opgeslagen voortgang kan nu niet gelezen worden. Er wordt niets overschreven — laad de pagina opnieuw om het nog eens te proberen.</value></data>
   <data name="Question_Of" xml:space="preserve"><value>Vraag {0} van {1}</value></data>
   <data name="Random_Another" xml:space="preserve"><value>Andere set</value></data>
   <data name="Random_Aux" xml:space="preserve"><value>Hulpwerkwoord</value></data>

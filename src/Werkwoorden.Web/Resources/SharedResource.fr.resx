@@ -109,6 +109,7 @@
   <data name="Progress_ResetYes" xml:space="preserve"><value>Oui, réinitialiser</value></data>
   <data name="Progress_StorageNote" xml:space="preserve"><value>Ta progression est enregistrée uniquement dans ce navigateur. Sur un autre appareil ou navigateur, tu repars de zéro.</value></data>
   <data name="Progress_Title" xml:space="preserve"><value>Ta progression</value></data>
+  <data name="Progress_Unavailable" xml:space="preserve"><value>Ta progression enregistrée ne peut pas être lue pour le moment. Rien n’est écrasé — recharge la page pour réessayer.</value></data>
   <data name="Question_Of" xml:space="preserve"><value>Question {0} sur {1}</value></data>
   <data name="Random_Another" xml:space="preserve"><value>Autre série</value></data>
   <data name="Random_Aux" xml:space="preserve"><value>Auxiliaire</value></data>
