@@ -86,3 +86,55 @@ public class KaartenTests : BunitContext
         Assert.Contains("Daily routine · 8", cut.Find(".set-bar").TextContent);
     }
 }
+
+public class KaartenToolbarTests : BunitContext
+{
+    public KaartenToolbarTests()
+    {
+        Services.AddSingleton(ContentStore.Load());
+        Services.AddScoped<LanguageSettings>();
+        Services.AddScoped<BrowserStorage>();
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/kaarten?thema=dagritme");
+    }
+
+    [Fact]
+    public void Toolbar_turns_all_cards_to_one_side()
+    {
+        var cut = Render<Kaarten>();
+
+        cut.FindAll(".side-switch button").First(b => b.TextContent.Trim() == "Perfectum").Click();
+
+        Assert.All(cut.FindAll(".side-label"), l => Assert.Equal("Perfectum", l.TextContent));
+        Assert.Equal("true", cut.FindAll(".side-switch button").First(b => b.TextContent.Trim() == "Perfectum").GetAttribute("aria-pressed"));
+    }
+
+    [Fact]
+    public void Flipping_one_card_clears_the_common_side()
+    {
+        var cut = Render<Kaarten>();
+
+        cut.FindAll(".verb-card-face")[0].Click();
+
+        Assert.All(cut.FindAll(".side-switch button"), b => Assert.Equal("false", b.GetAttribute("aria-pressed")));
+    }
+
+    [Fact]
+    public void Shuffle_keeps_the_same_verbs()
+    {
+        var cut = Render<Kaarten>();
+        var before = cut.FindAll(".verb-card-face").Select(b => b.GetAttribute("aria-label")).Order().ToList();
+
+        cut.Find("#shuffle").Click();
+
+        Assert.Equal(before, cut.FindAll(".verb-card-face").Select(b => b.GetAttribute("aria-label")).Order().ToList());
+    }
+
+    [Fact]
+    public void Set_bar_links_to_the_set_picker()
+    {
+        var cut = Render<Kaarten>();
+
+        Assert.StartsWith("/oefenen?mode=kaarten&thema=dagritme", cut.Find(".set-bar").GetAttribute("href"));
+    }
+}

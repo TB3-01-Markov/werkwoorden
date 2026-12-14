@@ -13,8 +13,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-06 Choose a theme | done | feature/us-06-themes |
 | US-07 Random set | done | feature/us-07-random |
 | US-08 Flip a card | done | feature/us-08-flip-card |
-| US-09 Card toolbar | next | |
-| US-10 Self-check | todo | |
+| US-09 Card toolbar | done | feature/us-09-card-toolbar |
+| US-10 Self-check | next | |
 | US-11 Icon or translation | todo | |
 | US-12 Kiezen task | todo | |
 | US-13 Kiezen answer | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-09: toolbar above the cards — show one side on all cards, shuffle, choose theme or random.
+US-10: self-check — Knew / Didn't know after all forms; Didn't know goes into the mistake list; summary "Knew 12 of 18".
