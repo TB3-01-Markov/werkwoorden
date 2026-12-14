@@ -3,6 +3,9 @@ using Werkwoorden.Domain.Scoring;
 
 namespace Werkwoorden.Web.Progress;
 
+/// <summary>One checked answer for <see cref="ProgressService"/>.</summary>
+public sealed record Answer(string VerbId, string? ItemId, bool Correct, int BasePoints);
+
 /// <summary>
 /// The current visitor's progress for one circuit. Pages and the header share it;
 /// <see cref="Changed"/> tells them to re-render. Loaded lazily after the first render
@@ -52,21 +55,9 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     {
         await EnsureLoadedAsync();
         var now = clock.GetUtcNow();
-        var snapshot = _snapshot!;
-        var (points, streak, bonus) = ScoreRules.Answer(snapshot.AnswerStreak, correct, basePoints);
-        snapshot.Points += points;
-        snapshot.AnswerStreak = streak;
-        if (!correct)
-        {
-            snapshot.AddMistake(verbId, mode, itemId, now);
-        }
-
-        var stat = snapshot.Verbs.TryGetValue(verbId, out var existing) ? existing : snapshot.Verbs[verbId] = new VerbStat();
-        stat.LastSeen = now;
-        MasteryRules.Apply(stat, mode, correct);
-
+        var result = Apply(new Answer(verbId, itemId, correct, basePoints), mode, now);
         await SaveAsync(now);
-        return (points, bonus);
+        return result;
     }
 
     /// <summary>
@@ -74,29 +65,13 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     /// mistake list, and <paramref name="extraPoints"/> (the perfect-text bonus) is added. Saved once.
     /// Returns the points earned including streak bonuses.
     /// </summary>
-    public async Task<int> RecordAnswersAsync(string mode, IEnumerable<(string VerbId, string ItemId, bool Correct, int Points)> answers, int extraPoints)
+    public async Task<int> RecordAnswersAsync(string mode, IEnumerable<Answer> answers, int extraPoints)
     {
         ArgumentNullException.ThrowIfNull(answers);
         await EnsureLoadedAsync();
         var now = clock.GetUtcNow();
-        var snapshot = _snapshot!;
-        var total = extraPoints;
-        foreach (var (verbId, itemId, correct, basePoints) in answers)
-        {
-            var (points, streak, _) = ScoreRules.Answer(snapshot.AnswerStreak, correct, basePoints);
-            total += points;
-            snapshot.AnswerStreak = streak;
-            if (!correct)
-            {
-                snapshot.AddMistake(verbId, mode, itemId, now);
-            }
-
-            var stat = snapshot.Verbs.TryGetValue(verbId, out var existing) ? existing : snapshot.Verbs[verbId] = new VerbStat();
-            stat.LastSeen = now;
-            MasteryRules.Apply(stat, mode, correct);
-        }
-
-        snapshot.Points += total;
+        var total = answers.Sum(answer => Apply(answer, mode, now).Points) + extraPoints;
+        _snapshot!.Points += extraPoints;
         await SaveAsync(now);
         return total;
     }
@@ -110,6 +85,28 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         _snapshot = new ProgressSnapshot();
         _loading = Task.CompletedTask;
         Changed?.Invoke();
+    }
+
+    /// <summary>One answer: points and streak, mistake list, verb statistics and mastery.</summary>
+    private (int Points, bool Bonus) Apply(Answer answer, string mode, DateTimeOffset now)
+    {
+        var snapshot = _snapshot!;
+        var (points, streak, bonus) = ScoreRules.Answer(snapshot.AnswerStreak, answer.Correct, answer.BasePoints);
+        snapshot.Points += points;
+        snapshot.AnswerStreak = streak;
+        if (!answer.Correct)
+        {
+            snapshot.AddMistake(answer.VerbId, mode, answer.ItemId, now);
+        }
+
+        if (!snapshot.Verbs.TryGetValue(answer.VerbId, out var stat))
+        {
+            stat = snapshot.Verbs[answer.VerbId] = new VerbStat();
+        }
+
+        stat.LastSeen = now;
+        MasteryRules.Apply(stat, mode, answer.Correct);
+        return (points, bonus);
     }
 
     private async Task SaveAsync(DateTimeOffset now)
