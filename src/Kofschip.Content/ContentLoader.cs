@@ -49,9 +49,17 @@ internal static class ContentLoader
             .Select(x => x.Item.ToSentence(x.File))
             .ToList();
 
+        var feedback = File.Exists(Path.Combine(dataDirectory, "feedback.json"))
+            ? ReadJson<Dictionary<string, Dictionary<string, string>>>(dataDirectory, "feedback.json")
+            : [];
+
         return new ContentStore(dataDirectory, verbs, themes, translations)
         {
             Sentences = sentences,
+            Feedback = new FeedbackTexts(feedback.ToDictionary(
+                kv => kv.Key,
+                kv => (IReadOnlyDictionary<string, string>)kv.Value,
+                StringComparer.Ordinal)),
             Uitleg = uitleg,
             UitlegTranslations = uitlegTranslations,
         };

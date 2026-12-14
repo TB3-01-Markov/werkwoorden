@@ -5,10 +5,17 @@ namespace Kofschip.Tests.Components;
 
 public class KiezenTests : BunitContext
 {
+    private readonly InMemoryProgressStore _progress;
+
     public KiezenTests()
     {
-        this.AddKofschip("/kiezen?thema=beweging&seed=11");
+        _progress = this.AddKofschip("/kiezen?thema=beweging&seed=11");
     }
+
+    private static AngleSharp.Dom.IElement Option(IRenderedComponent<Kiezen> cut, bool correct, string answer) =>
+        cut.FindAll(".option").First(o => (o.TextContent.Contains(answer) && o.TextContent.Replace(answer, "").Trim().Length <= 1) == correct);
+
+    private static string CorrectAnswer(IRenderedComponent<Kiezen> cut) => cut.Instance.CurrentCorrect!;
 
     [Fact]
     public void Shows_a_sentence_with_a_gap_and_four_options()
@@ -17,17 +24,101 @@ public class KiezenTests : BunitContext
 
         Assert.Single(cut.FindAll(".sentence .gap"));
         Assert.Equal(4, cut.FindAll(".option").Count);
-        Assert.Equal("1 / 10", cut.Find(".exercise-count").TextContent.Trim());
+        Assert.StartsWith("1 / 10", cut.Find(".exercise-count").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Correct_answer_is_green_with_a_point_and_a_timer()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+
+        Option(cut, true, CorrectAnswer(cut)).Click();
+
+        Assert.Contains("is-correct", cut.Find(".option.is-correct").ClassList);
+        Assert.Contains("✓", cut.Find(".option.is-correct").TextContent);
+        Assert.Contains("+1", cut.Find(".verdict").TextContent);
+        Assert.NotNull(cut.Find(".timer"));
+        Assert.Equal(1, _progress.Saved.Points);
+    }
+
+    [Fact]
+    public void Correct_answer_moves_on_automatically()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 10));
+
+        Option(cut, true, CorrectAnswer(cut)).Click();
+
+        cut.WaitForAssertion(() => Assert.StartsWith("2 / 10", cut.Find(".exercise-count").TextContent.Trim()));
+    }
+
+    [Fact]
+    public void Wrong_answer_shows_the_correct_one_and_waits_for_next()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 10));
+        var correct = CorrectAnswer(cut);
+
+        cut.FindAll(".option").First(o => !o.TextContent.Contains(correct)).Click();
+
+        Assert.Contains("✗", cut.Find(".option.is-wrong").TextContent);
+        Assert.Contains(correct, cut.Find(".verdict").TextContent);
+        Assert.Empty(cut.FindAll(".timer"));
+        Assert.Single(_progress.Saved.Mistakes);
+        Assert.StartsWith("1 / 10", cut.Find(".exercise-count").TextContent.Trim());
+
+        cut.Find("#next").Click();
+        Assert.StartsWith("2 / 10", cut.Find(".exercise-count").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Why_shows_the_explanation_and_the_rule_link_without_taking_points()
+    {
+        var cut = Render<Kiezen>();
+        var correct = CorrectAnswer(cut);
+        cut.FindAll(".option").First(o => !o.TextContent.Contains(correct)).Click();
+
+        cut.Find("#why").Click();
+
+        Assert.StartsWith("/uitleg/", cut.Find(".rule-link").GetAttribute("href"));
+        Assert.Equal("nl", cut.Find(".explanation p").GetAttribute("lang"));
+        cut.Find(".explanation button").Click();
+        Assert.Equal("en", cut.Find(".explanation p").GetAttribute("lang"));
+        Assert.Equal(0, _progress.Saved.Points);
+    }
+
+    [Fact]
+    public void Keys_1_to_4_choose_and_enter_goes_on()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+
+        cut.InvokeAsync(() => cut.Instance.OnKey("2"));
+        Assert.NotEmpty(cut.FindAll(".feedback"));
+
+        cut.InvokeAsync(() => cut.Instance.OnKey("Enter"));
+        Assert.StartsWith("2 / 10", cut.Find(".exercise-count").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Auto_next_can_be_switched_off()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 10));
+        cut.Find("#auto-next").Change(false);
+
+        Option(cut, true, CorrectAnswer(cut)).Click();
+
+        Assert.Empty(cut.FindAll(".timer"));
+        Thread.Sleep(50);
+        Assert.StartsWith("1 / 10", cut.Find(".exercise-count").TextContent.Trim());
     }
 
     [Fact]
     public void Series_is_ten_questions()
     {
-        var cut = Render<Kiezen>();
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
 
         for (var i = 0; i < 10; i++)
         {
             cut.FindAll(".option")[0].Click();
+            cut.Find(".feedback .btn-primary").Click();
         }
 
         Assert.NotNull(cut.Find(".summary"));
