@@ -1,0 +1,62 @@
+@page "/kaarten"
+@rendermode InteractiveServer
+@using Kofschip.Content
+@using Kofschip.Domain.Exercises
+@using Kofschip.Web.Services
+@inject ContentStore Content
+@inject LanguageSettings Languages
+@inject BrowserStorage Storage
+@inject NavigationManager Navigation
+
+<PageTitle>Kaarten — ’t Kofschip</PageTitle>
+
+<div class="page-intro">
+    <h1>Kaarten</h1>
+    <p>Tap a card to see the next form.</p>
+</div>
+
+@if (_deck is null)
+{
+    <p class="muted" role="status">Loading…</p>
+}
+else
+{
+    <VerbSetBar Request="_request" Count="_deck.Cards.Count" Mode="kaarten" />
+    <AuxLegend />
+
+    <div class="card-grid">
+        @foreach (var card in _deck.Cards)
+        {
+            <VerbCard @key="card.Verb.Id" Card="card" TranslationLanguage="@Languages.TranslationLanguage" />
+        }
+    </div>
+}
+
+@code {
+    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
+    private FlashcardDeck? _deck;
+
+    protected override void OnInitialized()
+    {
+        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
+        if (!fromUrl.IsEmpty)
+        {
+            Load(fromUrl);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _deck is null)
+        {
+            Load(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
+            StateHasChanged();
+        }
+    }
+
+    private void Load(VerbSetRequest request)
+    {
+        _request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
+        _deck = new FlashcardDeck(VerbSetPicker.Pick(Content.Verbs, _request).Verbs);
+    }
+}
