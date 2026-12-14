@@ -59,3 +59,63 @@ public class OefenenPageTests : BunitContext
         Assert.Equal("eten", VerbSetDescriber.Resolve("http://x/kaarten?thema=eten", "thema=werk").Filter.Theme);
     }
 }
+
+public class OefenenRandomTests : BunitContext
+{
+    public OefenenRandomTests()
+    {
+        Services.AddSingleton(ContentStore.Load());
+        Services.AddScoped<LanguageSettings>();
+        Services.AddScoped<BrowserStorage>();
+        JSInterop.Mode = JSRuntimeMode.Loose;
+    }
+
+    [Fact]
+    public void Random_tab_shows_a_set_of_10_or_20()
+    {
+        var cut = Render<Oefenen>();
+
+        cut.Find("#tab-random").Click();
+        Assert.Equal(10, cut.FindAll(".verb-chips li").Count);
+
+        cut.FindAll(".count-option").First(b => b.TextContent == "20").Click();
+        Assert.Equal(20, cut.FindAll(".verb-chips li").Count);
+        Assert.StartsWith("/kaarten?set=willekeurig&n=20", cut.FindAll(".start-buttons a")[0].GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Another_set_changes_the_seed()
+    {
+        var cut = Render<Oefenen>();
+        cut.Find("#tab-random").Click();
+        var before = cut.FindAll(".start-buttons a")[0].GetAttribute("href");
+
+        cut.Find("#another-set").Click();
+
+        Assert.NotEqual(before, cut.FindAll(".start-buttons a")[0].GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Filters_apply_and_warn_when_fewer_than_8_verbs_match()
+    {
+        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>()
+            .NavigateTo("/oefenen?set=willekeurig&n=10&scheidbaar=1&onregelmatig=1&hulp=zijn");
+
+        var cut = Render<Oefenen>();
+
+        Assert.Contains("only", cut.Find(".warning").TextContent, StringComparison.OrdinalIgnoreCase);
+        Assert.All(cut.FindAll(".verb-chips li"), li => Assert.Contains(li.TextContent, new[] { "aankomen", "opstaan" }));
+    }
+
+    [Fact]
+    public void Irregular_only_keeps_only_irregular_verbs()
+    {
+        var store = Services.GetRequiredService<ContentStore>();
+        var request = new VerbSetRequest { Random = true, Count = 20, IrregularOnly = true, Seed = 3 };
+
+        var set = VerbSetPicker.Pick(store.Verbs, request);
+
+        Assert.Equal(20, set.Verbs.Count);
+        Assert.All(set.Verbs, v => Assert.True(v.IsIrregular));
+    }
+}

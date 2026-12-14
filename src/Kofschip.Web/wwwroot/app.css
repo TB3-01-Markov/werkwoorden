@@ -218,3 +218,10 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .start-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .set-bar { justify-content: space-between; width: 100%; }
 .warning { background: var(--warn-soft); border: 1px solid #e2c98a; border-radius: 10px; padding: 10px 12px; margin: 0; }
+.random-panel { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-weight: 700; font-size: .9rem; }
+.field .segmented { align-self: flex-start; }
+.count-option { min-width: 56px; }
+.verb-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.verb-chips li { background: var(--primary-soft); color: var(--primary); border-radius: 999px; padding: 4px 10px; font-weight: 600; font-size: .9rem; }
