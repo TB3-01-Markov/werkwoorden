@@ -36,6 +36,12 @@ dotnet run --project src/Werkwoorden.Web
 dotnet test
 ```
 
+## Interface texts
+
+All interface strings are in `tools/i18n/strings.json` (key → nl, en, fr, de, es, ru, uk).
+After editing it, run `python3 tools/i18n/gen-resx.py` to regenerate the `.resx` files;
+a test fails if they are out of date.
+
 ## Docs
 
 - [docs/PROGRESS.md](docs/PROGRESS.md) — what is done and what is next

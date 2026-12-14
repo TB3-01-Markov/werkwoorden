@@ -21,10 +21,10 @@
 }
 else
 {
-    var explanationNl = Content.Feedback.Explain(Chosen.Error!.Value, "nl", Question.Verb, Chosen.Text, Question.Correct);
+    var explanationNl = Content.Feedback.Explain(Chosen.Error!.Value, "nl", Question.Verb, Chosen.Text, Question.Correct, Question.CorrectAuxiliary);
     var explanationTr = Languages.InterfaceLanguage == "nl"
         ? null
-        : Content.Feedback.Explain(Chosen.Error.Value, Languages.InterfaceLanguage, Question.Verb, Chosen.Text, Question.Correct);
+        : Content.Feedback.Explain(Chosen.Error.Value, Languages.InterfaceLanguage, Question.Verb, Chosen.Text, Question.Correct, Question.CorrectAuxiliary);
     var showTranslation = _translated && explanationTr is not null;
     <section class="feedback card" aria-live="polite">
         <p class="verdict"><strong class="bad">@L["Wrong"]</strong> @L["CorrectIs"] <strong class="ok">@Question.Correct</strong></p>

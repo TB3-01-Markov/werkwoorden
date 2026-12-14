@@ -35,6 +35,25 @@ public class LocalizationTests : BunitContext
         }
     }
 
+    /// <summary>tools/i18n/strings.json is the source; run tools/i18n/gen-resx.py after editing it.</summary>
+    [Fact]
+    public void Resx_files_match_the_string_table()
+    {
+        var table = System.Text.Json.JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(ResourceDirectory(), "..", "..", "..", "tools", "i18n", "strings.json"))).RootElement;
+
+        foreach (var language in LanguageSettings.InterfaceLanguages)
+        {
+            var file = Path.Combine(ResourceDirectory(), language == "en" ? "SharedResource.resx" : $"SharedResource.{language}.resx");
+            var values = XDocument.Load(file).Root!.Elements("data")
+                .ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
+            var expected = table.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetProperty(language).GetString());
+
+            Assert.True(expected.Count == values.Count && expected.All(kv => values.GetValueOrDefault(kv.Key) == kv.Value),
+                $"{Path.GetFileName(file)} differs from tools/i18n/strings.json — run: python3 tools/i18n/gen-resx.py");
+        }
+    }
+
     [Fact]
     public void No_string_is_left_empty()
     {

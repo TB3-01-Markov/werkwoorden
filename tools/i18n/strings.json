@@ -1,0 +1,1307 @@
+{
+  "About": {
+    "en": "About",
+    "nl": "Over",
+    "fr": "À propos",
+    "de": "Über",
+    "es": "Acerca de",
+    "ru": "О сайте",
+    "uk": "Про сайт"
+  },
+  "About_Author": {
+    "en": "Made by {0}.",
+    "nl": "Gemaakt door {0}.",
+    "fr": "Réalisé par {0}.",
+    "de": "Erstellt von {0}.",
+    "es": "Hecho por {0}.",
+    "ru": "Автор: {0}.",
+    "uk": "Автор: {0}."
+  },
+  "About_Desc": {
+    "en": "A trainer for Dutch past tenses, irregular verbs and hebben or zijn — on a laptop and on a phone.",
+    "nl": "Een trainer voor de Nederlandse verleden tijden, onregelmatige werkwoorden en hebben of zijn — op je laptop en je telefoon.",
+    "fr": "Un entraîneur pour les temps du passé néerlandais, les verbes irréguliers et hebben ou zijn — sur ordinateur et sur téléphone.",
+    "de": "Ein Trainer für niederländische Vergangenheitsformen, unregelmäßige Verben und hebben oder zijn — am Laptop und am Handy.",
+    "es": "Un entrenador de los tiempos pasados del neerlandés, los verbos irregulares y hebben o zijn, en el portátil y en el móvil.",
+    "ru": "Тренажёр прошедших времён нидерландского языка, неправильных глаголов и выбора hebben или zijn — на ноутбуке и на телефоне.",
+    "uk": "Тренажер минулих часів нідерландської мови, неправильних дієслів і вибору hebben чи zijn — на ноутбуці й на телефоні."
+  },
+  "About_Icons": {
+    "en": "Verb icons: {0}, licensed under {1}.",
+    "nl": "Iconen van werkwoorden: {0}, licentie {1}.",
+    "fr": "Icônes des verbes : {0}, sous licence {1}.",
+    "de": "Verb-Icons: {0}, Lizenz {1}.",
+    "es": "Iconos de los verbos: {0}, licencia {1}.",
+    "ru": "Иконки глаголов: {0}, лицензия {1}.",
+    "uk": "Іконки дієслів: {0}, ліцензія {1}."
+  },
+  "About_MadeWith": {
+    "en": "Developed with the help of Claude.",
+    "nl": "Ontwikkeld met de hulp van Claude.",
+    "fr": "Développé avec l’aide de Claude.",
+    "de": "Mit Hilfe von Claude entwickelt.",
+    "es": "Desarrollado con la ayuda de Claude.",
+    "ru": "Разработано с помощью Claude.",
+    "uk": "Розроблено за допомогою Claude."
+  },
+  "About_Sister": {
+    "en": "Sister project: {0} — practise de and het.",
+    "nl": "Zusterproject: {0} — oefen de en het.",
+    "fr": "Projet frère : {0} — entraîne-toi à de et het.",
+    "de": "Schwesterprojekt: {0} — übe de und het.",
+    "es": "Proyecto hermano: {0}: practica de y het.",
+    "ru": "Родственный проект: {0} — тренажёр артиклей de и het.",
+    "uk": "Споріднений проєкт: {0} — тренажер артиклів de і het."
+  },
+  "About_Stored": {
+    "en": "What is stored",
+    "nl": "Wat wordt bewaard",
+    "fr": "Ce qui est enregistré",
+    "de": "Was gespeichert wird",
+    "es": "Qué se guarda",
+    "ru": "Что хранится",
+    "uk": "Що зберігається"
+  },
+  "About_Stored_Browser": {
+    "en": "In your browser (localStorage): points, mastered verbs, the list of mistakes, the last chosen set and the auto-next setting. Nothing of this is sent to the server.",
+    "nl": "In je browser (localStorage): punten, geleerde werkwoorden, de lijst met fouten, de laatst gekozen set en de instelling ‘automatisch verder’. Niets hiervan gaat naar de server.",
+    "fr": "Dans ton navigateur (localStorage) : points, verbes maîtrisés, liste des erreurs, dernière série choisie et réglage « passer automatiquement ». Rien n’est envoyé au serveur.",
+    "de": "In deinem Browser (localStorage): Punkte, gelernte Verben, die Fehlerliste, das zuletzt gewählte Set und die Einstellung „automatisch weiter“. Nichts davon geht an den Server.",
+    "es": "En tu navegador (localStorage): puntos, verbos dominados, la lista de errores, la última serie elegida y el ajuste de avance automático. Nada de esto se envía al servidor.",
+    "ru": "В твоём браузере (localStorage): очки, освоенные глаголы, список ошибок, последний выбранный набор и настройка авто-перехода. На сервер это не отправляется.",
+    "uk": "У твоєму браузері (localStorage): бали, опановані дієслова, список помилок, останній обраний набір і налаштування автопереходу. На сервер це не надсилається."
+  },
+  "About_Stored_Cookies": {
+    "en": "Cookies: only your interface language and translation language.",
+    "nl": "Cookies: alleen je interfacetaal en de taal van de vertalingen.",
+    "fr": "Cookies : seulement la langue de l’interface et celle des traductions.",
+    "de": "Cookies: nur die Sprache der Oberfläche und der Übersetzungen.",
+    "es": "Cookies: solo el idioma de la interfaz y el de las traducciones.",
+    "ru": "Cookies: только язык интерфейса и язык перевода.",
+    "uk": "Cookies: лише мова інтерфейсу та мова перекладу."
+  },
+  "About_Stored_Server": {
+    "en": "On the server: only mistake reports you send (the task id, your comment and the time). No account, no name, no e-mail.",
+    "nl": "Op de server: alleen foutmeldingen die je stuurt (het nummer van de opdracht, je opmerking en de tijd). Geen account, geen naam, geen e-mail.",
+    "fr": "Sur le serveur : seulement les signalements d’erreur que tu envoies (identifiant de l’exercice, ton commentaire et l’heure). Pas de compte, ni nom, ni e-mail.",
+    "de": "Auf dem Server: nur Fehlermeldungen, die du schickst (Aufgaben-ID, dein Kommentar und die Uhrzeit). Kein Konto, kein Name, keine E-Mail.",
+    "es": "En el servidor: solo los avisos de error que envíes (el id de la tarea, tu comentario y la hora). Sin cuenta, sin nombre, sin e-mail.",
+    "ru": "На сервере: только твои сообщения об ошибках (id задания, комментарий и время). Без аккаунта, имени и e-mail.",
+    "uk": "На сервері: лише твої повідомлення про помилки (id завдання, коментар і час). Без акаунта, імені та e-mail."
+  },
+  "About_Updated": {
+    "en": "Last updated: {0}",
+    "nl": "Laatst bijgewerkt: {0}",
+    "fr": "Dernière mise à jour : {0}",
+    "de": "Zuletzt aktualisiert: {0}",
+    "es": "Última actualización: {0}",
+    "ru": "Обновлено: {0}",
+    "uk": "Оновлено: {0}"
+  },
+  "Again": {
+    "en": "Again",
+    "nl": "Opnieuw",
+    "fr": "Recommencer",
+    "de": "Nochmal",
+    "es": "Otra vez",
+    "ru": "Ещё раз",
+    "uk": "Ще раз"
+  },
+  "All": {
+    "en": "All",
+    "nl": "Alle",
+    "fr": "Tous",
+    "de": "Alle",
+    "es": "Todos",
+    "ru": "Все",
+    "uk": "Усі"
+  },
+  "AllTextsDone": {
+    "en": "All texts done · +{0} points",
+    "nl": "Alle teksten klaar · +{0} punten",
+    "fr": "Tous les textes terminés · +{0} points",
+    "de": "Alle Texte fertig · +{0} Punkte",
+    "es": "Todos los textos hechos · +{0} puntos",
+    "ru": "Все тексты готовы · +{0} очков",
+    "uk": "Усі тексти готові · +{0} балів"
+  },
+  "AllVerbs": {
+    "en": "All verbs",
+    "nl": "Alle werkwoorden",
+    "fr": "Tous les verbes",
+    "de": "Alle Verben",
+    "es": "Todos los verbos",
+    "ru": "Все глаголы",
+    "uk": "Усі дієслова"
+  },
+  "AutoNext": {
+    "en": "Auto-next after a correct answer",
+    "nl": "Automatisch verder na een goed antwoord",
+    "fr": "Passer automatiquement après une bonne réponse",
+    "de": "Nach richtiger Antwort automatisch weiter",
+    "es": "Avanzar solo tras una respuesta correcta",
+    "ru": "Авто-переход после верного ответа",
+    "uk": "Автоперехід після правильної відповіді"
+  },
+  "Bonus": {
+    "en": " (bonus +{0} for {1} in a row)",
+    "nl": " (bonus +{0} voor {1} op rij)",
+    "fr": " (bonus +{0} pour {1} d’affilée)",
+    "de": " (Bonus +{0} für {1} in Folge)",
+    "es": " (bonus +{0} por {1} seguidas)",
+    "ru": " (бонус +{0} за {1} подряд)",
+    "uk": " (бонус +{0} за {1} поспіль)"
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "nl": "Annuleren",
+    "fr": "Annuler",
+    "de": "Abbrechen",
+    "es": "Cancelar",
+    "ru": "Отмена",
+    "uk": "Скасувати"
+  },
+  "Card_Next": {
+    "en": "{0}: {1}. Next form",
+    "nl": "{0}: {1}. Volgende vorm",
+    "fr": "{0} : {1}. Forme suivante",
+    "de": "{0}: {1}. Nächste Form",
+    "es": "{0}: {1}. Forma siguiente",
+    "ru": "{0}: {1}. Следующая форма",
+    "uk": "{0}: {1}. Наступна форма"
+  },
+  "Check": {
+    "en": "Check",
+    "nl": "Controleren",
+    "fr": "Vérifier",
+    "de": "Prüfen",
+    "es": "Comprobar",
+    "ru": "Проверить",
+    "uk": "Перевірити"
+  },
+  "ChooseOtherTheme": {
+    "en": "Choose another theme",
+    "nl": "Kies een ander thema",
+    "fr": "Choisis un autre thème",
+    "de": "Wähle ein anderes Thema",
+    "es": "Elige otro tema",
+    "ru": "Выбери другую тему",
+    "uk": "Обери іншу тему"
+  },
+  "Col_Translation": {
+    "en": "Translation",
+    "nl": "Vertaling",
+    "fr": "Traduction",
+    "de": "Übersetzung",
+    "es": "Traducción",
+    "ru": "Перевод",
+    "uk": "Переклад"
+  },
+  "CorrectIs": {
+    "en": "Correct:",
+    "nl": "Goed is:",
+    "fr": "Bonne réponse :",
+    "de": "Richtig:",
+    "es": "Correcto:",
+    "ru": "Правильно:",
+    "uk": "Правильно:"
+  },
+  "CorrectPrefix": {
+    "en": "correct:",
+    "nl": "goed:",
+    "fr": "juste :",
+    "de": "richtig:",
+    "es": "correcto:",
+    "ru": "верно:",
+    "uk": "правильно:"
+  },
+  "Correct_Points": {
+    "en": "Correct! +{0}",
+    "nl": "Goed! +{0}",
+    "fr": "Bravo ! +{0}",
+    "de": "Richtig! +{0}",
+    "es": "¡Correcto! +{0}",
+    "ru": "Верно! +{0}",
+    "uk": "Правильно! +{0}"
+  },
+  "Counted_NoTrema": {
+    "en": "Counted: written without the trema",
+    "nl": "Goed gerekend: geschreven zonder trema",
+    "fr": "Accepté : écrit sans tréma",
+    "de": "Gezählt: ohne Trema geschrieben",
+    "es": "Aceptado: escrito sin diéresis",
+    "ru": "Засчитано: написано без трема",
+    "uk": "Зараховано: написано без треми"
+  },
+  "DidntKnow": {
+    "en": "Didn't know",
+    "nl": "Wist ik niet",
+    "fr": "Je ne savais pas",
+    "de": "Nicht gewusst",
+    "es": "No lo sabía",
+    "ru": "Не знал",
+    "uk": "Не знав"
+  },
+  "Dutch": {
+    "en": "Nederlands",
+    "nl": "Nederlands",
+    "fr": "Nederlands",
+    "de": "Nederlands",
+    "es": "Nederlands",
+    "ru": "Nederlands",
+    "uk": "Nederlands"
+  },
+  "Error_Reload": {
+    "en": "Reload",
+    "nl": "Opnieuw laden",
+    "fr": "Recharger",
+    "de": "Neu laden",
+    "es": "Recargar",
+    "ru": "Перезагрузить",
+    "uk": "Перезавантажити"
+  },
+  "Error_Unhandled": {
+    "en": "An unexpected error has occurred.",
+    "nl": "Er ging iets mis.",
+    "fr": "Une erreur inattendue s’est produite.",
+    "de": "Ein unerwarteter Fehler ist aufgetreten.",
+    "es": "Se ha producido un error inesperado.",
+    "ru": "Произошла непредвиденная ошибка.",
+    "uk": "Сталася неочікувана помилка."
+  },
+  "Example": {
+    "en": "Example",
+    "nl": "Voorbeeld",
+    "fr": "Exemple",
+    "de": "Beispiel",
+    "es": "Ejemplo",
+    "ru": "Пример",
+    "uk": "Приклад"
+  },
+  "Field_Label": {
+    "en": "{0}, field {1} of {2}",
+    "nl": "{0}, veld {1} van {2}",
+    "fr": "{0}, champ {1} sur {2}",
+    "de": "{0}, Feld {1} von {2}",
+    "es": "{0}, campo {1} de {2}",
+    "ru": "{0}, поле {1} из {2}",
+    "uk": "{0}, поле {1} з {2}"
+  },
+  "Filter_AllLevels": {
+    "en": "All levels",
+    "nl": "Alle niveaus",
+    "fr": "Tous les niveaux",
+    "de": "Alle Niveaus",
+    "es": "Todos los niveles",
+    "ru": "Все уровни",
+    "uk": "Усі рівні"
+  },
+  "Filter_AllThemes": {
+    "en": "All themes",
+    "nl": "Alle thema’s",
+    "fr": "Tous les thèmes",
+    "de": "Alle Themen",
+    "es": "Todos los temas",
+    "ru": "Все темы",
+    "uk": "Усі теми"
+  },
+  "Filter_AllTypes": {
+    "en": "All types",
+    "nl": "Alle soorten",
+    "fr": "Tous les types",
+    "de": "Alle Arten",
+    "es": "Todos los tipos",
+    "ru": "Все типы",
+    "uk": "Усі типи"
+  },
+  "Filter_Both": {
+    "en": "Both",
+    "nl": "Allebei",
+    "fr": "Les deux",
+    "de": "Beide",
+    "es": "Ambos",
+    "ru": "Оба",
+    "uk": "Обидва"
+  },
+  "Filter_Clear": {
+    "en": "Clear filters",
+    "nl": "Filters wissen",
+    "fr": "Effacer les filtres",
+    "de": "Filter löschen",
+    "es": "Quitar filtros",
+    "ru": "Сбросить фильтры",
+    "uk": "Скинути фільтри"
+  },
+  "Filter_Frequency": {
+    "en": "Frequency",
+    "nl": "Frequentie",
+    "fr": "Fréquence",
+    "de": "Häufigkeit",
+    "es": "Frecuencia",
+    "ru": "Частотность",
+    "uk": "Частотність"
+  },
+  "Filter_Level": {
+    "en": "Level",
+    "nl": "Niveau",
+    "fr": "Niveau",
+    "de": "Niveau",
+    "es": "Nivel",
+    "ru": "Уровень",
+    "uk": "Рівень"
+  },
+  "Filter_SeparableOnly": {
+    "en": "Separable only",
+    "nl": "Alleen scheidbaar",
+    "fr": "Séparables seulement",
+    "de": "Nur trennbare",
+    "es": "Solo separables",
+    "ru": "Только отделяемые",
+    "uk": "Лише відокремлювані"
+  },
+  "Filter_Theme": {
+    "en": "Theme",
+    "nl": "Thema",
+    "fr": "Thème",
+    "de": "Thema",
+    "es": "Tema",
+    "ru": "Тема",
+    "uk": "Тема"
+  },
+  "Filter_Top": {
+    "en": "Top {0}",
+    "nl": "Top {0}",
+    "fr": "Top {0}",
+    "de": "Top {0}",
+    "es": "Top {0}",
+    "ru": "Топ-{0}",
+    "uk": "Топ-{0}"
+  },
+  "Filter_Type": {
+    "en": "Type",
+    "nl": "Soort",
+    "fr": "Type",
+    "de": "Art",
+    "es": "Tipo",
+    "ru": "Тип",
+    "uk": "Тип"
+  },
+  "Filters": {
+    "en": "Filters",
+    "nl": "Filters",
+    "fr": "Filtres",
+    "de": "Filter",
+    "es": "Filtros",
+    "ru": "Фильтры",
+    "uk": "Фільтри"
+  },
+  "Gap": {
+    "en": "gap",
+    "nl": "open plek",
+    "fr": "trou",
+    "de": "Lücke",
+    "es": "hueco",
+    "ru": "пропуск",
+    "uk": "пропуск"
+  },
+  "Hint_Label": {
+    "en": "Hint for {0}: first letter, half points",
+    "nl": "Hint voor {0}: eerste letter, half aantal punten",
+    "fr": "Indice pour {0} : première lettre, moitié des points",
+    "de": "Tipp für {0}: erster Buchstabe, halbe Punkte",
+    "es": "Pista para {0}: primera letra, mitad de puntos",
+    "ru": "Подсказка для {0}: первая буква, вдвое меньше очков",
+    "uk": "Підказка для {0}: перша літера, удвічі менше балів"
+  },
+  "Home_Continue": {
+    "en": "Continue with the last set",
+    "nl": "Verder met de laatste set",
+    "fr": "Continuer avec la dernière série",
+    "de": "Mit dem letzten Set weitermachen",
+    "es": "Continuar con la última serie",
+    "ru": "Продолжить с последним набором",
+    "uk": "Продовжити з останнім набором"
+  },
+  "Home_Intro": {
+    "en": "Train Dutch verbs: imperfectum, perfectum, plusquamperfectum, irregular verbs and hebben or zijn.",
+    "nl": "Oefen Nederlandse werkwoorden: imperfectum, perfectum, plusquamperfectum, onregelmatige werkwoorden en hebben of zijn.",
+    "fr": "Entraîne-toi aux verbes néerlandais : imperfectum, perfectum, plusquamperfectum, verbes irréguliers et hebben ou zijn.",
+    "de": "Übe niederländische Verben: Imperfectum, Perfectum, Plusquamperfectum, unregelmäßige Verben und hebben oder zijn.",
+    "es": "Practica los verbos neerlandeses: imperfectum, perfectum, plusquamperfectum, verbos irregulares y hebben o zijn.",
+    "ru": "Тренируй нидерландские глаголы: imperfectum, perfectum, plusquamperfectum, неправильные глаголы и выбор hebben или zijn.",
+    "uk": "Тренуй нідерландські дієслова: imperfectum, perfectum, plusquamperfectum, неправильні дієслова і вибір hebben чи zijn."
+  },
+  "Home_Modes": {
+    "en": "Modes",
+    "nl": "Oefenvormen",
+    "fr": "Modes",
+    "de": "Modi",
+    "es": "Modos",
+    "ru": "Режимы",
+    "uk": "Режими"
+  },
+  "Home_Subtitle": {
+    "en": "Dutch verb trainer",
+    "nl": "Trainer voor Nederlandse werkwoorden",
+    "fr": "Entraîneur de verbes néerlandais",
+    "de": "Trainer für niederländische Verben",
+    "es": "Entrenador de verbos neerlandeses",
+    "ru": "Тренажёр нидерландских глаголов",
+    "uk": "Тренажер нідерландських дієслів"
+  },
+  "InterfaceLanguage": {
+    "en": "Interface",
+    "nl": "Interface",
+    "fr": "Interface",
+    "de": "Oberfläche",
+    "es": "Interfaz",
+    "ru": "Интерфейс",
+    "uk": "Інтерфейс"
+  },
+  "Invullen_HintNote": {
+    "en": "“?” shows the first letter; that field then gives half the points.",
+    "nl": "‘?’ toont de eerste letter; dat veld geeft dan de helft van de punten.",
+    "fr": "« ? » montre la première lettre ; ce champ rapporte alors la moitié des points.",
+    "de": "„?“ zeigt den ersten Buchstaben; das Feld gibt dann halbe Punkte.",
+    "es": "«?» muestra la primera letra; ese campo da entonces la mitad de puntos.",
+    "ru": "«?» показывает первую букву; такое поле даёт вдвое меньше очков.",
+    "uk": "«?» показує першу літеру; таке поле дає удвічі менше балів."
+  },
+  "Invullen_Instruction": {
+    "en": "Fill in the verb in the right form. The infinitive is in brackets.",
+    "nl": "Vul het werkwoord in de juiste vorm in. De infinitief staat tussen haakjes.",
+    "fr": "Écris le verbe à la bonne forme. L’infinitif est entre parenthèses.",
+    "de": "Setze das Verb in der richtigen Form ein. Der Infinitiv steht in Klammern.",
+    "es": "Escribe el verbo en la forma correcta. El infinitivo está entre paréntesis.",
+    "ru": "Впиши глагол в нужной форме. Инфинитив — в скобках.",
+    "uk": "Впиши дієслово в потрібній формі. Інфінітив — у дужках."
+  },
+  "Invullen_NoTexts": {
+    "en": "There are no texts for this set yet.",
+    "nl": "Er zijn nog geen teksten voor deze set.",
+    "fr": "Il n’y a pas encore de textes pour cette série.",
+    "de": "Für dieses Set gibt es noch keine Texte.",
+    "es": "Todavía no hay textos para esta serie.",
+    "ru": "Для этого набора пока нет текстов.",
+    "uk": "Для цього набору ще немає текстів."
+  },
+  "Invullen_TextOf": {
+    "en": "Text {0} of {1} · {2}",
+    "nl": "Tekst {0} van {1} · {2}",
+    "fr": "Texte {0} sur {1} · {2}",
+    "de": "Text {0} von {1} · {2}",
+    "es": "Texto {0} de {1} · {2}",
+    "ru": "Текст {0} из {1} · {2}",
+    "uk": "Текст {0} з {1} · {2}"
+  },
+  "Kaarten_CheckInKiezen": {
+    "en": "Check yourself in Kiezen",
+    "nl": "Test jezelf in Kiezen",
+    "fr": "Teste-toi dans Kiezen",
+    "de": "Teste dich in Kiezen",
+    "es": "Ponte a prueba en Kiezen",
+    "ru": "Проверить себя в Kiezen",
+    "uk": "Перевірити себе в Kiezen"
+  },
+  "Kaarten_Intro": {
+    "en": "Tap a card to see the next form.",
+    "nl": "Tik op een kaart voor de volgende vorm.",
+    "fr": "Touche une carte pour voir la forme suivante.",
+    "de": "Tippe auf eine Karte, um die nächste Form zu sehen.",
+    "es": "Toca una tarjeta para ver la forma siguiente.",
+    "ru": "Нажми на карточку — откроется следующая форма.",
+    "uk": "Натисни на картку — відкриється наступна форма."
+  },
+  "Kaarten_ShowAll": {
+    "en": "Show on all cards",
+    "nl": "Toon op alle kaarten",
+    "fr": "Afficher sur toutes les cartes",
+    "de": "Auf allen Karten zeigen",
+    "es": "Mostrar en todas las tarjetas",
+    "ru": "Показать у всех карточек",
+    "uk": "Показати на всіх картках"
+  },
+  "Kaarten_Summary": {
+    "en": "Knew {0} of {1}",
+    "nl": "{0} van {1} geweten",
+    "fr": "{0} sur {1} sus",
+    "de": "{0} von {1} gewusst",
+    "es": "Sabías {0} de {1}",
+    "ru": "Знал {0} из {1}",
+    "uk": "Знав {0} з {1}"
+  },
+  "Kaarten_Tally": {
+    "en": "Knew {0} · Didn't know {1}",
+    "nl": "Wist ik {0} · Wist ik niet {1}",
+    "fr": "Su {0} · Pas su {1}",
+    "de": "Gewusst {0} · Nicht gewusst {1}",
+    "es": "Sabía {0} · No sabía {1}",
+    "ru": "Знал {0} · Не знал {1}",
+    "uk": "Знав {0} · Не знав {1}"
+  },
+  "Kiezen_Count": {
+    "en": "{0} / {1} · {2} points",
+    "nl": "{0} / {1} · {2} punten",
+    "fr": "{0} / {1} · {2} points",
+    "de": "{0} / {1} · {2} Punkte",
+    "es": "{0} / {1} · {2} puntos",
+    "ru": "{0} / {1} · очки {2}",
+    "uk": "{0} / {1} · бали {2}"
+  },
+  "Kind_Irregular": {
+    "en": "Irregular",
+    "nl": "Onregelmatig",
+    "fr": "Irrégulier",
+    "de": "Unregelmäßig",
+    "es": "Irregular",
+    "ru": "Неправильный",
+    "uk": "Неправильне"
+  },
+  "Kind_Mixed": {
+    "en": "Mixed",
+    "nl": "Gemengd",
+    "fr": "Mixte",
+    "de": "Gemischt",
+    "es": "Mixto",
+    "ru": "Смешанный",
+    "uk": "Змішане"
+  },
+  "Kind_Regular": {
+    "en": "Regular",
+    "nl": "Regelmatig",
+    "fr": "Régulier",
+    "de": "Regelmäßig",
+    "es": "Regular",
+    "ru": "Правильный",
+    "uk": "Правильне"
+  },
+  "Knew": {
+    "en": "Knew",
+    "nl": "Wist ik",
+    "fr": "Je savais",
+    "de": "Gewusst",
+    "es": "Lo sabía",
+    "ru": "Знал",
+    "uk": "Знав"
+  },
+  "Language": {
+    "en": "Language",
+    "nl": "Taal",
+    "fr": "Langue",
+    "de": "Sprache",
+    "es": "Idioma",
+    "ru": "Язык",
+    "uk": "Мова"
+  },
+  "LearnThisSet": {
+    "en": "Learn this set:",
+    "nl": "Leer deze set:",
+    "fr": "Apprendre cette série :",
+    "de": "Dieses Set lernen:",
+    "es": "Aprender esta serie:",
+    "ru": "Учить этот набор:",
+    "uk": "Вчити цей набір:"
+  },
+  "Legend_Correct": {
+    "en": "correct — +2 per field",
+    "nl": "goed — +2 per veld",
+    "fr": "juste — +2 par champ",
+    "de": "richtig — +2 pro Feld",
+    "es": "correcto — +2 por campo",
+    "ru": "верно — +2 за поле",
+    "uk": "правильно — +2 за поле"
+  },
+  "Legend_Trema": {
+    "en": "* counted: written without the trema",
+    "nl": "* goed gerekend: geschreven zonder trema",
+    "fr": "* accepté : écrit sans tréma",
+    "de": "* gezählt: ohne Trema geschrieben",
+    "es": "* aceptado: escrito sin diéresis",
+    "ru": "* засчитано: написано без трема",
+    "uk": "* зараховано: написано без треми"
+  },
+  "Legend_Wrong": {
+    "en": "struck through — mistake, the correct form next to it",
+    "nl": "doorgestreept — fout, de juiste vorm ernaast",
+    "fr": "barré — erreur, la bonne forme à côté",
+    "de": "durchgestrichen — Fehler, die richtige Form daneben",
+    "es": "tachado — error, la forma correcta al lado",
+    "ru": "зачёркнуто — ошибка, рядом правильная форма",
+    "uk": "закреслено — помилка, поруч правильна форма"
+  },
+  "Level_UpTo": {
+    "en": "up to {0}",
+    "nl": "tot en met {0}",
+    "fr": "jusqu’à {0}",
+    "de": "bis {0}",
+    "es": "hasta {0}",
+    "ru": "до {0}",
+    "uk": "до {0}"
+  },
+  "List_Intro": {
+    "en": "All verbs with all forms. Search by any form or translation.",
+    "nl": "Alle werkwoorden met alle vormen. Zoek op elke vorm of vertaling.",
+    "fr": "Tous les verbes avec toutes les formes. Recherche par forme ou traduction.",
+    "de": "Alle Verben mit allen Formen. Suche nach jeder Form oder Übersetzung.",
+    "es": "Todos los verbos con todas las formas. Busca por cualquier forma o traducción.",
+    "ru": "Все глаголы со всеми формами. Ищи по любой форме или переводу.",
+    "uk": "Усі дієслова з усіма формами. Шукай за будь-якою формою чи перекладом."
+  },
+  "Loading": {
+    "en": "Loading…",
+    "nl": "Laden…",
+    "fr": "Chargement…",
+    "de": "Wird geladen…",
+    "es": "Cargando…",
+    "ru": "Загрузка…",
+    "uk": "Завантаження…"
+  },
+  "Mastered": {
+    "en": "mastered",
+    "nl": "geleerd",
+    "fr": "maîtrisé",
+    "de": "gelernt",
+    "es": "dominado",
+    "ru": "освоен",
+    "uk": "опановано"
+  },
+  "Mastered_Title": {
+    "en": "Mastered: 3 correct answers in a row in different exercises",
+    "nl": "Geleerd: 3 keer op rij goed in verschillende oefeningen",
+    "fr": "Maîtrisé : 3 bonnes réponses d’affilée dans différents exercices",
+    "de": "Gelernt: 3 richtige Antworten in Folge in verschiedenen Übungen",
+    "es": "Dominado: 3 respuestas correctas seguidas en distintos ejercicios",
+    "ru": "Освоен: 3 верных ответа подряд в разных упражнениях",
+    "uk": "Опановано: 3 правильні відповіді поспіль у різних вправах"
+  },
+  "Mistakes": {
+    "en": "Mistakes",
+    "nl": "Fouten",
+    "fr": "Erreurs",
+    "de": "Fehler",
+    "es": "Errores",
+    "ru": "Ошибки",
+    "uk": "Помилки"
+  },
+  "Mode_Invullen_Desc": {
+    "en": "Fill in the verbs in a text",
+    "nl": "Vul de werkwoorden in een tekst in",
+    "fr": "Complète les verbes dans un texte",
+    "de": "Setze die Verben in einen Text ein",
+    "es": "Completa los verbos en un texto",
+    "ru": "Впиши глаголы в текст",
+    "uk": "Впиши дієслова в текст"
+  },
+  "Mode_Kaarten_Desc": {
+    "en": "Cards: picture and all forms",
+    "nl": "Kaarten: plaatje en alle vormen",
+    "fr": "Cartes : image et toutes les formes",
+    "de": "Karten: Bild und alle Formen",
+    "es": "Tarjetas: imagen y todas las formas",
+    "ru": "Карточки: картинка и все формы",
+    "uk": "Картки: зображення і всі форми"
+  },
+  "Mode_Kiezen_Desc": {
+    "en": "Choose the right form",
+    "nl": "Kies de juiste vorm",
+    "fr": "Choisis la bonne forme",
+    "de": "Wähle die richtige Form",
+    "es": "Elige la forma correcta",
+    "ru": "Выбери правильную форму",
+    "uk": "Обери правильну форму"
+  },
+  "Mode_List_Desc": {
+    "en": "All verbs and forms",
+    "nl": "Alle werkwoorden en vormen",
+    "fr": "Tous les verbes et toutes les formes",
+    "de": "Alle Verben und Formen",
+    "es": "Todos los verbos y formas",
+    "ru": "Все глаголы и формы",
+    "uk": "Усі дієслова та форми"
+  },
+  "Mode_Uitleg_Desc": {
+    "en": "Short rules with examples",
+    "nl": "Korte regels met voorbeelden",
+    "fr": "Règles courtes avec exemples",
+    "de": "Kurze Regeln mit Beispielen",
+    "es": "Reglas cortas con ejemplos",
+    "ru": "Короткие правила с примерами",
+    "uk": "Короткі правила з прикладами"
+  },
+  "Nav_Exercises": {
+    "en": "Exercises",
+    "nl": "Oefeningen",
+    "fr": "Exercices",
+    "de": "Übungen",
+    "es": "Ejercicios",
+    "ru": "Упражнения",
+    "uk": "Вправи"
+  },
+  "Nav_Learn": {
+    "en": "Learn",
+    "nl": "Leren",
+    "fr": "Apprendre",
+    "de": "Lernen",
+    "es": "Aprender",
+    "ru": "Учить",
+    "uk": "Вчити"
+  },
+  "Nav_Main": {
+    "en": "Sections",
+    "nl": "Onderdelen",
+    "fr": "Rubriques",
+    "de": "Bereiche",
+    "es": "Secciones",
+    "ru": "Разделы",
+    "uk": "Розділи"
+  },
+  "Nav_Theory": {
+    "en": "Theory",
+    "nl": "Uitleg",
+    "fr": "Théorie",
+    "de": "Theorie",
+    "es": "Teoría",
+    "ru": "Теория",
+    "uk": "Теорія"
+  },
+  "Nav_Verbs": {
+    "en": "Verbs",
+    "nl": "Werkwoorden",
+    "fr": "Verbes",
+    "de": "Verben",
+    "es": "Verbos",
+    "ru": "Глаголы",
+    "uk": "Дієслова"
+  },
+  "Next": {
+    "en": "Next",
+    "nl": "Verder",
+    "fr": "Suivant",
+    "de": "Weiter",
+    "es": "Siguiente",
+    "ru": "Дальше",
+    "uk": "Далі"
+  },
+  "NextIn": {
+    "en": "Next question in 1.5 s",
+    "nl": "Volgende vraag over 1,5 s",
+    "fr": "Question suivante dans 1,5 s",
+    "de": "Nächste Frage in 1,5 s",
+    "es": "Siguiente pregunta en 1,5 s",
+    "ru": "Дальше через 1,5 с",
+    "uk": "Далі через 1,5 с"
+  },
+  "NextText": {
+    "en": "Next text",
+    "nl": "Volgende tekst",
+    "fr": "Texte suivant",
+    "de": "Nächster Text",
+    "es": "Siguiente texto",
+    "ru": "Следующий текст",
+    "uk": "Наступний текст"
+  },
+  "NoMistakes": {
+    "en": "No mistakes. Well done!",
+    "nl": "Geen fouten. Goed gedaan!",
+    "fr": "Aucune erreur. Bravo !",
+    "de": "Keine Fehler. Gut gemacht!",
+    "es": "Ningún error. ¡Bien hecho!",
+    "ru": "Ни одной ошибки. Отлично!",
+    "uk": "Жодної помилки. Чудово!"
+  },
+  "NoMistakesShort": {
+    "en": " · no mistakes!",
+    "nl": " · geen fouten!",
+    "fr": " · aucune erreur !",
+    "de": " · keine Fehler!",
+    "es": " · ¡sin errores!",
+    "ru": " · без ошибок!",
+    "uk": " · без помилок!"
+  },
+  "NoVerbFound": {
+    "en": "No verb found.",
+    "nl": "Geen werkwoord gevonden.",
+    "fr": "Aucun verbe trouvé.",
+    "de": "Kein Verb gefunden.",
+    "es": "No se encontró ningún verbo.",
+    "ru": "Ничего не найдено.",
+    "uk": "Нічого не знайдено."
+  },
+  "NoVerbFoundFor": {
+    "en": "No verb found for “{0}”.",
+    "nl": "Geen werkwoord gevonden voor ‘{0}’.",
+    "fr": "Aucun verbe trouvé pour « {0} ».",
+    "de": "Kein Verb gefunden für „{0}“.",
+    "es": "No se encontró ningún verbo para «{0}».",
+    "ru": "По запросу «{0}» ничего не найдено.",
+    "uk": "За запитом «{0}» нічого не знайдено."
+  },
+  "NotFound_Text": {
+    "en": "This page does not exist. Looking for a verb?",
+    "nl": "Deze pagina bestaat niet. Zoek je een werkwoord?",
+    "fr": "Cette page n’existe pas. Tu cherches un verbe ?",
+    "de": "Diese Seite gibt es nicht. Suchst du ein Verb?",
+    "es": "Esta página no existe. ¿Buscas un verbo?",
+    "ru": "Такой страницы нет. Ищешь глагол?",
+    "uk": "Такої сторінки немає. Шукаєш дієслово?"
+  },
+  "OtherTheme": {
+    "en": "Other theme",
+    "nl": "Ander thema",
+    "fr": "Autre thème",
+    "de": "Anderes Thema",
+    "es": "Otro tema",
+    "ru": "Другая тема",
+    "uk": "Інша тема"
+  },
+  "Points": {
+    "en": "Points",
+    "nl": "Punten",
+    "fr": "Points",
+    "de": "Punkte",
+    "es": "Puntos",
+    "ru": "Очки",
+    "uk": "Бали"
+  },
+  "Points_Aria": {
+    "en": "{0} points",
+    "nl": "{0} punten",
+    "fr": "{0} points",
+    "de": "{0} Punkte",
+    "es": "{0} puntos",
+    "ru": "Очков: {0}",
+    "uk": "Балів: {0}"
+  },
+  "Points_Plus": {
+    "en": "+{0} points",
+    "nl": "+{0} punten",
+    "fr": "+{0} points",
+    "de": "+{0} Punkte",
+    "es": "+{0} puntos",
+    "ru": "+{0} очков",
+    "uk": "+{0} балів"
+  },
+  "Progress_Mastered": {
+    "en": "Mastered verbs",
+    "nl": "Geleerde werkwoorden",
+    "fr": "Verbes maîtrisés",
+    "de": "Gelernte Verben",
+    "es": "Verbos dominados",
+    "ru": "Освоенные глаголы",
+    "uk": "Опановані дієслова"
+  },
+  "Progress_Mistakes": {
+    "en": "Mistakes to repeat",
+    "nl": "Fouten om te herhalen",
+    "fr": "Erreurs à revoir",
+    "de": "Fehler zum Wiederholen",
+    "es": "Errores para repasar",
+    "ru": "Ошибки для повторения",
+    "uk": "Помилки для повторення"
+  },
+  "Progress_Reset": {
+    "en": "Reset progress",
+    "nl": "Voortgang wissen",
+    "fr": "Réinitialiser la progression",
+    "de": "Fortschritt zurücksetzen",
+    "es": "Borrar el progreso",
+    "ru": "Сбросить прогресс",
+    "uk": "Скинути прогрес"
+  },
+  "Progress_ResetConfirm": {
+    "en": "Delete all points, mastered verbs and mistakes in this browser? This cannot be undone.",
+    "nl": "Alle punten, geleerde werkwoorden en fouten in deze browser wissen? Dit kan niet ongedaan worden.",
+    "fr": "Supprimer tous les points, verbes maîtrisés et erreurs dans ce navigateur ? C’est définitif.",
+    "de": "Alle Punkte, gelernten Verben und Fehler in diesem Browser löschen? Das kann nicht rückgängig gemacht werden.",
+    "es": "¿Borrar todos los puntos, verbos dominados y errores de este navegador? No se puede deshacer.",
+    "ru": "Удалить все очки, освоенные глаголы и ошибки в этом браузере? Отменить нельзя.",
+    "uk": "Видалити всі бали, опановані дієслова та помилки в цьому браузері? Скасувати не можна."
+  },
+  "Progress_ResetYes": {
+    "en": "Yes, reset",
+    "nl": "Ja, wissen",
+    "fr": "Oui, réinitialiser",
+    "de": "Ja, zurücksetzen",
+    "es": "Sí, borrar",
+    "ru": "Да, сбросить",
+    "uk": "Так, скинути"
+  },
+  "Progress_StorageNote": {
+    "en": "Your progress is stored only in this browser. On another device or in another browser you start from zero.",
+    "nl": "Je voortgang staat alleen in deze browser. Op een ander apparaat of in een andere browser begin je opnieuw.",
+    "fr": "Ta progression est enregistrée uniquement dans ce navigateur. Sur un autre appareil ou navigateur, tu repars de zéro.",
+    "de": "Dein Fortschritt wird nur in diesem Browser gespeichert. Auf einem anderen Gerät oder Browser fängst du bei null an.",
+    "es": "Tu progreso se guarda solo en este navegador. En otro dispositivo o navegador empiezas de cero.",
+    "ru": "Прогресс хранится только в этом браузере. На другом устройстве или в другом браузере всё начнётся с нуля.",
+    "uk": "Прогрес зберігається лише в цьому браузері. На іншому пристрої чи в іншому браузері все почнеться з нуля."
+  },
+  "Progress_Title": {
+    "en": "Your progress",
+    "nl": "Je voortgang",
+    "fr": "Ta progression",
+    "de": "Dein Fortschritt",
+    "es": "Tu progreso",
+    "ru": "Твой прогресс",
+    "uk": "Твій прогрес"
+  },
+  "Question_Of": {
+    "en": "Question {0} of {1}",
+    "nl": "Vraag {0} van {1}",
+    "fr": "Question {0} sur {1}",
+    "de": "Frage {0} von {1}",
+    "es": "Pregunta {0} de {1}",
+    "ru": "Вопрос {0} из {1}",
+    "uk": "Питання {0} з {1}"
+  },
+  "Random_Another": {
+    "en": "Another set",
+    "nl": "Andere set",
+    "fr": "Autre série",
+    "de": "Anderes Set",
+    "es": "Otra serie",
+    "ru": "Другой набор",
+    "uk": "Інший набір"
+  },
+  "Random_Aux": {
+    "en": "Auxiliary verb",
+    "nl": "Hulpwerkwoord",
+    "fr": "Auxiliaire",
+    "de": "Hilfsverb",
+    "es": "Verbo auxiliar",
+    "ru": "Вспомогательный глагол",
+    "uk": "Допоміжне дієслово"
+  },
+  "Random_HowMany": {
+    "en": "How many verbs",
+    "nl": "Hoeveel werkwoorden",
+    "fr": "Combien de verbes",
+    "de": "Wie viele Verben",
+    "es": "Cuántos verbos",
+    "ru": "Сколько глаголов",
+    "uk": "Скільки дієслів"
+  },
+  "Random_IrregularOnly": {
+    "en": "Irregular verbs only",
+    "nl": "Alleen onregelmatige werkwoorden",
+    "fr": "Seulement les verbes irréguliers",
+    "de": "Nur unregelmäßige Verben",
+    "es": "Solo verbos irregulares",
+    "ru": "Только неправильные глаголы",
+    "uk": "Лише неправильні дієслова"
+  },
+  "Random_TooFew": {
+    "en": "Only {0} verbs match these filters. The exercises will repeat quickly.",
+    "nl": "Maar {0} werkwoorden passen bij deze filters. De oefeningen herhalen zich snel.",
+    "fr": "Seulement {0} verbes correspondent à ces filtres. Les exercices vont vite se répéter.",
+    "de": "Nur {0} Verben passen zu diesen Filtern. Die Übungen wiederholen sich schnell.",
+    "es": "Solo {0} verbos cumplen estos filtros. Los ejercicios se repetirán pronto.",
+    "ru": "Под эти фильтры подходит только {0} глаголов. Задания будут быстро повторяться.",
+    "uk": "Під ці фільтри підходить лише {0} дієслів. Завдання швидко повторюватимуться."
+  },
+  "Random_Verbs": {
+    "en": "Verbs in this set",
+    "nl": "Werkwoorden in deze set",
+    "fr": "Verbes de cette série",
+    "de": "Verben in diesem Set",
+    "es": "Verbos de esta serie",
+    "ru": "Глаголы в наборе",
+    "uk": "Дієслова в наборі"
+  },
+  "ReadRule": {
+    "en": "Read the rule →",
+    "nl": "Lees de regel →",
+    "fr": "Lire la règle →",
+    "de": "Regel lesen →",
+    "es": "Leer la regla →",
+    "ru": "Прочитать правило →",
+    "uk": "Прочитати правило →"
+  },
+  "Report": {
+    "en": "Report a mistake",
+    "nl": "Fout melden",
+    "fr": "Signaler une erreur",
+    "de": "Fehler melden",
+    "es": "Informar de un error",
+    "ru": "Сообщить об ошибке",
+    "uk": "Повідомити про помилку"
+  },
+  "Report_Comment": {
+    "en": "What is wrong? (optional)",
+    "nl": "Wat is er fout? (niet verplicht)",
+    "fr": "Qu’est-ce qui ne va pas ? (facultatif)",
+    "de": "Was ist falsch? (optional)",
+    "es": "¿Qué está mal? (opcional)",
+    "ru": "Что не так? (необязательно)",
+    "uk": "Що не так? (необов’язково)"
+  },
+  "Report_Failed": {
+    "en": "Sending failed. Please try again later.",
+    "nl": "Versturen is mislukt. Probeer het later opnieuw.",
+    "fr": "L’envoi a échoué. Réessaie plus tard.",
+    "de": "Senden fehlgeschlagen. Bitte später erneut versuchen.",
+    "es": "No se pudo enviar. Inténtalo más tarde.",
+    "ru": "Не удалось отправить. Попробуй позже.",
+    "uk": "Не вдалося надіслати. Спробуй пізніше."
+  },
+  "Report_Send": {
+    "en": "Send",
+    "nl": "Versturen",
+    "fr": "Envoyer",
+    "de": "Senden",
+    "es": "Enviar",
+    "ru": "Отправить",
+    "uk": "Надіслати"
+  },
+  "Report_Thanks": {
+    "en": "Thank you! We will check this task.",
+    "nl": "Bedankt! We kijken deze opdracht na.",
+    "fr": "Merci ! Nous allons vérifier cet exercice.",
+    "de": "Danke! Wir prüfen diese Aufgabe.",
+    "es": "¡Gracias! Revisaremos esta tarea.",
+    "ru": "Спасибо! Мы проверим это задание.",
+    "uk": "Дякуємо! Ми перевіримо це завдання."
+  },
+  "SameAsInterface": {
+    "en": "Same as the interface",
+    "nl": "Zoals de interface",
+    "fr": "Comme l’interface",
+    "de": "Wie die Oberfläche",
+    "es": "Igual que la interfaz",
+    "ru": "Как язык интерфейса",
+    "uk": "Як мова інтерфейсу"
+  },
+  "Search_Button": {
+    "en": "Search",
+    "nl": "Zoeken",
+    "fr": "Rechercher",
+    "de": "Suchen",
+    "es": "Buscar",
+    "ru": "Искать",
+    "uk": "Шукати"
+  },
+  "Search_Label": {
+    "en": "Search a verb by any form",
+    "nl": "Zoek een werkwoord op elke vorm",
+    "fr": "Cherche un verbe par n’importe quelle forme",
+    "de": "Suche ein Verb nach jeder Form",
+    "es": "Busca un verbo por cualquier forma",
+    "ru": "Найди глагол по любой форме",
+    "uk": "Знайди дієслово за будь-якою формою"
+  },
+  "Series_Result": {
+    "en": "{0} of {1} correct",
+    "nl": "{0} van {1} goed",
+    "fr": "{0} sur {1} justes",
+    "de": "{0} von {1} richtig",
+    "es": "{0} de {1} correctas",
+    "ru": "Верно {0} из {1}",
+    "uk": "Правильно {0} з {1}"
+  },
+  "Set_Change": {
+    "en": "Change the set",
+    "nl": "Set veranderen",
+    "fr": "Changer de série",
+    "de": "Set ändern",
+    "es": "Cambiar la serie",
+    "ru": "Сменить набор",
+    "uk": "Змінити набір"
+  },
+  "Set_Filtered": {
+    "en": "Filtered set",
+    "nl": "Gefilterde set",
+    "fr": "Série filtrée",
+    "de": "Gefiltertes Set",
+    "es": "Serie filtrada",
+    "ru": "Набор по фильтрам",
+    "uk": "Набір за фільтрами"
+  },
+  "Set_Random": {
+    "en": "Random · {0}",
+    "nl": "Willekeurig · {0}",
+    "fr": "Aléatoire · {0}",
+    "de": "Zufällig · {0}",
+    "es": "Aleatorio · {0}",
+    "ru": "Случайные · {0}",
+    "uk": "Випадкові · {0}"
+  },
+  "Set_Selection": {
+    "en": "Your selection",
+    "nl": "Jouw selectie",
+    "fr": "Ta sélection",
+    "de": "Deine Auswahl",
+    "es": "Tu selección",
+    "ru": "Твоя подборка",
+    "uk": "Твоя добірка"
+  },
+  "Sets_Intro": {
+    "en": "Choose a theme or a random set.",
+    "nl": "Kies een thema of een willekeurige set.",
+    "fr": "Choisis un thème ou une série aléatoire.",
+    "de": "Wähle ein Thema oder ein zufälliges Set.",
+    "es": "Elige un tema o una serie aleatoria.",
+    "ru": "Выбери тему или случайный набор.",
+    "uk": "Обери тему або випадковий набір."
+  },
+  "Sets_Kind": {
+    "en": "Kind of set",
+    "nl": "Soort set",
+    "fr": "Type de série",
+    "de": "Art des Sets",
+    "es": "Tipo de serie",
+    "ru": "Тип набора",
+    "uk": "Тип набору"
+  },
+  "Sets_Title": {
+    "en": "What do we learn?",
+    "nl": "Wat leren we?",
+    "fr": "Qu’est-ce qu’on apprend ?",
+    "de": "Was lernen wir?",
+    "es": "¿Qué aprendemos?",
+    "ru": "Что учим?",
+    "uk": "Що вчимо?"
+  },
+  "ShowAllVerbs": {
+    "en": "Show all verbs",
+    "nl": "Toon alle werkwoorden",
+    "fr": "Afficher tous les verbes",
+    "de": "Alle Verben zeigen",
+    "es": "Mostrar todos los verbos",
+    "ru": "Показать все глаголы",
+    "uk": "Показати всі дієслова"
+  },
+  "Shuffle": {
+    "en": "Shuffle the cards",
+    "nl": "Kaarten schudden",
+    "fr": "Mélanger les cartes",
+    "de": "Karten mischen",
+    "es": "Barajar las tarjetas",
+    "ru": "Перемешать карточки",
+    "uk": "Перемішати картки"
+  },
+  "Side_Picture": {
+    "en": "Picture",
+    "nl": "Plaatje",
+    "fr": "Image",
+    "de": "Bild",
+    "es": "Imagen",
+    "ru": "Картинка",
+    "uk": "Зображення"
+  },
+  "Start": {
+    "en": "Start",
+    "nl": "Start",
+    "fr": "Commencer",
+    "de": "Starten",
+    "es": "Empezar",
+    "ru": "Начать",
+    "uk": "Почати"
+  },
+  "Tab_Random": {
+    "en": "Random",
+    "nl": "Willekeurig",
+    "fr": "Aléatoire",
+    "de": "Zufällig",
+    "es": "Aleatorio",
+    "ru": "Случайные",
+    "uk": "Випадкові"
+  },
+  "Tab_Themes": {
+    "en": "Themes",
+    "nl": "Thema’s",
+    "fr": "Thèmes",
+    "de": "Themen",
+    "es": "Temas",
+    "ru": "Темы",
+    "uk": "Теми"
+  },
+  "Tag_Separable": {
+    "en": "separable: {0}-",
+    "nl": "scheidbaar: {0}-",
+    "fr": "séparable : {0}-",
+    "de": "trennbar: {0}-",
+    "es": "separable: {0}-",
+    "ru": "отделяемый: {0}-",
+    "uk": "відокремлюване: {0}-"
+  },
+  "Theme_Sub": {
+    "en": "{0} verbs · mastered {1} of {0}",
+    "nl": "{0} werkwoorden · {1} van {0} geleerd",
+    "fr": "{0} verbes · {1} sur {0} maîtrisés",
+    "de": "{0} Verben · {1} von {0} gelernt",
+    "es": "{0} verbos · {1} de {0} dominados",
+    "ru": "{0} глаголов · освоено {1} из {0}",
+    "uk": "{0} дієслів · опановано {1} з {0}"
+  },
+  "Themes": {
+    "en": "Themes",
+    "nl": "Thema’s",
+    "fr": "Thèmes",
+    "de": "Themen",
+    "es": "Temas",
+    "ru": "Темы",
+    "uk": "Теми"
+  },
+  "Translate": {
+    "en": "Translate",
+    "nl": "Vertalen",
+    "fr": "Traduire",
+    "de": "Übersetzen",
+    "es": "Traducir",
+    "ru": "Перевод",
+    "uk": "Переклад"
+  },
+  "TranslationLanguage": {
+    "en": "Verb translations",
+    "nl": "Vertaling van werkwoorden",
+    "fr": "Traduction des verbes",
+    "de": "Übersetzung der Verben",
+    "es": "Traducción de los verbos",
+    "ru": "Перевод глаголов",
+    "uk": "Переклад дієслів"
+  },
+  "Uitleg_Intro": {
+    "en": "Short rules with examples, in simple Dutch.",
+    "nl": "Korte regels met voorbeelden, in eenvoudig Nederlands.",
+    "fr": "Règles courtes avec exemples, en néerlandais simple.",
+    "de": "Kurze Regeln mit Beispielen, in einfachem Niederländisch.",
+    "es": "Reglas cortas con ejemplos, en neerlandés sencillo.",
+    "ru": "Короткие правила с примерами на простом нидерландском.",
+    "uk": "Короткі правила з прикладами простою нідерландською."
+  },
+  "VerbCount": {
+    "en": "{0} verbs",
+    "nl": "{0} werkwoorden",
+    "fr": "{0} verbes",
+    "de": "{0} Verben",
+    "es": "{0} verbos",
+    "ru": "Глаголов: {0}",
+    "uk": "Дієслів: {0}"
+  },
+  "Why": {
+    "en": "Why?",
+    "nl": "Waarom?",
+    "fr": "Pourquoi ?",
+    "de": "Warum?",
+    "es": "¿Por qué?",
+    "ru": "Почему?",
+    "uk": "Чому?"
+  },
+  "Wrong": {
+    "en": "Wrong.",
+    "nl": "Fout.",
+    "fr": "Faux.",
+    "de": "Falsch.",
+    "es": "Incorrecto.",
+    "ru": "Неверно.",
+    "uk": "Неправильно."
+  },
+  "WrongPrefix": {
+    "en": "wrong:",
+    "nl": "fout:",
+    "fr": "faux :",
+    "de": "falsch:",
+    "es": "incorrecto:",
+    "ru": "неверно:",
+    "uk": "неправильно:"
+  }
+}
