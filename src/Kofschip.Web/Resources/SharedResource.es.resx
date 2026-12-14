@@ -117,6 +117,11 @@
   <data name="Random_TooFew" xml:space="preserve"><value>Solo {0} verbos cumplen estos filtros. Los ejercicios se repetirán pronto.</value></data>
   <data name="Random_Verbs" xml:space="preserve"><value>Verbos de esta serie</value></data>
   <data name="ReadRule" xml:space="preserve"><value>Leer la regla →</value></data>
+  <data name="Report" xml:space="preserve"><value>Informar de un error</value></data>
+  <data name="Report_Comment" xml:space="preserve"><value>¿Qué está mal? (opcional)</value></data>
+  <data name="Report_Failed" xml:space="preserve"><value>No se pudo enviar. Inténtalo más tarde.</value></data>
+  <data name="Report_Send" xml:space="preserve"><value>Enviar</value></data>
+  <data name="Report_Thanks" xml:space="preserve"><value>¡Gracias! Revisaremos esta tarea.</value></data>
   <data name="SameAsInterface" xml:space="preserve"><value>Igual que la interfaz</value></data>
   <data name="Search_Button" xml:space="preserve"><value>Buscar</value></data>
   <data name="Search_Label" xml:space="preserve"><value>Busca un verbo por cualquier forma</value></data>

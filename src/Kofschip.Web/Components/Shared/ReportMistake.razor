@@ -1,0 +1,71 @@
+@using Kofschip.Domain.Reports
+@inject IContentReportStore Reports
+@inject TimeProvider Clock
+@* "Report a mistake" under every task. The comment is optional; the task id is saved with it. *@
+
+<div class="report">
+    @if (_state == State.Closed)
+    {
+        <button type="button" class="btn-link report-open" @onclick="() => _state = State.Open">@L["Report"]</button>
+    }
+    else if (_state == State.Open)
+    {
+        <form class="report-form" @onsubmit="Send">
+            <label for="@($"report-{ItemId}")">@L["Report_Comment"]</label>
+            <textarea id="@($"report-{ItemId}")" maxlength="@ContentReport.MaxCommentLength" @bind="_comment"></textarea>
+            <div class="report-actions">
+                <button type="submit" class="btn btn-primary report-send">@L["Report_Send"]</button>
+                <button type="button" class="btn" @onclick="() => _state = State.Closed">@L["Cancel"]</button>
+            </div>
+        </form>
+    }
+    else if (_state == State.Sent)
+    {
+        <p class="report-thanks" role="status">@L["Report_Thanks"]</p>
+    }
+    else
+    {
+        <p class="report-failed" role="alert">@L["Report_Failed"]</p>
+    }
+</div>
+
+@code {
+    private enum State { Closed, Open, Sent, Failed }
+
+    private State _state;
+    private string? _comment;
+    private string? _lastItem;
+
+    [Parameter, EditorRequired]
+    public string ItemId { get; set; } = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        // A new task gets a fresh button.
+        if (_lastItem != ItemId)
+        {
+            _lastItem = ItemId;
+            _state = State.Closed;
+            _comment = null;
+        }
+    }
+
+    private async Task Send()
+    {
+        var comment = string.IsNullOrWhiteSpace(_comment) ? null : _comment.Trim();
+        if (comment is { Length: > ContentReport.MaxCommentLength })
+        {
+            comment = comment[..ContentReport.MaxCommentLength];
+        }
+
+        try
+        {
+            await Reports.AddAsync(new ContentReport { ItemId = ItemId, Comment = comment, CreatedAt = Clock.GetUtcNow() });
+            _state = State.Sent;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or Microsoft.EntityFrameworkCore.DbUpdateException)
+        {
+            _state = State.Failed;
+        }
+    }
+}

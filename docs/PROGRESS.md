@@ -27,9 +27,9 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-20 Translation language | done | feature/us-20-translation-language |
 | US-21 Works on a phone | done | feature/us-21-phone |
 | US-22 About and footer | done | feature/us-22-about |
-| US-23 Report a mistake | next | |
-| US-24 Content validation in the build | todo | |
+| US-23 Report a mistake | done | feature/us-23-report |
+| US-24 Content validation in the build | next | |
 
 ## Next
 
-US-23: "Report a mistake" on every task — optional comment, saved with the task id in SQLite (EF Core, migrations at startup), then "Thank you".
+US-24: ContentValidator — build fails on missing forms/translations/icons, answers that do not match FormBuilder, themes under 8 verbs, missing or outdated theory translations; messages name the file and id.
