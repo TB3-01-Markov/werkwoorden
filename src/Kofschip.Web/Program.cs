@@ -36,7 +36,13 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 });
 
 // Content is loaded once at startup and shared by all requests.
-builder.Services.AddSingleton(_ => ContentStore.Load());
+builder.Services.AddSingleton(sp =>
+{
+    var content = ContentStore.Load();
+    var icons = Path.Combine(sp.GetRequiredService<IWebHostEnvironment>().WebRootPath ?? string.Empty, "icons");
+    ContentValidator.EnsureValid(content, Directory.Exists(icons) ? icons : null);
+    return content;
+});
 builder.Services.AddScoped<LanguageSettings>();
 builder.Services.AddScoped<BrowserStorage>();
 builder.Services.Configure<SiteInfo>(builder.Configuration.GetSection("Site"));
