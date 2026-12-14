@@ -1,0 +1,266 @@
+[
+  {
+    "id": "basis",
+    "names": {
+      "nl": "Basiswerkwoorden",
+      "en": "Basic verbs",
+      "fr": "Verbes de base",
+      "de": "Grundverben",
+      "es": "Verbos básicos",
+      "ru": "Основные глаголы",
+      "uk": "Основні дієслова"
+    }
+  },
+  {
+    "id": "modaal",
+    "names": {
+      "nl": "Modale werkwoorden",
+      "en": "Modal verbs",
+      "fr": "Verbes modaux",
+      "de": "Modalverben",
+      "es": "Verbos modales",
+      "ru": "Модальные глаголы",
+      "uk": "Модальні дієслова"
+    }
+  },
+  {
+    "id": "beweging",
+    "names": {
+      "nl": "Beweging en vervoer",
+      "en": "Movement and transport",
+      "fr": "Mouvement et transport",
+      "de": "Bewegung und Verkehr",
+      "es": "Movimiento y transporte",
+      "ru": "Движение и транспорт",
+      "uk": "Рух і транспорт"
+    }
+  },
+  {
+    "id": "dagritme",
+    "names": {
+      "nl": "Dagritme",
+      "en": "Daily routine",
+      "fr": "Routine quotidienne",
+      "de": "Tagesablauf",
+      "es": "Rutina diaria",
+      "ru": "Распорядок дня",
+      "uk": "Розпорядок дня"
+    }
+  },
+  {
+    "id": "eten",
+    "names": {
+      "nl": "Eten en drinken",
+      "en": "Food and drink",
+      "fr": "Manger et boire",
+      "de": "Essen und Trinken",
+      "es": "Comida y bebida",
+      "ru": "Еда и напитки",
+      "uk": "Їжа та напої"
+    }
+  },
+  {
+    "id": "winkel",
+    "names": {
+      "nl": "Winkel en geld",
+      "en": "Shop and money",
+      "fr": "Magasin et argent",
+      "de": "Einkaufen und Geld",
+      "es": "Tienda y dinero",
+      "ru": "Магазин и деньги",
+      "uk": "Магазин і гроші"
+    }
+  },
+  {
+    "id": "huis",
+    "names": {
+      "nl": "Huis en huishouden",
+      "en": "Home and housework",
+      "fr": "Maison et ménage",
+      "de": "Haus und Haushalt",
+      "es": "Casa y hogar",
+      "ru": "Дом и быт",
+      "uk": "Дім і побут"
+    }
+  },
+  {
+    "id": "werk",
+    "names": {
+      "nl": "Werk",
+      "en": "Work",
+      "fr": "Travail",
+      "de": "Arbeit",
+      "es": "Trabajo",
+      "ru": "Работа",
+      "uk": "Робота"
+    }
+  },
+  {
+    "id": "school",
+    "names": {
+      "nl": "School en leren",
+      "en": "School and learning",
+      "fr": "École et apprentissage",
+      "de": "Schule und Lernen",
+      "es": "Escuela y estudio",
+      "ru": "Учёба",
+      "uk": "Навчання"
+    }
+  },
+  {
+    "id": "communicatie",
+    "names": {
+      "nl": "Communicatie",
+      "en": "Communication",
+      "fr": "Communication",
+      "de": "Kommunikation",
+      "es": "Comunicación",
+      "ru": "Общение",
+      "uk": "Спілкування"
+    }
+  },
+  {
+    "id": "denken",
+    "names": {
+      "nl": "Denken en beslissen",
+      "en": "Thinking and deciding",
+      "fr": "Penser et décider",
+      "de": "Denken und Entscheiden",
+      "es": "Pensar y decidir",
+      "ru": "Мысли и решения",
+      "uk": "Думки та рішення"
+    }
+  },
+  {
+    "id": "gevoel",
+    "names": {
+      "nl": "Gevoelens",
+      "en": "Feelings",
+      "fr": "Sentiments",
+      "de": "Gefühle",
+      "es": "Sentimientos",
+      "ru": "Чувства",
+      "uk": "Почуття"
+    }
+  },
+  {
+    "id": "waarnemen",
+    "names": {
+      "nl": "Waarnemen",
+      "en": "Perception",
+      "fr": "Perception",
+      "de": "Wahrnehmung",
+      "es": "Percepción",
+      "ru": "Восприятие",
+      "uk": "Сприйняття"
+    }
+  },
+  {
+    "id": "lichaam",
+    "names": {
+      "nl": "Lichaam en gezondheid",
+      "en": "Body and health",
+      "fr": "Corps et santé",
+      "de": "Körper und Gesundheit",
+      "es": "Cuerpo y salud",
+      "ru": "Тело и здоровье",
+      "uk": "Тіло і здоров'я"
+    }
+  },
+  {
+    "id": "sport",
+    "names": {
+      "nl": "Sport en vrije tijd",
+      "en": "Sport and leisure",
+      "fr": "Sport et loisirs",
+      "de": "Sport und Freizeit",
+      "es": "Deporte y ocio",
+      "ru": "Спорт и отдых",
+      "uk": "Спорт і відпочинок"
+    }
+  },
+  {
+    "id": "reizen",
+    "names": {
+      "nl": "Reizen",
+      "en": "Travel",
+      "fr": "Voyage",
+      "de": "Reisen",
+      "es": "Viajes",
+      "ru": "Путешествие",
+      "uk": "Подорожі"
+    }
+  },
+  {
+    "id": "natuur",
+    "names": {
+      "nl": "Natuur en weer",
+      "en": "Nature and weather",
+      "fr": "Nature et météo",
+      "de": "Natur und Wetter",
+      "es": "Naturaleza y tiempo",
+      "ru": "Природа и погода",
+      "uk": "Природа і погода"
+    }
+  },
+  {
+    "id": "relaties",
+    "names": {
+      "nl": "Familie en relaties",
+      "en": "Family and relationships",
+      "fr": "Famille et relations",
+      "de": "Familie und Beziehungen",
+      "es": "Familia y relaciones",
+      "ru": "Семья и отношения",
+      "uk": "Сім'я та стосунки"
+    }
+  },
+  {
+    "id": "dingen",
+    "names": {
+      "nl": "Dingen: geven, nemen, vinden",
+      "en": "Things: give, take, find",
+      "fr": "Objets : donner, prendre, trouver",
+      "de": "Dinge: geben, nehmen, finden",
+      "es": "Cosas: dar, tomar, encontrar",
+      "ru": "Вещи: дать, взять, найти",
+      "uk": "Речі: дати, взяти, знайти"
+    }
+  },
+  {
+    "id": "positie",
+    "names": {
+      "nl": "Staan, zitten, liggen",
+      "en": "Where things stand and lie",
+      "fr": "Position : être debout, assis, couché",
+      "de": "Stehen, sitzen, liegen",
+      "es": "Posición: estar de pie, sentado, tumbado",
+      "ru": "Где что стоит и лежит",
+      "uk": "Де що стоїть і лежить"
+    }
+  },
+  {
+    "id": "tijd",
+    "names": {
+      "nl": "Tijd en verandering",
+      "en": "Time and change",
+      "fr": "Temps et changement",
+      "de": "Zeit und Veränderung",
+      "es": "Tiempo y cambio",
+      "ru": "Время и изменения",
+      "uk": "Час і зміни"
+    }
+  },
+  {
+    "id": "documenten",
+    "names": {
+      "nl": "Documenten en instanties",
+      "en": "Documents and offices",
+      "fr": "Documents et administrations",
+      "de": "Dokumente und Behörden",
+      "es": "Documentos y trámites",
+      "ru": "Документы и учреждения",
+      "uk": "Документи та установи"
+    }
+  }
+]

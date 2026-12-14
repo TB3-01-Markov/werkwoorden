@@ -1,0 +1,16 @@
+@page "/werkwoorden"
+@using Kofschip.Content
+@using Kofschip.Web.Services
+@inject ContentStore Content
+@inject LanguageSettings Languages
+
+<PageTitle>Werkwoordenlijst — ’t Kofschip</PageTitle>
+
+<div class="page-intro">
+    <h1>Werkwoordenlijst</h1>
+    <p>All verbs with all forms. @Content.Verbs.Count verbs.</p>
+</div>
+
+<AuxLegend />
+
+<VerbTable Verbs="Content.Verbs" TranslationLanguage="@Languages.TranslationLanguage" />

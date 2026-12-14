@@ -2,11 +2,11 @@
 
 MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
 
-| Step | Status | PR |
+| Step | Status | Branch |
 |------|--------|----|
-| Scaffold: solution, projects, tests, CI | done | scaffold |
-| US-01 Verb table | next | |
-| US-02 Search by any form | todo | |
+| Scaffold: solution, projects, tests, CI | done | chore/scaffold |
+| US-01 Verb table | done | feature/us-01-verb-table |
+| US-02 Search by any form | next | |
 | US-03 Reference filters | todo | |
 | US-04 Verb page | todo | |
 | US-05 Theory | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-01: verb model, verbs.json with translations, `FormBuilder`, `/werkwoorden` table.
+US-02: search by any form or translation (form index in ContentStore, live search on /werkwoorden).

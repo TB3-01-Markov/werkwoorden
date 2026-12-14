@@ -1,0 +1,3523 @@
+[
+  {
+    "id": "zijn",
+    "imperfectSingular": "was",
+    "imperfectPlural": "waren",
+    "participle": "geweest",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 1,
+    "level": "A1",
+    "themes": [
+      "basis"
+    ],
+    "icon": null,
+    "example": "Gisteren was ik moe."
+  },
+  {
+    "id": "hebben",
+    "imperfectSingular": "had",
+    "imperfectPlural": "hadden",
+    "participle": "gehad",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 2,
+    "level": "A1",
+    "themes": [
+      "basis",
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Vroeger had ik een hond."
+  },
+  {
+    "id": "worden",
+    "imperfectSingular": "werd",
+    "imperfectPlural": "werden",
+    "participle": "geworden",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 3,
+    "level": "A1",
+    "themes": [
+      "basis",
+      "tijd"
+    ],
+    "icon": null,
+    "example": "In de winter werd het vroeg donker."
+  },
+  {
+    "id": "gaan",
+    "imperfectSingular": "ging",
+    "imperfectPlural": "gingen",
+    "participle": "gegaan",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 4,
+    "level": "A1",
+    "themes": [
+      "basis",
+      "beweging",
+      "modaal"
+    ],
+    "icon": "27A1",
+    "example": "Gisteren ging ik naar de markt."
+  },
+  {
+    "id": "komen",
+    "imperfectSingular": "kwam",
+    "imperfectPlural": "kwamen",
+    "participle": "gekomen",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 5,
+    "level": "A1",
+    "themes": [
+      "basis",
+      "beweging"
+    ],
+    "icon": null,
+    "example": "Hij kwam te laat op zijn werk."
+  },
+  {
+    "id": "doen",
+    "imperfectSingular": "deed",
+    "imperfectPlural": "deden",
+    "participle": "gedaan",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 6,
+    "level": "A1",
+    "themes": [
+      "basis"
+    ],
+    "icon": null,
+    "example": "Ik deed de deur dicht."
+  },
+  {
+    "id": "maken",
+    "imperfectSingular": "maakte",
+    "imperfectPlural": "maakten",
+    "participle": "gemaakt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 7,
+    "level": "A1",
+    "themes": [
+      "basis",
+      "huis"
+    ],
+    "icon": "1F6E0",
+    "example": "Ik maakte een fout in de test."
+  },
+  {
+    "id": "krijgen",
+    "imperfectSingular": "kreeg",
+    "imperfectPlural": "kregen",
+    "participle": "gekregen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 8,
+    "level": "A1",
+    "themes": [
+      "basis",
+      "dingen"
+    ],
+    "icon": "1F4E8",
+    "example": "Ik kreeg een brief van de bank."
+  },
+  {
+    "id": "kunnen",
+    "imperfectSingular": "kon",
+    "imperfectPlural": "konden",
+    "participle": "gekund",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 9,
+    "level": "A1",
+    "themes": [
+      "modaal"
+    ],
+    "icon": null,
+    "example": "Ik kon niet slapen."
+  },
+  {
+    "id": "moeten",
+    "imperfectSingular": "moest",
+    "imperfectPlural": "moesten",
+    "participle": "gemoeten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 10,
+    "level": "A1",
+    "themes": [
+      "modaal"
+    ],
+    "icon": null,
+    "example": "Ik moest lang wachten."
+  },
+  {
+    "id": "willen",
+    "imperfectSingular": "wilde",
+    "imperfectPlural": "wilden",
+    "participle": "gewild",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 11,
+    "level": "A1",
+    "themes": [
+      "modaal"
+    ],
+    "icon": null,
+    "example": "Ze wilde een nieuwe fiets."
+  },
+  {
+    "id": "mogen",
+    "imperfectSingular": "mocht",
+    "imperfectPlural": "mochten",
+    "participle": "gemogen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 12,
+    "level": "A1",
+    "themes": [
+      "modaal"
+    ],
+    "icon": null,
+    "example": "Ik mocht niet naar buiten."
+  },
+  {
+    "id": "zeggen",
+    "imperfectSingular": "zei",
+    "imperfectPlural": "zeiden",
+    "participle": "gezegd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 13,
+    "level": "A1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": "1F5E8",
+    "example": "Hij zei niets."
+  },
+  {
+    "id": "zien",
+    "imperfectSingular": "zag",
+    "imperfectPlural": "zagen",
+    "participle": "gezien",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 14,
+    "level": "A1",
+    "themes": [
+      "waarnemen"
+    ],
+    "icon": "1F441",
+    "example": "Ik zag een vos in de tuin."
+  },
+  {
+    "id": "weten",
+    "imperfectSingular": "wist",
+    "imperfectPlural": "wisten",
+    "participle": "geweten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 15,
+    "level": "A1",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik wist het antwoord niet."
+  },
+  {
+    "id": "denken",
+    "imperfectSingular": "dacht",
+    "imperfectPlural": "dachten",
+    "participle": "gedacht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 16,
+    "level": "A1",
+    "themes": [
+      "denken"
+    ],
+    "icon": "1F914",
+    "example": "Ik dacht vaak aan mijn familie."
+  },
+  {
+    "id": "geven",
+    "imperfectSingular": "gaf",
+    "imperfectPlural": "gaven",
+    "participle": "gegeven",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 17,
+    "level": "A1",
+    "themes": [
+      "dingen",
+      "relaties"
+    ],
+    "icon": "1F381",
+    "example": "Ze gaf me een cadeau."
+  },
+  {
+    "id": "nemen",
+    "imperfectSingular": "nam",
+    "imperfectPlural": "namen",
+    "participle": "genomen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 18,
+    "level": "A1",
+    "themes": [
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Ik nam de bus naar het centrum."
+  },
+  {
+    "id": "staan",
+    "imperfectSingular": "stond",
+    "imperfectPlural": "stonden",
+    "participle": "gestaan",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 19,
+    "level": "A1",
+    "themes": [
+      "positie"
+    ],
+    "icon": "1F9CD",
+    "example": "Hij stond bij de deur."
+  },
+  {
+    "id": "blijven",
+    "imperfectSingular": "bleef",
+    "imperfectPlural": "bleven",
+    "participle": "gebleven",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 20,
+    "level": "A1",
+    "themes": [
+      "modaal",
+      "tijd"
+    ],
+    "icon": null,
+    "example": "Op zondag bleven we thuis."
+  },
+  {
+    "id": "zitten",
+    "imperfectSingular": "zat",
+    "imperfectPlural": "zaten",
+    "participle": "gezeten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 21,
+    "level": "A1",
+    "themes": [
+      "positie"
+    ],
+    "icon": "1FA91",
+    "example": "We zaten in de tuin."
+  },
+  {
+    "id": "liggen",
+    "imperfectSingular": "lag",
+    "imperfectPlural": "lagen",
+    "participle": "gelegen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 22,
+    "level": "A1",
+    "themes": [
+      "positie"
+    ],
+    "icon": "1F6CC",
+    "example": "Het boek lag op tafel."
+  },
+  {
+    "id": "houden",
+    "imperfectSingular": "hield",
+    "imperfectPlural": "hielden",
+    "participle": "gehouden",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 23,
+    "level": "A1",
+    "themes": [
+      "gevoel",
+      "dingen"
+    ],
+    "icon": "2764",
+    "example": "Ik hield erg van die film."
+  },
+  {
+    "id": "vinden",
+    "imperfectSingular": "vond",
+    "imperfectPlural": "vonden",
+    "participle": "gevonden",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 24,
+    "level": "A1",
+    "themes": [
+      "dingen",
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik vond mijn sleutels niet."
+  },
+  {
+    "id": "kopen",
+    "imperfectSingular": "kocht",
+    "imperfectPlural": "kochten",
+    "participle": "gekocht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 25,
+    "level": "A1",
+    "themes": [
+      "winkel"
+    ],
+    "icon": "1F6D2",
+    "example": "Ik kocht een warme jas."
+  },
+  {
+    "id": "eten",
+    "imperfectSingular": "at",
+    "imperfectPlural": "aten",
+    "participle": "gegeten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 26,
+    "level": "A1",
+    "themes": [
+      "eten"
+    ],
+    "icon": "1F374",
+    "example": "We aten pizza."
+  },
+  {
+    "id": "lopen",
+    "imperfectSingular": "liep",
+    "imperfectPlural": "liepen",
+    "participle": "gelopen",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 27,
+    "level": "A1",
+    "themes": [
+      "beweging",
+      "sport"
+    ],
+    "icon": "1F6B6",
+    "example": "Gisteren liep ik naar huis."
+  },
+  {
+    "id": "werken",
+    "imperfectSingular": "werkte",
+    "imperfectPlural": "werkten",
+    "participle": "gewerkt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 28,
+    "level": "A1",
+    "themes": [
+      "werk"
+    ],
+    "icon": "1F4BC",
+    "example": "Ik werkte in een winkel."
+  },
+  {
+    "id": "laten",
+    "imperfectSingular": "liet",
+    "imperfectPlural": "lieten",
+    "participle": "gelaten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 29,
+    "level": "A2",
+    "themes": [
+      "modaal"
+    ],
+    "icon": null,
+    "example": "Hij liet zijn telefoon thuis."
+  },
+  {
+    "id": "drinken",
+    "imperfectSingular": "dronk",
+    "imperfectPlural": "dronken",
+    "participle": "gedronken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 30,
+    "level": "A1",
+    "themes": [
+      "eten"
+    ],
+    "icon": "2615",
+    "example": "Ik dronk een kop koffie."
+  },
+  {
+    "id": "rijden",
+    "imperfectSingular": "reed",
+    "imperfectPlural": "reden",
+    "participle": "gereden",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 31,
+    "level": "A1",
+    "themes": [
+      "beweging",
+      "reizen"
+    ],
+    "icon": "1F697",
+    "example": "We reden met de auto naar Brussel."
+  },
+  {
+    "id": "vragen",
+    "imperfectSingular": "vroeg",
+    "imperfectPlural": "vroegen",
+    "participle": "gevraagd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 32,
+    "level": "A1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": "2753",
+    "example": "Ik vroeg de weg aan een agent."
+  },
+  {
+    "id": "brengen",
+    "imperfectSingular": "bracht",
+    "imperfectPlural": "brachten",
+    "participle": "gebracht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 33,
+    "level": "A1",
+    "themes": [
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Hij bracht de kinderen naar school."
+  },
+  {
+    "id": "lezen",
+    "imperfectSingular": "las",
+    "imperfectPlural": "lazen",
+    "participle": "gelezen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 34,
+    "level": "A1",
+    "themes": [
+      "school"
+    ],
+    "icon": "1F4D6",
+    "example": "Ik las een spannend boek."
+  },
+  {
+    "id": "schrijven",
+    "imperfectSingular": "schreef",
+    "imperfectPlural": "schreven",
+    "participle": "geschreven",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 35,
+    "level": "A1",
+    "themes": [
+      "school",
+      "communicatie"
+    ],
+    "icon": "270D",
+    "example": "Ik schreef een brief."
+  },
+  {
+    "id": "kijken",
+    "imperfectSingular": "keek",
+    "imperfectPlural": "keken",
+    "participle": "gekeken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 36,
+    "level": "A1",
+    "themes": [
+      "waarnemen"
+    ],
+    "icon": "1F440",
+    "example": "Ik keek naar de film."
+  },
+  {
+    "id": "zoeken",
+    "imperfectSingular": "zocht",
+    "imperfectPlural": "zochten",
+    "participle": "gezocht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 37,
+    "level": "A1",
+    "themes": [
+      "dingen"
+    ],
+    "icon": "1F50D",
+    "example": "Ik zocht mijn bril."
+  },
+  {
+    "id": "spreken",
+    "imperfectSingular": "sprak",
+    "imperfectPlural": "spraken",
+    "participle": "gesproken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 38,
+    "level": "A1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": "1F5E3",
+    "example": "Ik sprak met de dokter."
+  },
+  {
+    "id": "helpen",
+    "imperfectSingular": "hielp",
+    "imperfectPlural": "hielpen",
+    "participle": "geholpen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 39,
+    "level": "A1",
+    "themes": [
+      "relaties",
+      "werk"
+    ],
+    "icon": null,
+    "example": "Mijn buurman hielp me."
+  },
+  {
+    "id": "beginnen",
+    "imperfectSingular": "begon",
+    "imperfectPlural": "begonnen",
+    "participle": "begonnen",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 40,
+    "level": "A1",
+    "themes": [
+      "tijd",
+      "werk"
+    ],
+    "icon": null,
+    "example": "De les begon om negen uur."
+  },
+  {
+    "id": "kennen",
+    "imperfectSingular": "kende",
+    "imperfectPlural": "kenden",
+    "participle": "gekend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 41,
+    "level": "A1",
+    "themes": [
+      "denken",
+      "relaties"
+    ],
+    "icon": null,
+    "example": "Ik kende hem niet."
+  },
+  {
+    "id": "halen",
+    "imperfectSingular": "haalde",
+    "imperfectPlural": "haalden",
+    "participle": "gehaald",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 42,
+    "level": "A1",
+    "themes": [
+      "dingen",
+      "winkel"
+    ],
+    "icon": null,
+    "example": "Ik haalde brood bij de bakker."
+  },
+  {
+    "id": "vertellen",
+    "imperfectSingular": "vertelde",
+    "imperfectPlural": "vertelden",
+    "participle": "verteld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 43,
+    "level": "A1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Opa vertelde een verhaal."
+  },
+  {
+    "id": "spelen",
+    "imperfectSingular": "speelde",
+    "imperfectPlural": "speelden",
+    "participle": "gespeeld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 44,
+    "level": "A1",
+    "themes": [
+      "sport"
+    ],
+    "icon": "26BD",
+    "example": "De kinderen speelden buiten."
+  },
+  {
+    "id": "leren",
+    "imperfectSingular": "leerde",
+    "imperfectPlural": "leerden",
+    "participle": "geleerd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 45,
+    "level": "A1",
+    "themes": [
+      "school"
+    ],
+    "icon": null,
+    "example": "Ik leerde elke dag Nederlands."
+  },
+  {
+    "id": "gebruiken",
+    "imperfectSingular": "gebruikte",
+    "imperfectPlural": "gebruikten",
+    "participle": "gebruikt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 46,
+    "level": "A1",
+    "themes": [
+      "dingen",
+      "werk"
+    ],
+    "icon": null,
+    "example": "Ik gebruikte een woordenboek."
+  },
+  {
+    "id": "betalen",
+    "imperfectSingular": "betaalde",
+    "imperfectPlural": "betaalden",
+    "participle": "betaald",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 47,
+    "level": "A1",
+    "themes": [
+      "winkel"
+    ],
+    "icon": "1F4B3",
+    "example": "Ik betaalde met mijn kaart."
+  },
+  {
+    "id": "horen",
+    "imperfectSingular": "hoorde",
+    "imperfectPlural": "hoorden",
+    "participle": "gehoord",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 48,
+    "level": "A1",
+    "themes": [
+      "waarnemen"
+    ],
+    "icon": "1F442",
+    "example": "Ik hoorde een vreemd geluid."
+  },
+  {
+    "id": "praten",
+    "imperfectSingular": "praatte",
+    "imperfectPlural": "praatten",
+    "participle": "gepraat",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 49,
+    "level": "A1",
+    "themes": [
+      "communicatie",
+      "relaties"
+    ],
+    "icon": "1F4AC",
+    "example": "We praatten over het weer."
+  },
+  {
+    "id": "proberen",
+    "imperfectSingular": "probeerde",
+    "imperfectPlural": "probeerden",
+    "participle": "geprobeerd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 50,
+    "level": "A1",
+    "themes": [
+      "school"
+    ],
+    "icon": null,
+    "example": "Ik probeerde het nog een keer."
+  },
+  {
+    "id": "wonen",
+    "imperfectSingular": "woonde",
+    "imperfectPlural": "woonden",
+    "participle": "gewoond",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 51,
+    "level": "A1",
+    "themes": [
+      "huis"
+    ],
+    "icon": "1F3E0",
+    "example": "Ik woonde vroeger in Gent."
+  },
+  {
+    "id": "bellen",
+    "imperfectSingular": "belde",
+    "imperfectPlural": "belden",
+    "participle": "gebeld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 52,
+    "level": "A1",
+    "themes": [
+      "communicatie",
+      "werk"
+    ],
+    "icon": "1F4DE",
+    "example": "Ik belde de huisarts."
+  },
+  {
+    "id": "hoeven",
+    "imperfectSingular": "hoefde",
+    "imperfectPlural": "hoefden",
+    "participle": "gehoeven",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 53,
+    "level": "A2",
+    "themes": [
+      "modaal"
+    ],
+    "icon": null,
+    "example": "Ik hoefde niet te werken."
+  },
+  {
+    "id": "gebeuren",
+    "imperfectSingular": "gebeurde",
+    "imperfectPlural": "gebeurden",
+    "participle": "gebeurd",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 54,
+    "level": "A1",
+    "themes": [
+      "tijd"
+    ],
+    "icon": null,
+    "example": "Wat gebeurde er gisteren?"
+  },
+  {
+    "id": "voelen",
+    "imperfectSingular": "voelde",
+    "imperfectPlural": "voelden",
+    "participle": "gevoeld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 55,
+    "level": "A1",
+    "themes": [
+      "gevoel",
+      "lichaam"
+    ],
+    "icon": null,
+    "example": "Ik voelde me niet goed."
+  },
+  {
+    "id": "begrijpen",
+    "imperfectSingular": "begreep",
+    "imperfectPlural": "begrepen",
+    "participle": "begrepen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 56,
+    "level": "A1",
+    "themes": [
+      "school",
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik begreep de vraag niet."
+  },
+  {
+    "id": "vallen",
+    "imperfectSingular": "viel",
+    "imperfectPlural": "vielen",
+    "participle": "gevallen",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 57,
+    "level": "A1",
+    "themes": [
+      "natuur",
+      "beweging"
+    ],
+    "icon": null,
+    "example": "Ik viel van de trap."
+  },
+  {
+    "id": "wachten",
+    "imperfectSingular": "wachtte",
+    "imperfectPlural": "wachtten",
+    "participle": "gewacht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 58,
+    "level": "A1",
+    "themes": [
+      "tijd",
+      "documenten"
+    ],
+    "icon": "231B",
+    "example": "Ik wachtte op de bus."
+  },
+  {
+    "id": "leven",
+    "imperfectSingular": "leefde",
+    "imperfectPlural": "leefden",
+    "participle": "geleefd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 59,
+    "level": "A1",
+    "themes": [
+      "relaties",
+      "tijd"
+    ],
+    "icon": null,
+    "example": "Mijn opa leefde lang."
+  },
+  {
+    "id": "kosten",
+    "imperfectSingular": "kostte",
+    "imperfectPlural": "kostten",
+    "participle": "gekost",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 60,
+    "level": "A1",
+    "themes": [
+      "winkel"
+    ],
+    "icon": "1F4B6",
+    "example": "De jas kostte veel geld."
+  },
+  {
+    "id": "vergeten",
+    "imperfectSingular": "vergat",
+    "imperfectPlural": "vergaten",
+    "participle": "vergeten",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 61,
+    "level": "A1",
+    "themes": [
+      "school",
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik vergat mijn sleutels."
+  },
+  {
+    "id": "slapen",
+    "imperfectSingular": "sliep",
+    "imperfectPlural": "sliepen",
+    "participle": "geslapen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 62,
+    "level": "A1",
+    "themes": [
+      "dagritme",
+      "lichaam"
+    ],
+    "icon": "1F634",
+    "example": "Ik sliep slecht."
+  },
+  {
+    "id": "lijken",
+    "imperfectSingular": "leek",
+    "imperfectPlural": "leken",
+    "participle": "geleken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 63,
+    "level": "A2",
+    "themes": [
+      "denken",
+      "waarnemen"
+    ],
+    "icon": null,
+    "example": "Het leek een goed idee."
+  },
+  {
+    "id": "vertrekken",
+    "imperfectSingular": "vertrok",
+    "imperfectPlural": "vertrokken",
+    "participle": "vertrokken",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 64,
+    "level": "A2",
+    "themes": [
+      "beweging",
+      "reizen"
+    ],
+    "icon": "1F6EB",
+    "example": "De trein vertrok om acht uur."
+  },
+  {
+    "id": "zetten",
+    "imperfectSingular": "zette",
+    "imperfectPlural": "zetten",
+    "participle": "gezet",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 65,
+    "level": "A2",
+    "themes": [
+      "positie",
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Ik zette de vaas op tafel."
+  },
+  {
+    "id": "durven",
+    "imperfectSingular": "durfde",
+    "imperfectPlural": "durfden",
+    "participle": "gedurfd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 66,
+    "level": "A2",
+    "themes": [
+      "modaal",
+      "gevoel"
+    ],
+    "icon": null,
+    "example": "Ik durfde het niet te zeggen."
+  },
+  {
+    "id": "koken",
+    "imperfectSingular": "kookte",
+    "imperfectPlural": "kookten",
+    "participle": "gekookt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 67,
+    "level": "A1",
+    "themes": [
+      "eten",
+      "huis"
+    ],
+    "icon": "1F373",
+    "example": "Mijn vader kookte elke avond."
+  },
+  {
+    "id": "geloven",
+    "imperfectSingular": "geloofde",
+    "imperfectPlural": "geloofden",
+    "participle": "geloofd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 68,
+    "level": "A2",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik geloofde hem niet."
+  },
+  {
+    "id": "leggen",
+    "imperfectSingular": "legde",
+    "imperfectPlural": "legden",
+    "participle": "gelegd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 69,
+    "level": "A2",
+    "themes": [
+      "positie",
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Ik legde het boek op de kast."
+  },
+  {
+    "id": "noemen",
+    "imperfectSingular": "noemde",
+    "imperfectPlural": "noemden",
+    "participle": "genoemd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 70,
+    "level": "A2",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Ze noemden hun zoon Lucas."
+  },
+  {
+    "id": "vliegen",
+    "imperfectSingular": "vloog",
+    "imperfectPlural": "vlogen",
+    "participle": "gevlogen",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 71,
+    "level": "A2",
+    "themes": [
+      "beweging",
+      "reizen",
+      "natuur"
+    ],
+    "icon": "2708",
+    "example": "We vlogen naar Spanje."
+  },
+  {
+    "id": "aankomen",
+    "imperfectSingular": "kwam",
+    "imperfectPlural": "kwamen",
+    "participle": "aangekomen",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": "aan",
+    "reflexive": false,
+    "frequencyRank": 72,
+    "level": "A2",
+    "themes": [
+      "beweging",
+      "reizen"
+    ],
+    "icon": "1F6EC",
+    "example": "We kwamen laat in Gent aan."
+  },
+  {
+    "id": "verkopen",
+    "imperfectSingular": "verkocht",
+    "imperfectPlural": "verkochten",
+    "participle": "verkocht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 73,
+    "level": "A2",
+    "themes": [
+      "winkel"
+    ],
+    "icon": null,
+    "example": "Hij verkocht zijn oude auto."
+  },
+  {
+    "id": "stellen",
+    "imperfectSingular": "stelde",
+    "imperfectPlural": "stelden",
+    "participle": "gesteld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 74,
+    "level": "B1",
+    "themes": [
+      "positie",
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Ik stelde een vraag."
+  },
+  {
+    "id": "opstaan",
+    "imperfectSingular": "stond",
+    "imperfectPlural": "stonden",
+    "participle": "opgestaan",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": "op",
+    "reflexive": false,
+    "frequencyRank": 75,
+    "level": "A1",
+    "themes": [
+      "dagritme"
+    ],
+    "icon": null,
+    "example": "Ik stond om zes uur op."
+  },
+  {
+    "id": "fietsen",
+    "imperfectSingular": "fietste",
+    "imperfectPlural": "fietsten",
+    "participle": "gefietst",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 76,
+    "level": "A1",
+    "themes": [
+      "beweging",
+      "sport"
+    ],
+    "icon": "1F6B4",
+    "example": "Ik fietste naar mijn werk."
+  },
+  {
+    "id": "missen",
+    "imperfectSingular": "miste",
+    "imperfectPlural": "misten",
+    "participle": "gemist",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 77,
+    "level": "A2",
+    "themes": [
+      "gevoel",
+      "reizen"
+    ],
+    "icon": null,
+    "example": "Ik miste de trein."
+  },
+  {
+    "id": "kiezen",
+    "imperfectSingular": "koos",
+    "imperfectPlural": "kozen",
+    "participle": "gekozen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 78,
+    "level": "A2",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik koos de rode jas."
+  },
+  {
+    "id": "studeren",
+    "imperfectSingular": "studeerde",
+    "imperfectPlural": "studeerden",
+    "participle": "gestudeerd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 79,
+    "level": "A1",
+    "themes": [
+      "school"
+    ],
+    "icon": "1F393",
+    "example": "Zij studeerde in Leuven."
+  },
+  {
+    "id": "hopen",
+    "imperfectSingular": "hoopte",
+    "imperfectPlural": "hoopten",
+    "participle": "gehoopt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 80,
+    "level": "A2",
+    "themes": [
+      "gevoel",
+      "denken"
+    ],
+    "icon": "1F91E",
+    "example": "Ik hoopte op mooi weer."
+  },
+  {
+    "id": "luisteren",
+    "imperfectSingular": "luisterde",
+    "imperfectPlural": "luisterden",
+    "participle": "geluisterd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 81,
+    "level": "A1",
+    "themes": [
+      "waarnemen"
+    ],
+    "icon": "1F3A7",
+    "example": "Ik luisterde naar de radio."
+  },
+  {
+    "id": "lenen",
+    "imperfectSingular": "leende",
+    "imperfectPlural": "leenden",
+    "participle": "geleend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 82,
+    "level": "A2",
+    "themes": [
+      "winkel"
+    ],
+    "icon": null,
+    "example": "Ik leende geld van mijn broer."
+  },
+  {
+    "id": "duren",
+    "imperfectSingular": "duurde",
+    "imperfectPlural": "duurden",
+    "participle": "geduurd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 83,
+    "level": "A2",
+    "themes": [
+      "tijd"
+    ],
+    "icon": "23F3",
+    "example": "De reis duurde drie uur."
+  },
+  {
+    "id": "antwoorden",
+    "imperfectSingular": "antwoordde",
+    "imperfectPlural": "antwoordden",
+    "participle": "geantwoord",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 84,
+    "level": "A1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Hij antwoordde niet."
+  },
+  {
+    "id": "zorgen",
+    "imperfectSingular": "zorgde",
+    "imperfectPlural": "zorgden",
+    "participle": "gezorgd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 85,
+    "level": "A2",
+    "themes": [
+      "relaties"
+    ],
+    "icon": null,
+    "example": "Zij zorgde voor haar moeder."
+  },
+  {
+    "id": "bakken",
+    "imperfectSingular": "bakte",
+    "imperfectPlural": "bakten",
+    "participle": "gebakken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 86,
+    "level": "A2",
+    "themes": [
+      "eten"
+    ],
+    "icon": "1F35E",
+    "example": "Oma bakte een taart."
+  },
+  {
+    "id": "sterven",
+    "imperfectSingular": "stierf",
+    "imperfectPlural": "stierven",
+    "participle": "gestorven",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 87,
+    "level": "B1",
+    "themes": [
+      "lichaam",
+      "tijd"
+    ],
+    "icon": null,
+    "example": "Zijn opa stierf in 2015."
+  },
+  {
+    "id": "lachen",
+    "imperfectSingular": "lachte",
+    "imperfectPlural": "lachten",
+    "participle": "gelachen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 88,
+    "level": "A1",
+    "themes": [
+      "gevoel"
+    ],
+    "icon": "1F602",
+    "example": "We lachten om de grap."
+  },
+  {
+    "id": "sturen",
+    "imperfectSingular": "stuurde",
+    "imperfectPlural": "stuurden",
+    "participle": "gestuurd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 89,
+    "level": "A1",
+    "themes": [
+      "communicatie",
+      "dingen"
+    ],
+    "icon": "1F4E7",
+    "example": "Ik stuurde een bericht."
+  },
+  {
+    "id": "uitgeven",
+    "imperfectSingular": "gaf",
+    "imperfectPlural": "gaven",
+    "participle": "uitgegeven",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": "uit",
+    "reflexive": false,
+    "frequencyRank": 90,
+    "level": "B1",
+    "themes": [
+      "winkel"
+    ],
+    "icon": "1F4B8",
+    "example": "Ik gaf te veel geld uit."
+  },
+  {
+    "id": "winnen",
+    "imperfectSingular": "won",
+    "imperfectPlural": "wonnen",
+    "participle": "gewonnen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 91,
+    "level": "A2",
+    "themes": [
+      "sport"
+    ],
+    "icon": "1F3C6",
+    "example": "Ons team won de wedstrijd."
+  },
+  {
+    "id": "rennen",
+    "imperfectSingular": "rende",
+    "imperfectPlural": "renden",
+    "participle": "gerend",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 92,
+    "level": "A1",
+    "themes": [
+      "beweging",
+      "sport"
+    ],
+    "icon": "1F3C3",
+    "example": "De kinderen renden naar buiten."
+  },
+  {
+    "id": "wandelen",
+    "imperfectSingular": "wandelde",
+    "imperfectPlural": "wandelden",
+    "participle": "gewandeld",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 93,
+    "level": "A1",
+    "themes": [
+      "sport",
+      "beweging",
+      "natuur"
+    ],
+    "icon": "1F97E",
+    "example": "We wandelden in het bos."
+  },
+  {
+    "id": "hangen",
+    "imperfectSingular": "hing",
+    "imperfectPlural": "hingen",
+    "participle": "gehangen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 94,
+    "level": "A2",
+    "themes": [
+      "positie"
+    ],
+    "icon": null,
+    "example": "De jas hing aan de muur."
+  },
+  {
+    "id": "veranderen",
+    "imperfectSingular": "veranderde",
+    "imperfectPlural": "veranderden",
+    "participle": "veranderd",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 95,
+    "level": "A2",
+    "themes": [
+      "tijd"
+    ],
+    "icon": null,
+    "example": "Alles veranderde na de verhuizing."
+  },
+  {
+    "id": "sparen",
+    "imperfectSingular": "spaarde",
+    "imperfectPlural": "spaarden",
+    "participle": "gespaard",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 96,
+    "level": "A2",
+    "themes": [
+      "winkel"
+    ],
+    "icon": "1F4B0",
+    "example": "Ik spaarde voor een nieuwe laptop."
+  },
+  {
+    "id": "verliezen",
+    "imperfectSingular": "verloor",
+    "imperfectPlural": "verloren",
+    "participle": "verloren",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 97,
+    "level": "A2",
+    "themes": [
+      "sport"
+    ],
+    "icon": null,
+    "example": "Ik verloor mijn portemonnee."
+  },
+  {
+    "id": "ontbijten",
+    "imperfectSingular": "ontbeet",
+    "imperfectPlural": "ontbeten",
+    "participle": "ontbeten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 98,
+    "level": "A2",
+    "themes": [
+      "dagritme",
+      "eten"
+    ],
+    "icon": "1F950",
+    "example": "Ik ontbeet om zeven uur."
+  },
+  {
+    "id": "breken",
+    "imperfectSingular": "brak",
+    "imperfectPlural": "braken",
+    "participle": "gebroken",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 99,
+    "level": "A2",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": null,
+    "example": "Ik brak mijn arm."
+  },
+  {
+    "id": "zwemmen",
+    "imperfectSingular": "zwom",
+    "imperfectPlural": "zwommen",
+    "participle": "gezwommen",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 100,
+    "level": "A1",
+    "themes": [
+      "sport"
+    ],
+    "icon": "1F3CA",
+    "example": "We zwommen in de zee."
+  },
+  {
+    "id": "ontmoeten",
+    "imperfectSingular": "ontmoette",
+    "imperfectPlural": "ontmoetten",
+    "participle": "ontmoet",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 101,
+    "level": "A2",
+    "themes": [
+      "relaties"
+    ],
+    "icon": "1F91D",
+    "example": "Ik ontmoette haar in Gent."
+  },
+  {
+    "id": "dragen",
+    "imperfectSingular": "droeg",
+    "imperfectPlural": "droegen",
+    "participle": "gedragen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 102,
+    "level": "A2",
+    "themes": [
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Ik droeg een zware tas."
+  },
+  {
+    "id": "snijden",
+    "imperfectSingular": "sneed",
+    "imperfectPlural": "sneden",
+    "participle": "gesneden",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 103,
+    "level": "A2",
+    "themes": [
+      "eten"
+    ],
+    "icon": "1F52A",
+    "example": "Ik sneed het brood."
+  },
+  {
+    "id": "reizen",
+    "imperfectSingular": "reisde",
+    "imperfectPlural": "reisden",
+    "participle": "gereisd",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 104,
+    "level": "A1",
+    "themes": [
+      "reizen"
+    ],
+    "icon": "1F30D",
+    "example": "Wij reisden door Italië."
+  },
+  {
+    "id": "wassen",
+    "imperfectSingular": "waste",
+    "imperfectPlural": "wasten",
+    "participle": "gewassen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 105,
+    "level": "A1",
+    "themes": [
+      "huis",
+      "dagritme"
+    ],
+    "icon": "1F9FC",
+    "example": "Ik waste mijn handen."
+  },
+  {
+    "id": "merken",
+    "imperfectSingular": "merkte",
+    "imperfectPlural": "merkten",
+    "participle": "gemerkt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 106,
+    "level": "B1",
+    "themes": [
+      "waarnemen"
+    ],
+    "icon": null,
+    "example": "Ik merkte niets."
+  },
+  {
+    "id": "verhuizen",
+    "imperfectSingular": "verhuisde",
+    "imperfectPlural": "verhuisden",
+    "participle": "verhuisd",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 107,
+    "level": "A2",
+    "themes": [
+      "huis",
+      "tijd"
+    ],
+    "icon": "1F69A",
+    "example": "Wij verhuisden vorig jaar."
+  },
+  {
+    "id": "zingen",
+    "imperfectSingular": "zong",
+    "imperfectPlural": "zongen",
+    "participle": "gezongen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 108,
+    "level": "A1",
+    "themes": [
+      "sport"
+    ],
+    "icon": "1F3A4",
+    "example": "Ze zong een mooi lied."
+  },
+  {
+    "id": "proeven",
+    "imperfectSingular": "proefde",
+    "imperfectPlural": "proefden",
+    "participle": "geproefd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 109,
+    "level": "A2",
+    "themes": [
+      "eten",
+      "waarnemen"
+    ],
+    "icon": "1F445",
+    "example": "Hij proefde de soep."
+  },
+  {
+    "id": "slaan",
+    "imperfectSingular": "sloeg",
+    "imperfectPlural": "sloegen",
+    "participle": "geslagen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 110,
+    "level": "B1",
+    "themes": [
+      "sport"
+    ],
+    "icon": null,
+    "example": "Hij sloeg de bal over het net."
+  },
+  {
+    "id": "bezoeken",
+    "imperfectSingular": "bezocht",
+    "imperfectPlural": "bezochten",
+    "participle": "bezocht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 111,
+    "level": "A2",
+    "themes": [
+      "reizen",
+      "relaties"
+    ],
+    "icon": null,
+    "example": "We bezochten een museum."
+  },
+  {
+    "id": "verdienen",
+    "imperfectSingular": "verdiende",
+    "imperfectPlural": "verdienden",
+    "participle": "verdiend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 112,
+    "level": "A2",
+    "themes": [
+      "werk",
+      "winkel"
+    ],
+    "icon": null,
+    "example": "Hij verdiende goed."
+  },
+  {
+    "id": "groeien",
+    "imperfectSingular": "groeide",
+    "imperfectPlural": "groeiden",
+    "participle": "gegroeid",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 113,
+    "level": "A2",
+    "themes": [
+      "natuur",
+      "tijd"
+    ],
+    "icon": "1F331",
+    "example": "De plant groeide snel."
+  },
+  {
+    "id": "oefenen",
+    "imperfectSingular": "oefende",
+    "imperfectPlural": "oefenden",
+    "participle": "geoefend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 114,
+    "level": "A1",
+    "themes": [
+      "school"
+    ],
+    "icon": null,
+    "example": "We oefenden de werkwoorden."
+  },
+  {
+    "id": "sluiten",
+    "imperfectSingular": "sloot",
+    "imperfectPlural": "sloten",
+    "participle": "gesloten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 115,
+    "level": "A2",
+    "themes": [
+      "huis"
+    ],
+    "icon": "1F512",
+    "example": "Ik sloot de deur."
+  },
+  {
+    "id": "regenen",
+    "imperfectSingular": "regende",
+    "imperfectPlural": "regenden",
+    "participle": "geregend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 116,
+    "level": "A1",
+    "themes": [
+      "natuur"
+    ],
+    "icon": "1F327",
+    "example": "Het regende de hele dag."
+  },
+  {
+    "id": "afspreken",
+    "imperfectSingular": "sprak",
+    "imperfectPlural": "spraken",
+    "participle": "afgesproken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": "af",
+    "reflexive": false,
+    "frequencyRank": 117,
+    "level": "A2",
+    "themes": [
+      "documenten",
+      "relaties"
+    ],
+    "icon": "1F4C5",
+    "example": "We spraken om tien uur af."
+  },
+  {
+    "id": "stoppen",
+    "imperfectSingular": "stopte",
+    "imperfectPlural": "stopten",
+    "participle": "gestopt",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 118,
+    "level": "A1",
+    "themes": [
+      "werk",
+      "tijd",
+      "beweging"
+    ],
+    "icon": "1F6D1",
+    "example": "De bus stopte voor het station."
+  },
+  {
+    "id": "douchen",
+    "imperfectSingular": "douchte",
+    "imperfectPlural": "douchten",
+    "participle": "gedoucht",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 119,
+    "level": "A1",
+    "themes": [
+      "dagritme",
+      "lichaam"
+    ],
+    "icon": "1F6BF",
+    "example": "Ik douchte na het sporten."
+  },
+  {
+    "id": "huilen",
+    "imperfectSingular": "huilde",
+    "imperfectPlural": "huilden",
+    "participle": "gehuild",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 120,
+    "level": "A1",
+    "themes": [
+      "gevoel"
+    ],
+    "icon": "1F62D",
+    "example": "Het kind huilde."
+  },
+  {
+    "id": "verdwijnen",
+    "imperfectSingular": "verdween",
+    "imperfectPlural": "verdwenen",
+    "participle": "verdwenen",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 121,
+    "level": "B1",
+    "themes": [
+      "tijd"
+    ],
+    "icon": null,
+    "example": "De zon verdween achter de wolken."
+  },
+  {
+    "id": "schoonmaken",
+    "imperfectSingular": "maakte",
+    "imperfectPlural": "maakten",
+    "participle": "schoongemaakt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": "schoon",
+    "reflexive": false,
+    "frequencyRank": 122,
+    "level": "A2",
+    "themes": [
+      "huis"
+    ],
+    "icon": "1F9F9",
+    "example": "Ik maakte de keuken schoon."
+  },
+  {
+    "id": "openen",
+    "imperfectSingular": "opende",
+    "imperfectPlural": "openden",
+    "participle": "geopend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 123,
+    "level": "A2",
+    "themes": [
+      "huis"
+    ],
+    "icon": "1F513",
+    "example": "Hij opende het raam."
+  },
+  {
+    "id": "schijnen",
+    "imperfectSingular": "scheen",
+    "imperfectPlural": "schenen",
+    "participle": "geschenen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 124,
+    "level": "A2",
+    "themes": [
+      "natuur"
+    ],
+    "icon": "2600",
+    "example": "De zon scheen."
+  },
+  {
+    "id": "opruimen",
+    "imperfectSingular": "ruimde",
+    "imperfectPlural": "ruimden",
+    "participle": "opgeruimd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": "op",
+    "reflexive": false,
+    "frequencyRank": 125,
+    "level": "A2",
+    "themes": [
+      "huis"
+    ],
+    "icon": null,
+    "example": "Ik ruimde mijn kamer op."
+  },
+  {
+    "id": "dansen",
+    "imperfectSingular": "danste",
+    "imperfectPlural": "dansten",
+    "participle": "gedanst",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 126,
+    "level": "A1",
+    "themes": [
+      "sport"
+    ],
+    "icon": "1F483",
+    "example": "We dansten de hele nacht."
+  },
+  {
+    "id": "roepen",
+    "imperfectSingular": "riep",
+    "imperfectPlural": "riepen",
+    "participle": "geroepen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 127,
+    "level": "A2",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": "1F4E2",
+    "example": "De moeder riep haar kind."
+  },
+  {
+    "id": "trouwen",
+    "imperfectSingular": "trouwde",
+    "imperfectPlural": "trouwden",
+    "participle": "getrouwd",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 128,
+    "level": "A2",
+    "themes": [
+      "relaties"
+    ],
+    "icon": "1F48D",
+    "example": "Ze trouwden in mei."
+  },
+  {
+    "id": "instappen",
+    "imperfectSingular": "stapte",
+    "imperfectPlural": "stapten",
+    "participle": "ingestapt",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": "in",
+    "reflexive": false,
+    "frequencyRank": 129,
+    "level": "A2",
+    "themes": [
+      "beweging"
+    ],
+    "icon": null,
+    "example": "Ik stapte snel in de trein in."
+  },
+  {
+    "id": "bieden",
+    "imperfectSingular": "bood",
+    "imperfectPlural": "boden",
+    "participle": "geboden",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 130,
+    "level": "B1",
+    "themes": [
+      "winkel"
+    ],
+    "icon": null,
+    "example": "Ze bood honderd euro voor de fiets."
+  },
+  {
+    "id": "genieten",
+    "imperfectSingular": "genoot",
+    "imperfectPlural": "genoten",
+    "participle": "genoten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 131,
+    "level": "A2",
+    "themes": [
+      "gevoel",
+      "reizen"
+    ],
+    "icon": null,
+    "example": "We genoten van de vakantie."
+  },
+  {
+    "id": "eindigen",
+    "imperfectSingular": "eindigde",
+    "imperfectPlural": "eindigden",
+    "participle": "geëindigd",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 132,
+    "level": "A2",
+    "themes": [
+      "tijd"
+    ],
+    "icon": "1F3C1",
+    "example": "De film eindigde laat."
+  },
+  {
+    "id": "uitstappen",
+    "imperfectSingular": "stapte",
+    "imperfectPlural": "stapten",
+    "participle": "uitgestapt",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "weak",
+    "separablePrefix": "uit",
+    "reflexive": false,
+    "frequencyRank": 133,
+    "level": "A2",
+    "themes": [
+      "beweging"
+    ],
+    "icon": null,
+    "example": "We stapten bij het station uit."
+  },
+  {
+    "id": "verstaan",
+    "imperfectSingular": "verstond",
+    "imperfectPlural": "verstonden",
+    "participle": "verstaan",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 134,
+    "level": "A2",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Ik verstond hem niet goed."
+  },
+  {
+    "id": "aankleden",
+    "imperfectSingular": "kleedde",
+    "imperfectPlural": "kleedden",
+    "participle": "aangekleed",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": "aan",
+    "reflexive": true,
+    "frequencyRank": 135,
+    "level": "A2",
+    "themes": [
+      "dagritme"
+    ],
+    "icon": "1F454",
+    "example": "De kinderen kleedden zich snel aan."
+  },
+  {
+    "id": "ontvangen",
+    "imperfectSingular": "ontving",
+    "imperfectPlural": "ontvingen",
+    "participle": "ontvangen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 136,
+    "level": "A2",
+    "themes": [
+      "documenten",
+      "communicatie"
+    ],
+    "icon": "1F4E9",
+    "example": "Ik ontving een brief van de gemeente."
+  },
+  {
+    "id": "aantrekken",
+    "imperfectSingular": "trok",
+    "imperfectPlural": "trokken",
+    "participle": "aangetrokken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": "aan",
+    "reflexive": false,
+    "frequencyRank": 137,
+    "level": "A2",
+    "themes": [
+      "dagritme"
+    ],
+    "icon": "1F9E5",
+    "example": "Ik trok mijn jas aan."
+  },
+  {
+    "id": "tonen",
+    "imperfectSingular": "toonde",
+    "imperfectPlural": "toonden",
+    "participle": "getoond",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 138,
+    "level": "A2",
+    "themes": [
+      "documenten"
+    ],
+    "icon": null,
+    "example": "Ik toonde mijn identiteitskaart."
+  },
+  {
+    "id": "poetsen",
+    "imperfectSingular": "poetste",
+    "imperfectPlural": "poetsten",
+    "participle": "gepoetst",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 139,
+    "level": "A1",
+    "themes": [
+      "dagritme",
+      "huis"
+    ],
+    "icon": "1FAA5",
+    "example": "Ik poetste mijn tanden."
+  },
+  {
+    "id": "trekken",
+    "imperfectSingular": "trok",
+    "imperfectPlural": "trokken",
+    "participle": "getrokken",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 140,
+    "level": "A2",
+    "themes": [
+      "beweging",
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Hij trok hard aan het touw."
+  },
+  {
+    "id": "solliciteren",
+    "imperfectSingular": "solliciteerde",
+    "imperfectPlural": "solliciteerden",
+    "participle": "gesolliciteerd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 141,
+    "level": "A2",
+    "themes": [
+      "werk",
+      "documenten"
+    ],
+    "icon": null,
+    "example": "Ik solliciteerde bij een bank."
+  },
+  {
+    "id": "bewegen",
+    "imperfectSingular": "bewoog",
+    "imperfectPlural": "bewogen",
+    "participle": "bewogen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 142,
+    "level": "B1",
+    "themes": [
+      "beweging",
+      "lichaam"
+    ],
+    "icon": null,
+    "example": "De bladeren bewogen in de wind."
+  },
+  {
+    "id": "onthouden",
+    "imperfectSingular": "onthield",
+    "imperfectPlural": "onthielden",
+    "participle": "onthouden",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 143,
+    "level": "A2",
+    "themes": [
+      "school",
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik onthield alle nieuwe woorden."
+  },
+  {
+    "id": "springen",
+    "imperfectSingular": "sprong",
+    "imperfectPlural": "sprongen",
+    "participle": "gesprongen",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 144,
+    "level": "A2",
+    "themes": [
+      "sport",
+      "beweging"
+    ],
+    "icon": null,
+    "example": "De kat sprong op de tafel."
+  },
+  {
+    "id": "beslissen",
+    "imperfectSingular": "besliste",
+    "imperfectPlural": "beslisten",
+    "participle": "beslist",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 145,
+    "level": "B1",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "We beslisten om te verhuizen."
+  },
+  {
+    "id": "stelen",
+    "imperfectSingular": "stal",
+    "imperfectPlural": "stalen",
+    "participle": "gestolen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 146,
+    "level": "B1",
+    "themes": [
+      "dingen"
+    ],
+    "icon": null,
+    "example": "Iemand stal mijn fiets."
+  },
+  {
+    "id": "menen",
+    "imperfectSingular": "meende",
+    "imperfectPlural": "meenden",
+    "participle": "gemeend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 147,
+    "level": "B1",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "Hij meende het serieus."
+  },
+  {
+    "id": "liegen",
+    "imperfectSingular": "loog",
+    "imperfectPlural": "logen",
+    "participle": "gelogen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 148,
+    "level": "B1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Hij loog tegen zijn baas."
+  },
+  {
+    "id": "vechten",
+    "imperfectSingular": "vocht",
+    "imperfectPlural": "vochten",
+    "participle": "gevochten",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 149,
+    "level": "B1",
+    "themes": [
+      "sport"
+    ],
+    "icon": null,
+    "example": "De katten vochten in de tuin."
+  },
+  {
+    "id": "schrikken",
+    "imperfectSingular": "schrok",
+    "imperfectPlural": "schrokken",
+    "participle": "geschrokken",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 150,
+    "level": "B1",
+    "themes": [
+      "gevoel"
+    ],
+    "icon": "1F631",
+    "example": "Ik schrok van het lawaai."
+  },
+  {
+    "id": "wijzen",
+    "imperfectSingular": "wees",
+    "imperfectPlural": "wezen",
+    "participle": "gewezen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 151,
+    "level": "B1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Ze wees naar de kaart."
+  },
+  {
+    "id": "strijken",
+    "imperfectSingular": "streek",
+    "imperfectPlural": "streken",
+    "participle": "gestreken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 152,
+    "level": "B1",
+    "themes": [
+      "huis"
+    ],
+    "icon": null,
+    "example": "Ze streek haar blouse."
+  },
+  {
+    "id": "smaken",
+    "imperfectSingular": "smaakte",
+    "imperfectPlural": "smaakten",
+    "participle": "gesmaakt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 153,
+    "level": "A2",
+    "themes": [
+      "eten",
+      "waarnemen"
+    ],
+    "icon": null,
+    "example": "De soep smaakte heerlijk."
+  },
+  {
+    "id": "ruiken",
+    "imperfectSingular": "rook",
+    "imperfectPlural": "roken",
+    "participle": "geroken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 154,
+    "level": "A2",
+    "themes": [
+      "waarnemen"
+    ],
+    "icon": "1F443",
+    "example": "Het huis rook naar koffie."
+  },
+  {
+    "id": "zwijgen",
+    "imperfectSingular": "zweeg",
+    "imperfectPlural": "zwegen",
+    "participle": "gezwegen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 155,
+    "level": "B1",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": "1F910",
+    "example": "Hij zweeg de hele avond."
+  },
+  {
+    "id": "vergaderen",
+    "imperfectSingular": "vergaderde",
+    "imperfectPlural": "vergaderden",
+    "participle": "vergaderd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 156,
+    "level": "B1",
+    "themes": [
+      "werk"
+    ],
+    "icon": null,
+    "example": "We vergaderden de hele ochtend."
+  },
+  {
+    "id": "verbieden",
+    "imperfectSingular": "verbood",
+    "imperfectPlural": "verboden",
+    "participle": "verboden",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 157,
+    "level": "B1",
+    "themes": [
+      "documenten"
+    ],
+    "icon": null,
+    "example": "De dokter verbood me te roken."
+  },
+  {
+    "id": "ontslaan",
+    "imperfectSingular": "ontsloeg",
+    "imperfectPlural": "ontsloegen",
+    "participle": "ontslagen",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 158,
+    "level": "B1",
+    "themes": [
+      "werk"
+    ],
+    "icon": null,
+    "example": "De baas ontsloeg twee mensen."
+  },
+  {
+    "id": "vriezen",
+    "imperfectSingular": "vroor",
+    "imperfectPlural": "vroren",
+    "participle": "gevroren",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 159,
+    "level": "A2",
+    "themes": [
+      "natuur"
+    ],
+    "icon": "2744",
+    "example": "Het vroor vannacht."
+  },
+  {
+    "id": "rusten",
+    "imperfectSingular": "rustte",
+    "imperfectPlural": "rustten",
+    "participle": "gerust",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 160,
+    "level": "A2",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": null,
+    "example": "Na het werk rustte ik even."
+  },
+  {
+    "id": "vergelijken",
+    "imperfectSingular": "vergeleek",
+    "imperfectPlural": "vergeleken",
+    "participle": "vergeleken",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 161,
+    "level": "B1",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik vergeleek de prijzen."
+  },
+  {
+    "id": "ademen",
+    "imperfectSingular": "ademde",
+    "imperfectPlural": "ademden",
+    "participle": "geademd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 162,
+    "level": "B1",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": null,
+    "example": "Hij ademde rustig."
+  },
+  {
+    "id": "hoesten",
+    "imperfectSingular": "hoestte",
+    "imperfectPlural": "hoestten",
+    "participle": "gehoest",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 163,
+    "level": "A2",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": "1F637",
+    "example": "Ik hoestte de hele nacht."
+  },
+  {
+    "id": "slikken",
+    "imperfectSingular": "slikte",
+    "imperfectPlural": "slikten",
+    "participle": "geslikt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 164,
+    "level": "B1",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": "1F48A",
+    "example": "Ik slikte een pil."
+  },
+  {
+    "id": "bloeden",
+    "imperfectSingular": "bloedde",
+    "imperfectPlural": "bloedden",
+    "participle": "gebloed",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 165,
+    "level": "B1",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": "1FA78",
+    "example": "Mijn vinger bloedde."
+  },
+  {
+    "id": "genezen",
+    "imperfectSingular": "genas",
+    "imperfectPlural": "genazen",
+    "participle": "genezen",
+    "auxiliary": [
+      "hebben",
+      "zijn"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 166,
+    "level": "B1",
+    "themes": [
+      "lichaam"
+    ],
+    "icon": null,
+    "example": "De wond genas snel."
+  },
+  {
+    "id": "boeken",
+    "imperfectSingular": "boekte",
+    "imperfectPlural": "boekten",
+    "participle": "geboekt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 167,
+    "level": "A2",
+    "themes": [
+      "reizen"
+    ],
+    "icon": null,
+    "example": "Ik boekte een hotel."
+  },
+  {
+    "id": "inpakken",
+    "imperfectSingular": "pakte",
+    "imperfectPlural": "pakten",
+    "participle": "ingepakt",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": "in",
+    "reflexive": false,
+    "frequencyRank": 168,
+    "level": "A2",
+    "themes": [
+      "reizen"
+    ],
+    "icon": "1F9F3",
+    "example": "Ik pakte mijn koffer in."
+  },
+  {
+    "id": "verblijven",
+    "imperfectSingular": "verbleef",
+    "imperfectPlural": "verbleven",
+    "participle": "verbleven",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "strong",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 169,
+    "level": "B1",
+    "themes": [
+      "reizen"
+    ],
+    "icon": "1F3E8",
+    "example": "We verbleven in een klein hotel."
+  },
+  {
+    "id": "sneeuwen",
+    "imperfectSingular": "sneeuwde",
+    "imperfectPlural": "sneeuwden",
+    "participle": "gesneeuwd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 170,
+    "level": "A2",
+    "themes": [
+      "natuur"
+    ],
+    "icon": "1F328",
+    "example": "Het sneeuwde in januari."
+  },
+  {
+    "id": "waaien",
+    "imperfectSingular": "waaide",
+    "imperfectPlural": "waaiden",
+    "participle": "gewaaid",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 171,
+    "level": "A2",
+    "themes": [
+      "natuur"
+    ],
+    "icon": "1F32C",
+    "example": "Het waaide hard."
+  },
+  {
+    "id": "bloeien",
+    "imperfectSingular": "bloeide",
+    "imperfectPlural": "bloeiden",
+    "participle": "gebloeid",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 172,
+    "level": "B1",
+    "themes": [
+      "natuur"
+    ],
+    "icon": "1F338",
+    "example": "De rozen bloeiden in juni."
+  },
+  {
+    "id": "scheiden",
+    "imperfectSingular": "scheidde",
+    "imperfectPlural": "scheidden",
+    "participle": "gescheiden",
+    "auxiliary": [
+      "zijn"
+    ],
+    "type": "mixed",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 173,
+    "level": "B1",
+    "themes": [
+      "relaties"
+    ],
+    "icon": null,
+    "example": "Mijn ouders scheidden in 2010."
+  },
+  {
+    "id": "kussen",
+    "imperfectSingular": "kuste",
+    "imperfectPlural": "kusten",
+    "participle": "gekust",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 174,
+    "level": "A2",
+    "themes": [
+      "relaties"
+    ],
+    "icon": "1F48B",
+    "example": "Hij kuste haar."
+  },
+  {
+    "id": "invullen",
+    "imperfectSingular": "vulde",
+    "imperfectPlural": "vulden",
+    "participle": "ingevuld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": "in",
+    "reflexive": false,
+    "frequencyRank": 175,
+    "level": "A2",
+    "themes": [
+      "documenten"
+    ],
+    "icon": "1F4DD",
+    "example": "Ik vulde het formulier in."
+  },
+  {
+    "id": "ondertekenen",
+    "imperfectSingular": "ondertekende",
+    "imperfectPlural": "ondertekenden",
+    "participle": "ondertekend",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 176,
+    "level": "B1",
+    "themes": [
+      "documenten"
+    ],
+    "icon": "1F58A",
+    "example": "Ik ondertekende het contract."
+  },
+  {
+    "id": "aanvragen",
+    "imperfectSingular": "vroeg",
+    "imperfectPlural": "vroegen",
+    "participle": "aangevraagd",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "mixed",
+    "separablePrefix": "aan",
+    "reflexive": false,
+    "frequencyRank": 177,
+    "level": "B1",
+    "themes": [
+      "documenten"
+    ],
+    "icon": null,
+    "example": "Ik vroeg een nieuw paspoort aan."
+  },
+  {
+    "id": "opbellen",
+    "imperfectSingular": "belde",
+    "imperfectPlural": "belden",
+    "participle": "opgebeld",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": "op",
+    "reflexive": false,
+    "frequencyRank": 178,
+    "level": "A2",
+    "themes": [
+      "communicatie"
+    ],
+    "icon": null,
+    "example": "Ik belde mijn moeder op."
+  },
+  {
+    "id": "vertalen",
+    "imperfectSingular": "vertaalde",
+    "imperfectPlural": "vertaalden",
+    "participle": "vertaald",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 179,
+    "level": "A2",
+    "themes": [
+      "school",
+      "documenten"
+    ],
+    "icon": null,
+    "example": "Ik vertaalde de brief."
+  },
+  {
+    "id": "vergissen",
+    "imperfectSingular": "vergiste",
+    "imperfectPlural": "vergisten",
+    "participle": "vergist",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": true,
+    "frequencyRank": 180,
+    "level": "B1",
+    "themes": [
+      "denken"
+    ],
+    "icon": null,
+    "example": "Ik vergiste me in de datum."
+  },
+  {
+    "id": "plaatsen",
+    "imperfectSingular": "plaatste",
+    "imperfectPlural": "plaatsten",
+    "participle": "geplaatst",
+    "auxiliary": [
+      "hebben"
+    ],
+    "type": "weak",
+    "separablePrefix": null,
+    "reflexive": false,
+    "frequencyRank": 181,
+    "level": "B1",
+    "themes": [
+      "positie"
+    ],
+    "icon": null,
+    "example": "Hij plaatste de stoel bij het raam."
+  }
+]
