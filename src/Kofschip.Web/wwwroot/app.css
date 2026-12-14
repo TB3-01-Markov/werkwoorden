@@ -198,3 +198,23 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .uitleg-body del { color: var(--bad); }
 .uitleg-pager { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .btn-small { min-height: 36px; padding: 0 10px; font-size: .85rem; border-color: #e2c98a; }
+
+/* ---------- Set picker ---------- */
+.theme-list { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.theme-list li + li { border-block-start: 1px solid var(--track); }
+.theme-row {
+    width: 100%; min-height: 54px; display: flex; align-items: center; gap: 10px; padding: 7px 14px;
+    border: 0; background: var(--surface); color: var(--text); text-align: start;
+}
+.theme-row.on { background: var(--primary-soft); }
+.theme-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.theme-name { font-weight: 700; }
+.theme-sub { font-size: .85rem; color: var(--muted); }
+.theme-check { width: 20px; color: var(--primary); font-weight: 800; text-align: center; }
+.mastery-bar { width: 56px; height: 6px; flex: none; background: var(--track); border-radius: 999px; overflow: hidden; }
+.mastery-bar span { display: block; height: 100%; background: var(--ok-strong); border-radius: 999px; }
+.start-bar { position: sticky; bottom: 0; background: var(--bg); padding-block: 8px; display: flex; flex-direction: column; gap: 6px; }
+.start-label { font-weight: 700; font-size: .9rem; color: var(--muted); }
+.start-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.set-bar { justify-content: space-between; width: 100%; }
+.warning { background: var(--warn-soft); border: 1px solid #e2c98a; border-radius: 10px; padding: 10px 12px; margin: 0; }

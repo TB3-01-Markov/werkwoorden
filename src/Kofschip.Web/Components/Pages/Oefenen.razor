@@ -1,0 +1,76 @@
+@page "/oefenen"
+@rendermode InteractiveServer
+@using Kofschip.Content
+@using Kofschip.Domain.Exercises
+@using Kofschip.Web.Services
+@inject ContentStore Content
+@inject LanguageSettings Languages
+@inject BrowserStorage Storage
+@inject NavigationManager Navigation
+
+<PageTitle>What do we learn? — ’t Kofschip</PageTitle>
+
+<div class="page-intro">
+    <h1>What do we learn?</h1>
+    <p>Choose a theme.</p>
+</div>
+
+<ul class="theme-list card" aria-label="Themes">
+    @foreach (var theme in Content.Themes)
+    {
+        var count = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id)).Count;
+        var selected = _request.Filter.Theme == theme.Id;
+        <li>
+            <button type="button" class="theme-row @(selected ? "on" : "")" aria-pressed="@(selected ? "true" : "false")"
+                    @onclick="() => SelectTheme(theme.Id)">
+                <span class="theme-text">
+                    <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
+                    <span class="theme-sub">@count verbs</span>
+                </span>
+                <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
+            </button>
+        </li>
+    }
+</ul>
+
+<div class="start-bar">
+    <span class="start-label">Start</span>
+    <div class="start-buttons">
+        <a class="btn @(Mode == "kaarten" ? "btn-primary" : "")" href="@Link("/kaarten")">Kaarten</a>
+        <a class="btn @(Mode == "kiezen" ? "btn-primary" : "")" href="@Link("/kiezen")">Kiezen</a>
+        <a class="btn @(Mode == "invullen" ? "btn-primary" : "")" href="@Link("/invullen")">Invullen</a>
+    </div>
+</div>
+
+@code {
+    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
+
+    [SupplyParameterFromQuery(Name = "mode")]
+    public string? Mode { get; set; }
+
+    protected override void OnInitialized()
+    {
+        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
+        if (!fromUrl.IsEmpty)
+        {
+            _request = fromUrl;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && VerbSetRequest.Parse(QueryReader.From(Navigation.Uri)).IsEmpty)
+        {
+            _request = VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey));
+            StateHasChanged();
+        }
+    }
+
+    private async Task SelectTheme(string themeId)
+    {
+        _request = VerbSetRequest.ForTheme(themeId);
+        await Storage.SetAsync(BrowserStorage.LastSetKey, _request.ToQueryString(includeSeed: false));
+    }
+
+    private string Link(string page) => $"{page}?{_request.ToQueryString()}";
+}
