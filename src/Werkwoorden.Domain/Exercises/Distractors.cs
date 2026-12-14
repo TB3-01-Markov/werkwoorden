@@ -1,3 +1,4 @@
+using Werkwoorden.Domain.Common;
 using Werkwoorden.Domain.Grammar;
 using Werkwoorden.Domain.Verbs;
 
@@ -110,7 +111,7 @@ public static class DistractorBuilder
         var role = RoleOf(verb, tense, subject, accepted.First());
         var options = new List<AnswerOption> { new(accepted.First(), null) };
         options.AddRange(Distractors(verb, tense, subject, role, accepted));
-        return VerbSetPicker.Shuffle(options, random);
+        return options.Shuffled(random);
     }
 
     /// <summary>Swaps -te/-de (and -t/-d at the end of a participle).</summary>

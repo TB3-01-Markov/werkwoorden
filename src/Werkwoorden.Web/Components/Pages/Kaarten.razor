@@ -79,7 +79,7 @@ else
 @code {
     private FlashcardDeck? _deck;
 
-    protected override void OnSetLoaded() => _deck = new FlashcardDeck(Set.Verbs);
+    protected override void OnSetLoaded() => _deck = new FlashcardDeck(new KaartenGenerator().Generate(Context));
 
     // Re-renders the toolbar when one card changes (the common side may no longer be common).
     private void CardChanged()

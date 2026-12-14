@@ -134,7 +134,7 @@ else
 
     protected override void OnSetLoaded()
     {
-        _texts = InvullenPicker.Pick(Content.Texts, Request, Set.Verbs, new Random(Request.Seed!.Value));
+        _texts = new InvullenGenerator().Generate(Context);
         _sessionPoints = 0;
         StartText(0);
     }

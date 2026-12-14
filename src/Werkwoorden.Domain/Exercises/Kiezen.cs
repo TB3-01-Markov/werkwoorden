@@ -1,4 +1,6 @@
+using Werkwoorden.Domain.Common;
 using Werkwoorden.Domain.Grammar;
+using Werkwoorden.Domain.Progress;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Domain.Exercises;
@@ -10,9 +12,17 @@ public sealed record KiezenQuestion(Sentence Sentence, Verb Verb, IReadOnlyList<
 }
 
 /// <summary>Builds a Kiezen series from the verbs of a set: written sentences first, the verbs' examples as backup.</summary>
-public static class KiezenGenerator
+public sealed class KiezenGenerator : IExerciseGenerator<KiezenQuestion>
 {
     public const int SeriesLength = 10;
+
+    public string Mode => Modes.Kiezen;
+
+    public IReadOnlyList<KiezenQuestion> Generate(ExerciseContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        return Generate(context.Verbs, context.Sentences, context.Random);
+    }
 
     public static IReadOnlyList<KiezenQuestion> Generate(
         IReadOnlyList<Verb> verbs,
@@ -31,7 +41,7 @@ public static class KiezenGenerator
             .ToList();
 
         // First one item per verb (more different verbs), then the rest.
-        var shuffled = VerbSetPicker.Shuffle(items, random);
+        var shuffled = items.Shuffled(random);
         var ordered = shuffled.GroupBy(s => s.VerbId)
             .SelectMany(g => g.Select((s, i) => (s, i)))
             .OrderBy(x => x.i)

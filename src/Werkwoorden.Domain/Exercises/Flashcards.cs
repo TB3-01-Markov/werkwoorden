@@ -1,3 +1,5 @@
+using Werkwoorden.Domain.Common;
+using Werkwoorden.Domain.Progress;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Domain.Exercises;
@@ -56,9 +58,14 @@ public sealed class FlashcardDeck
     private List<Flashcard> _cards;
 
     public FlashcardDeck(IEnumerable<Verb> verbs)
+        : this(verbs.Select(v => new Flashcard(v)))
     {
-        ArgumentNullException.ThrowIfNull(verbs);
-        _cards = verbs.Select(v => new Flashcard(v)).ToList();
+    }
+
+    public FlashcardDeck(IEnumerable<Flashcard> cards)
+    {
+        ArgumentNullException.ThrowIfNull(cards);
+        _cards = cards.ToList();
     }
 
     public IReadOnlyList<Flashcard> Cards => _cards;
@@ -82,7 +89,7 @@ public sealed class FlashcardDeck
         }
     }
 
-    public void Shuffle(Random random) => _cards = VerbSetPicker.Shuffle(_cards, random);
+    public void Shuffle(Random random) => _cards = _cards.Shuffled(random);
 
     public void Restart()
     {
@@ -90,5 +97,17 @@ public sealed class FlashcardDeck
         {
             card.Reset();
         }
+    }
+}
+
+/// <summary>Kaarten: one card per verb of the set, in the set's order.</summary>
+public sealed class KaartenGenerator : IExerciseGenerator<Flashcard>
+{
+    public string Mode => Modes.Kaarten;
+
+    public IReadOnlyList<Flashcard> Generate(ExerciseContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        return context.Verbs.Select(v => new Flashcard(v)).ToList();
     }
 }

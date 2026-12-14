@@ -128,7 +128,7 @@ else
 
     protected override void OnSetLoaded()
     {
-        _questions = KiezenGenerator.Generate(Set.Verbs, Content.Sentences, new Random(Request.Seed!.Value));
+        _questions = new KiezenGenerator().Generate(Context);
         _index = 0;
         _seriesPoints = 0;
         _answers.Clear();

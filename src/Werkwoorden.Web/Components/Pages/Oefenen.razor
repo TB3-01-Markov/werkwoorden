@@ -181,7 +181,7 @@ else
 
     private Task OnLevel(ChangeEventArgs e) => UpdateRandom(_request with
     {
-        Filter = _request.Filter with { Level = VerbFilter.Parse(k => k == "niveau" ? e.Value?.ToString() : null).Level },
+        Filter = _request.Filter with { Level = VerbFilter.ParseLevel(e.Value?.ToString()) },
     });
 
     private void Refresh()
