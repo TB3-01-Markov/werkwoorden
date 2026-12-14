@@ -1,0 +1,61 @@
+[
+  {
+    "id": "t-waarnemen-1",
+    "theme": "waarnemen",
+    "level": "A2",
+    "title": "In het bos",
+    "text": "Op zondag {0} we in het bos. We {1} de vogels. Mijn zoon {2} een hert. Het {3} er naar dennen. We {4} heel stil naar alle geluiden.",
+    "gaps": [
+      {
+        "verb": "wandelen",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "wandelden"
+          ]
+        ]
+      },
+      {
+        "verb": "horen",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "hoorden"
+          ]
+        ]
+      },
+      {
+        "verb": "zien",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "zag"
+          ]
+        ]
+      },
+      {
+        "verb": "ruiken",
+        "tense": "imperfectum",
+        "subject": "het",
+        "answers": [
+          [
+            "rook"
+          ]
+        ]
+      },
+      {
+        "verb": "luisteren",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "luisterden"
+          ]
+        ]
+      }
+    ]
+  }
+]

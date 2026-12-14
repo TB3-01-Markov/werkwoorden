@@ -1,0 +1,76 @@
+[
+  {
+    "id": "t-lichaam-1",
+    "theme": "lichaam",
+    "level": "A2",
+    "title": "Ziek",
+    "text": "Deze week {0} ik ziek {1}. Ik {2} de hele nacht {3}. Ik {4} slecht {5}. De dokter {6} me een pil {7}. Ik {8} veel {9}.",
+    "gaps": [
+      {
+        "verb": "zijn",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ben"
+          ],
+          [
+            "geweest"
+          ]
+        ]
+      },
+      {
+        "verb": "hoesten",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gehoest"
+          ]
+        ]
+      },
+      {
+        "verb": "slapen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "geslapen"
+          ]
+        ]
+      },
+      {
+        "verb": "geven",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "gegeven"
+          ]
+        ]
+      },
+      {
+        "verb": "rusten",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gerust"
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "t-sport-1",
+    "theme": "sport",
+    "level": "A2",
+    "title": "De wedstrijd",
+    "text": "Zaterdag {0} ons team tegen de beste club. De spelers {1} heel hard. Onze keeper {2} hoog en {3} de bal. Toch {4} we met 2-3. Na de wedstrijd {5} we samen in de kantine.",
+    "gaps": [
+      {
+        "verb": "spelen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "speelde"
+          ]
+        ]
+      },
+      {
+        "verb": "rennen",
+        "tense": "imperfectum",
+        "subject": "zij-mv",
+        "answers": [
+          [
+            "renden"
+          ]
+        ]
+      },
+      {
+        "verb": "springen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "sprong"
+          ]
+        ]
+      },
+      {
+        "verb": "houden",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "hield"
+          ]
+        ]
+      },
+      {
+        "verb": "verliezen",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "verloren"
+          ]
+        ]
+      },
+      {
+        "verb": "zingen",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "zongen"
+          ]
+        ]
+      }
+    ]
+  }
+]

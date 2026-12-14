@@ -1,0 +1,77 @@
+[
+  {
+    "id": "t-documenten-1",
+    "theme": "documenten",
+    "level": "B1",
+    "title": "Bij de gemeente",
+    "text": "Vorige week {0} ik een nieuwe identiteitskaart {1}. Ik {2} een uur in de wachtzaal. De bediende {3} mijn oude kaart en {4} het formulier met mij {5}. Ik {6} het en drie weken later {7} ik de nieuwe kaart.",
+    "gaps": [
+      {
+        "verb": "aanvragen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "vroeg"
+          ],
+          [
+            "aan"
+          ]
+        ]
+      },
+      {
+        "verb": "wachten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "wachtte"
+          ]
+        ]
+      },
+      {
+        "verb": "nemen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "nam"
+          ]
+        ]
+      },
+      {
+        "verb": "invullen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "vulde"
+          ],
+          [
+            "in"
+          ]
+        ]
+      },
+      {
+        "verb": "ondertekenen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ondertekende"
+          ]
+        ]
+      },
+      {
+        "verb": "ontvangen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ontving"
+          ]
+        ]
+      }
+    ]
+  }
+]

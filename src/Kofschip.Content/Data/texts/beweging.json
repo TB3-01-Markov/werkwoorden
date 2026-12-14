@@ -1,0 +1,76 @@
+[
+  {
+    "id": "t-beweging-1",
+    "theme": "beweging",
+    "level": "A2",
+    "title": "Naar Gent",
+    "text": "Vandaag {0} ik met de trein naar Gent {1}. Ik {2} van het station naar het centrum {3}. Daar {4} ik een oude vriend {5}. We {6} samen naar de haven {7}. Om zes uur {8} de trein naar huis {9}.",
+    "gaps": [
+      {
+        "verb": "gaan",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ben"
+          ],
+          [
+            "gegaan"
+          ]
+        ]
+      },
+      {
+        "verb": "lopen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ben"
+          ],
+          [
+            "gelopen"
+          ]
+        ]
+      },
+      {
+        "verb": "ontmoeten",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "ontmoet"
+          ]
+        ]
+      },
+      {
+        "verb": "fietsen",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "zijn"
+          ],
+          [
+            "gefietst"
+          ]
+        ]
+      },
+      {
+        "verb": "vertrekken",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "is"
+          ],
+          [
+            "vertrokken"
+          ]
+        ]
+      }
+    ]
+  }
+]

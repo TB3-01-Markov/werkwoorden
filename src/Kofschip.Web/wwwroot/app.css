@@ -301,3 +301,16 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .mistake-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; text-align: start; width: 100%; }
 .mistake-list li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--bg); }
 .mistake-forms { font-size: .95rem; }
+
+/* ---------- Invullen ---------- */
+.invullen-text { border-radius: var(--radius-lg); font-size: 1.05rem; line-height: 2.3; }
+.gap-input {
+    min-height: 36px; padding: 2px 6px; margin: 0 2px; font: inherit; font-weight: 700; border: 1px solid var(--border);
+    border-block-end: 2px solid var(--primary); border-radius: 6px; background: #fbfcff; max-width: 100%;
+}
+.gap-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.infinitive { color: var(--muted); font-size: .9rem; margin-inline: 2px; }
+.hint-btn {
+    min-width: 28px; min-height: 28px; border-radius: 50%; border: 1px solid #e2c98a; background: var(--warn-soft);
+    color: var(--warn); font-weight: 800; padding: 0; margin-inline-start: 2px; vertical-align: middle;
+}

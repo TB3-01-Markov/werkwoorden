@@ -1,0 +1,77 @@
+[
+  {
+    "id": "t-tijd-1",
+    "theme": "tijd",
+    "level": "A2",
+    "title": "Een lange dag",
+    "text": "Vandaag {0} de les om negen uur {1}. Hij {2} drie uur {3}. Daarna {4} ik een uur op de bus {5}. Er {6} iets geks {7}: de bus reed een andere route. Zo {8} mijn dag een avontuur {9}.",
+    "gaps": [
+      {
+        "verb": "beginnen",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "is"
+          ],
+          [
+            "begonnen"
+          ]
+        ]
+      },
+      {
+        "verb": "duren",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "geduurd"
+          ]
+        ]
+      },
+      {
+        "verb": "wachten",
+        "tense": "perfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gewacht"
+          ]
+        ]
+      },
+      {
+        "verb": "gebeuren",
+        "tense": "perfectum",
+        "subject": "het",
+        "answers": [
+          [
+            "is"
+          ],
+          [
+            "gebeurd"
+          ]
+        ]
+      },
+      {
+        "verb": "worden",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "is"
+          ],
+          [
+            "geworden"
+          ]
+        ]
+      }
+    ]
+  }
+]

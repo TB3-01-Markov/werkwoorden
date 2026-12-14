@@ -1,0 +1,77 @@
+[
+  {
+    "id": "t-eten-1",
+    "theme": "eten",
+    "level": "A2",
+    "title": "Een etentje",
+    "text": "Vanavond {0} ik voor mijn vrienden {1}. Eerst {2} ik de groenten {3}. Mijn vriendin {4} een appeltaart {5}. We {6} veel {7}. De taart {8} heerlijk {9}.",
+    "gaps": [
+      {
+        "verb": "koken",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gekookt"
+          ]
+        ]
+      },
+      {
+        "verb": "snijden",
+        "tense": "perfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gesneden"
+          ]
+        ]
+      },
+      {
+        "verb": "bakken",
+        "tense": "perfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "gebakken"
+          ]
+        ]
+      },
+      {
+        "verb": "eten",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "hebben"
+          ],
+          [
+            "gegeten"
+          ]
+        ]
+      },
+      {
+        "verb": "smaken",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "gesmaakt"
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,117 @@
+@page "/invullen"
+@rendermode InteractiveServer
+@using Kofschip.Content
+@using Kofschip.Domain.Exercises
+@using Kofschip.Web.Services
+@inject ContentStore Content
+@inject BrowserStorage Storage
+@inject NavigationManager Navigation
+
+<PageTitle>Invullen — ’t Kofschip</PageTitle>
+
+@if (_texts is null)
+{
+    <h1>Invullen</h1>
+    <p class="muted" role="status">Loading…</p>
+}
+else if (_texts.Count == 0)
+{
+    <h1>Invullen</h1>
+    <p class="card">There are no texts for this set yet. <a href="/oefenen?mode=invullen">Choose another theme</a>.</p>
+}
+else
+{
+    var text = _texts[_textIndex];
+    <div class="page-intro">
+        <h1>Invullen</h1>
+        <p>Text @(_textIndex + 1) of @_texts.Count · @text.Title</p>
+    </div>
+
+    <VerbSetBar Request="_request" Count="_setSize" Mode="invullen" />
+
+    <p class="muted small">Fill in the verb in the right form. The infinitive is in brackets.</p>
+
+    <article class="invullen-text card" lang="nl">
+        @foreach (var segment in text.Segments)
+        {
+            if (segment.IsField)
+            {
+                var field = segment.Field!.Value;
+                var gap = text.GapOf(field);
+                <GapInput Id="@($"field-{field}")" Value="@_values[field]" ValueChanged="v => _values[field] = v"
+                          Placeholder="@(_hinted[field] ? text.AnswersOf(field)[0][..1] + "…" : null)"
+                          Label="@($"{gap.VerbId}, field {field - gap.FirstField + 1} of {gap.FieldCount}")" />
+                if (field == gap.LastField)
+                {
+                    <span class="infinitive">(@gap.VerbId)</span>
+                    @if (!gap.Fields.All(f => _hinted[f]))
+                    {
+                        <button type="button" class="hint-btn" tabindex="-1" aria-label="@($"Hint for {gap.VerbId}: first letter, half points")"
+                                @onclick="() => Hint(gap)">?</button>
+                    }
+                }
+            }
+            else
+            {
+                @segment.Text
+            }
+        }
+    </article>
+
+    <p class="muted small">“?” shows the first letter; that field then gives half the points.</p>
+}
+
+@code {
+    private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
+    private IReadOnlyList<InvullenText>? _texts;
+    private int _textIndex;
+    private int _setSize;
+    private string[] _values = [];
+    private bool[] _hinted = [];
+
+    protected override void OnInitialized()
+    {
+        var fromUrl = VerbSetRequest.Parse(QueryReader.From(Navigation.Uri));
+        if (!fromUrl.IsEmpty)
+        {
+            Load(fromUrl);
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _texts is null)
+        {
+            Load(VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey)));
+            StateHasChanged();
+        }
+    }
+
+    private void Load(VerbSetRequest request)
+    {
+        _request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
+        var set = VerbSetPicker.Pick(Content.Verbs, _request);
+        _setSize = set.Verbs.Count;
+        _texts = InvullenPicker.Pick(Content.Texts, _request, set.Verbs, new Random(_request.Seed!.Value));
+        StartText(0);
+    }
+
+    private void StartText(int index)
+    {
+        _textIndex = index;
+        var count = _texts is { Count: > 0 } ? _texts[index].FieldCount : 0;
+        _values = new string[count];
+        _hinted = new bool[count];
+    }
+
+    /// <summary>Accepted answers of a field in the current text (used by tests).</summary>
+    public IReadOnlyList<string> AnswersFor(int field) => _texts![_textIndex].AnswersOf(field);
+
+    private void Hint(TextGap gap)
+    {
+        foreach (var field in gap.Fields)
+        {
+            _hinted[field] = true;
+        }
+    }
+}

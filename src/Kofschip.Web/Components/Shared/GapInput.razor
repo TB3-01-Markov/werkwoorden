@@ -1,0 +1,30 @@
+@* One input field of a text. Phones must not "correct" Dutch words or capitalize them. *@
+
+<input id="@Id" class="gap-input @CssClass" type="text" value="@Value" placeholder="@Placeholder"
+       aria-label="@Label" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+       inputmode="text" enterkeyhint="next" readonly="@ReadOnly"
+       size="@Math.Max(4, (Value?.Length ?? 0) + 1)"
+       @oninput="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)" />
+
+@code {
+    [Parameter, EditorRequired]
+    public string Id { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string> ValueChanged { get; set; }
+
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    [Parameter]
+    public string Label { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool ReadOnly { get; set; }
+
+    [Parameter]
+    public string? CssClass { get; set; }
+}

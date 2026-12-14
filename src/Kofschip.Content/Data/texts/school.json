@@ -1,0 +1,79 @@
+[
+  {
+    "id": "t-school-1",
+    "theme": "school",
+    "level": "A2",
+    "title": "De taalcursus",
+    "text": "Dit jaar {0} ik Nederlands {1}. Ik {2} elke dag nieuwe woorden {3}. We {4} veel teksten {5}. Soms {6} ik een woord {7}, maar dan {8} ik het opnieuw {9}.",
+    "gaps": [
+      {
+        "verb": "leren",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "geleerd"
+          ]
+        ]
+      },
+      {
+        "verb": "oefenen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "geoefend"
+          ]
+        ]
+      },
+      {
+        "verb": "lezen",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "hebben"
+          ],
+          [
+            "gelezen"
+          ]
+        ]
+      },
+      {
+        "verb": "vergeten",
+        "tense": "perfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "ben",
+            "heb"
+          ],
+          [
+            "vergeten"
+          ]
+        ]
+      },
+      {
+        "verb": "leren",
+        "tense": "perfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "geleerd"
+          ]
+        ]
+      }
+    ]
+  }
+]

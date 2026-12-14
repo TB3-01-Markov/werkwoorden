@@ -1,0 +1,71 @@
+[
+  {
+    "id": "t-modaal-1",
+    "theme": "modaal",
+    "level": "A2",
+    "title": "Sneeuw",
+    "text": "Gisteren {0} ik heel vroeg opstaan, want ik {1} om acht uur op mijn werk zijn. Maar de bus {2} niet rijden door de sneeuw. Ik {3} mijn baas bellen. Gelukkig {4} ik thuis werken. Ik {5} niet naar kantoor te komen.",
+    "gaps": [
+      {
+        "verb": "moeten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "moest"
+          ]
+        ]
+      },
+      {
+        "verb": "willen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "wilde"
+          ]
+        ]
+      },
+      {
+        "verb": "kunnen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "kon"
+          ]
+        ]
+      },
+      {
+        "verb": "moeten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "moest"
+          ]
+        ]
+      },
+      {
+        "verb": "mogen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "mocht"
+          ]
+        ]
+      },
+      {
+        "verb": "hoeven",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "hoefde"
+          ]
+        ]
+      }
+    ]
+  }
+]

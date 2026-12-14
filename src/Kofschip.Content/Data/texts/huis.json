@@ -1,0 +1,77 @@
+[
+  {
+    "id": "t-huis-1",
+    "theme": "huis",
+    "level": "A2",
+    "title": "Verhuizen",
+    "text": "Vorige maand {0} wij {1}. Eerst {2} we het oude huis {3}. Ik {4} alle kasten {5}. Mijn man {6} de ramen {7}. Gisteren {8} ik de laatste doos {9}.",
+    "gaps": [
+      {
+        "verb": "verhuizen",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "zijn"
+          ],
+          [
+            "verhuisd"
+          ]
+        ]
+      },
+      {
+        "verb": "schoonmaken",
+        "tense": "perfectum",
+        "subject": "wij",
+        "answers": [
+          [
+            "hebben"
+          ],
+          [
+            "schoongemaakt"
+          ]
+        ]
+      },
+      {
+        "verb": "opruimen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "opgeruimd"
+          ]
+        ]
+      },
+      {
+        "verb": "wassen",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "gewassen"
+          ]
+        ]
+      },
+      {
+        "verb": "openen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "geopend"
+          ]
+        ]
+      }
+    ]
+  }
+]

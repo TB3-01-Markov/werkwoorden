@@ -1,0 +1,76 @@
+[
+  {
+    "id": "t-dingen-1",
+    "theme": "dingen",
+    "level": "A2",
+    "title": "Kwijt",
+    "text": "Vanochtend {0} ik mijn sleutels {1}. Ik {2} overal {3}. Mijn zoon {4} ze uiteindelijk {5}. Hij {6} ze naar mij {7}. Ik {8} hem een euro {9}.",
+    "gaps": [
+      {
+        "verb": "verliezen",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "verloren"
+          ]
+        ]
+      },
+      {
+        "verb": "zoeken",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gezocht"
+          ]
+        ]
+      },
+      {
+        "verb": "vinden",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "gevonden"
+          ]
+        ]
+      },
+      {
+        "verb": "brengen",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "heeft"
+          ],
+          [
+            "gebracht"
+          ]
+        ]
+      },
+      {
+        "verb": "geven",
+        "tense": "perfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "heb"
+          ],
+          [
+            "gegeven"
+          ]
+        ]
+      }
+    ]
+  }
+]

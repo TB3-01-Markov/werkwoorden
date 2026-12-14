@@ -1,0 +1,64 @@
+[
+  {
+    "id": "t-relaties-1",
+    "theme": "relaties",
+    "level": "A2",
+    "title": "Mijn ouders",
+    "text": "Mijn ouders {0} elkaar in 1985 op een feest. Ze {1} twee jaar later. Mijn vader {2} altijd goed voor mijn moeder. Ze {3} veertig jaar samen. Vorig jaar {4} mijn opa {5}.",
+    "gaps": [
+      {
+        "verb": "ontmoeten",
+        "tense": "imperfectum",
+        "subject": "zij-mv",
+        "answers": [
+          [
+            "ontmoetten"
+          ]
+        ]
+      },
+      {
+        "verb": "trouwen",
+        "tense": "imperfectum",
+        "subject": "zij-mv",
+        "answers": [
+          [
+            "trouwden"
+          ]
+        ]
+      },
+      {
+        "verb": "zorgen",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "zorgde"
+          ]
+        ]
+      },
+      {
+        "verb": "leven",
+        "tense": "imperfectum",
+        "subject": "zij-mv",
+        "answers": [
+          [
+            "leefden"
+          ]
+        ]
+      },
+      {
+        "verb": "sterven",
+        "tense": "perfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "is"
+          ],
+          [
+            "gestorven"
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "t-dagritme-1",
+    "theme": "dagritme",
+    "level": "A1",
+    "title": "Mijn ochtend",
+    "text": "Gisteren {0} ik om zes uur {1}. Ik {2} snel en {3} me {4}. Daarna {5} ik met koffie en brood. Om zeven uur {6} ik al op de fiets.",
+    "gaps": [
+      {
+        "verb": "opstaan",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "stond"
+          ],
+          [
+            "op"
+          ]
+        ]
+      },
+      {
+        "verb": "douchen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "douchte"
+          ]
+        ]
+      },
+      {
+        "verb": "aankleden",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "kleedde"
+          ],
+          [
+            "aan"
+          ]
+        ]
+      },
+      {
+        "verb": "ontbijten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "ontbeet"
+          ]
+        ]
+      },
+      {
+        "verb": "zitten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "zat"
+          ]
+        ]
+      }
+    ]
+  }
+]

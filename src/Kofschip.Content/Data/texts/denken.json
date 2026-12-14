@@ -1,0 +1,71 @@
+[
+  {
+    "id": "t-denken-1",
+    "theme": "denken",
+    "level": "B1",
+    "title": "Een moeilijke keuze",
+    "text": "Vorig jaar {0} ik niet wat ik moest studeren. Ik {1} er lang over. Mijn vader {2} informatica een goed idee. Ik {3} hem eerst niet. Uiteindelijk {4} ik voor verpleegkunde. Ik {5} dat het de juiste keuze was.",
+    "gaps": [
+      {
+        "verb": "weten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "wist"
+          ]
+        ]
+      },
+      {
+        "verb": "denken",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "dacht"
+          ]
+        ]
+      },
+      {
+        "verb": "vinden",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "vond"
+          ]
+        ]
+      },
+      {
+        "verb": "geloven",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "geloofde"
+          ]
+        ]
+      },
+      {
+        "verb": "kiezen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "koos"
+          ]
+        ]
+      },
+      {
+        "verb": "voelen",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "voelde"
+          ]
+        ]
+      }
+    ]
+  }
+]
