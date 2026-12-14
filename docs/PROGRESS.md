@@ -36,4 +36,4 @@ Final state: 211 tests, all green in CI.
 
 ## Next
 
-v2, starting with US-25 (accounts). Before that: add the LinkedIn URL (`Site:LinkedInUrl`) and deploy to velixir (check WebSockets, a persistent volume for SQLite, .NET 10 support).
+v2, starting with US-25 (accounts). Before that: deploy to velixir (check WebSockets, a persistent volume for SQLite, .NET 10 support).
