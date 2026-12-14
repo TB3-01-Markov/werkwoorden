@@ -1,0 +1,35 @@
+# Progress
+
+MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
+
+| Step | Status | PR |
+|------|--------|----|
+| Scaffold: solution, projects, tests, CI | done | scaffold |
+| US-01 Verb table | next | |
+| US-02 Search by any form | todo | |
+| US-03 Reference filters | todo | |
+| US-04 Verb page | todo | |
+| US-05 Theory | todo | |
+| US-06 Choose a theme | todo | |
+| US-07 Random set | todo | |
+| US-08 Flip a card | todo | |
+| US-09 Card toolbar | todo | |
+| US-10 Self-check | todo | |
+| US-11 Icon or translation | todo | |
+| US-12 Kiezen task | todo | |
+| US-13 Kiezen answer | todo | |
+| US-14 Series result | todo | |
+| US-15 Invullen input | todo | |
+| US-16 Invullen check | todo | |
+| US-17 Guest progress | todo | |
+| US-18 Mastered verbs | todo | |
+| US-19 Interface language | todo | |
+| US-20 Translation language | todo | |
+| US-21 Works on a phone | todo | |
+| US-22 About and footer | todo | |
+| US-23 Report a mistake | todo | |
+| US-24 Content validation in the build | todo | |
+
+## Next
+
+US-01: verb model, verbs.json with translations, `FormBuilder`, `/werkwoorden` table.
