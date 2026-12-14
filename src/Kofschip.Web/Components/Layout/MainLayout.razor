@@ -1,0 +1,21 @@
+﻿@inherits LayoutComponentBase
+
+<header class="site-header">
+    <a class="brand" href="/">’t Kofschip</a>
+    <div class="header-tools"></div>
+    <nav class="site-nav" aria-label="Main">
+        <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+        <NavLink href="/werkwoorden">Werkwoorden</NavLink>
+        <NavLink href="/uitleg">Uitleg</NavLink>
+    </nav>
+</header>
+
+<main class="page">
+    @Body
+</main>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

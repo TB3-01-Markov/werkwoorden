@@ -1,1 +1,44 @@
-# werkwoorden
+# ’t Kofschip — Dutch verb trainer
+
+Kofschip is a web trainer for Dutch verbs: past tenses (imperfectum, perfectum,
+plusquamperfectum), irregular verbs and the most frequent verbs. It works on a
+laptop and on a phone; no account is needed.
+
+Sister project of [de-het-woorden](https://github.com/TB3-01-Markov/de-het-woorden).
+
+## Stack
+
+- .NET 10, Blazor Web App (static SSR + Interactive Server for exercises)
+- Content (verbs, themes, sentences, texts, theory) in JSON/Markdown files in the repo,
+  loaded into memory at startup and validated by tests
+- SQLite + EF Core for user data
+- xUnit + bUnit, GitHub Actions
+
+## Solution layout
+
+```
+src/
+  Kofschip.Domain/          models and pure logic, no packages
+  Kofschip.Content/         JSON content and loader/validator
+  Kofschip.Infrastructure/  EF Core, SQLite
+  Kofschip.Web/             Blazor Web App
+tests/
+  Kofschip.Tests/           Domain/, Content/, Components/ (bUnit)
+```
+
+Dependencies go one way: Domain depends on nothing; Content and Infrastructure
+depend only on Domain; Web puts everything together.
+
+## Run locally
+
+```bash
+dotnet run --project src/Kofschip.Web
+dotnet test
+```
+
+## Docs
+
+- [docs/PROGRESS.md](docs/PROGRESS.md) — what is done and what is next
+- [docs/DECISIONS.md](docs/DECISIONS.md) — decisions not covered by the design document
+
+Developed by Kostiantyn Markov with the help of Claude.
