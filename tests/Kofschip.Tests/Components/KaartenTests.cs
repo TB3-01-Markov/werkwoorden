@@ -184,3 +184,54 @@ public class KaartenSelfCheckTests : BunitContext
         Assert.Equal("Knew 7 of 8", cut.Find(".summary h2").TextContent);
     }
 }
+
+public class KaartenPictureTests : BunitContext
+{
+    public KaartenPictureTests()
+    {
+        this.AddKofschip();
+    }
+
+    private Flashcard Card(string id) => new(Services.GetRequiredService<ContentStore>().FindVerb(id)!);
+
+    [Fact]
+    public void Verb_with_icon_shows_the_icon_with_a_text_alternative()
+    {
+        var cut = Render<VerbCard>(p => p.Add(c => c.Card, Card("lopen")).Add(c => c.TranslationLanguage, "ru"));
+
+        var img = cut.Find(".side-picture img");
+        Assert.Equal("/icons/1F6B6.svg", img.GetAttribute("src"));
+        Assert.Equal("идти, ходить", img.GetAttribute("alt"));
+    }
+
+    [Fact]
+    public void Verb_without_icon_shows_the_translation_in_the_translation_language()
+    {
+        var withoutIcon = Services.GetRequiredService<ContentStore>().Verbs.First(v => v.Icon is null);
+
+        var cut = Render<VerbCard>(p => p.Add(c => c.Card, new Flashcard(withoutIcon)).Add(c => c.TranslationLanguage, "de"));
+
+        Assert.Empty(cut.FindAll(".side-picture img"));
+        Assert.Equal(Services.GetRequiredService<ContentStore>().Translation(withoutIcon.Id, "de"), cut.Find(".form-translation").TextContent);
+    }
+
+    [Fact]
+    public void Every_icon_file_in_content_exists()
+    {
+        var store = Services.GetRequiredService<ContentStore>();
+
+        Assert.All(store.Verbs.Where(v => v.Icon is not null), v =>
+            Assert.True(File.Exists(Path.Combine(FindIconDirectory(), $"{v.Icon}.svg")), v.Id));
+    }
+
+    internal static string FindIconDirectory()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Kofschip.slnx")))
+        {
+            dir = dir.Parent;
+        }
+
+        return Path.Combine(dir!.FullName, "src", "Kofschip.Web", "wwwroot", "icons");
+    }
+}

@@ -15,8 +15,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-08 Flip a card | done | feature/us-08-flip-card |
 | US-09 Card toolbar | done | feature/us-09-card-toolbar |
 | US-10 Self-check | done | feature/us-10-self-check |
-| US-11 Icon or translation | next | |
-| US-12 Kiezen task | todo | |
+| US-11 Icon or translation | done | feature/us-11-icon-or-translation |
+| US-12 Kiezen task | next | |
 | US-13 Kiezen answer | todo | |
 | US-14 Series result | todo | |
 | US-15 Invullen input | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-11: picture side — OpenMoji icon with a screen-reader text, or the translation when a verb has no icon.
+US-12: Kiezen — sentence with a gap and 4 options; wrong options are typical mistakes of the same verb (DistractorBuilder); series of 10 questions.
