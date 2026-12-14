@@ -95,6 +95,14 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         return total;
     }
 
+    /// <summary>Deletes all progress in this browser (after the learner confirmed).</summary>
+    public async Task ResetAsync()
+    {
+        await store.ClearAsync();
+        _snapshot = new ProgressSnapshot();
+        Changed?.Invoke();
+    }
+
     private async Task SaveAsync(DateTimeOffset now)
     {
         _snapshot!.UpdatedAt = now;

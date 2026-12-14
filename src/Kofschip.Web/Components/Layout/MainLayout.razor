@@ -2,7 +2,9 @@
 
 <header class="site-header">
     <a class="brand" href="/">’t Kofschip</a>
-    <div class="header-tools"></div>
+    <div class="header-tools">
+        <PointsBadge @rendermode="InteractiveServer" />
+    </div>
     <nav class="site-nav" aria-label="Main">
         <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
         <NavLink href="/kaarten">Kaarten</NavLink>
