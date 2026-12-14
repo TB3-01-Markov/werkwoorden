@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Bunit;
 using Werkwoorden.Domain.Exercises;
 using Werkwoorden.Web.Components.Pages;
@@ -132,6 +133,18 @@ public class KiezenTests : BunitContext
         // Opening the new address again (the interactive render after prerender) shows the same question.
         var again = Render<Kiezen>();
         Assert.Equal(first, again.Find(".sentence").TextContent);
+    }
+
+    [Fact]
+    public async Task Again_puts_the_new_seed_in_the_address()
+    {
+        var cut = Render<Kiezen>();
+        await TestServices.SecondClick(cut, "NewRound");
+
+        var address = Services.GetRequiredService<RecordingAddressBar>().Last;
+        Assert.NotNull(address);
+        Assert.StartsWith("/kiezen?thema=beweging&seed=", address, StringComparison.Ordinal);
+        Assert.DoesNotContain("seed=11", address, StringComparison.Ordinal);
     }
 
     [Fact]

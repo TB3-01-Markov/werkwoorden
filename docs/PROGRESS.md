@@ -70,7 +70,8 @@ A second external review ("Werkwoorden — глубокий анализ код�
 
 | Step | What | PR | Tests |
 |------|------|----|-------|
-| G1 | N-01 a reset could be undone by another tab; N-02 progress of a newer format or with one broken entry was wiped; N-04 non-ASCII return address gave 500 | (this PR) | 299 |
+| G1 | N-01 a reset could be undone by another tab; N-02 progress of a newer format or with one broken entry was wiped; N-04 non-ASCII return address gave 500 | #49 | 299 |
+| G2 | N-03 search and filters no longer reload the page from the server; N-07 "Again" puts the new seed in the address | (this PR) | 300 |
 
 ## Next
 

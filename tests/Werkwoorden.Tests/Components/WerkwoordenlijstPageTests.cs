@@ -57,13 +57,18 @@ public class WerkwoordenFilterTests : BunitContext
     }
 
     [Fact]
-    public void Changing_a_filter_updates_the_url()
+    public void Changing_a_filter_updates_the_url_without_navigating()
     {
         var nav = Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>();
+        var before = nav.Uri;
         var cut = Render<Werkwoordenlijst>();
 
         cut.Find("#filter-type").Change("onregelmatig");
+        cut.Find("input[type=search]").Input("liep");
 
-        Assert.EndsWith("/werkwoorden?type=onregelmatig", nav.Uri);
+        // The address bar changes; no navigation (it would reload the whole page from the server).
+        var address = Services.GetRequiredService<RecordingAddressBar>();
+        Assert.Equal(["/werkwoorden?type=onregelmatig", "/werkwoorden?type=onregelmatig&q=liep"], address.Urls);
+        Assert.Equal(before, nav.Uri);
     }
 }

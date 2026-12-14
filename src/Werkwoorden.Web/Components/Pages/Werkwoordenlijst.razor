@@ -9,6 +9,7 @@
 @inject ProgressService Progress
 @inject LanguageSettings Languages
 @inject NavigationManager Navigation
+@inject AddressBar Address
 @inject Microsoft.Extensions.Options.IOptions<ExerciseOptions> Timing
 
 <PageTitle>Werkwoordenlijst — Werkwoorden</PageTitle>
@@ -30,7 +31,7 @@
     <div class="filter-grid">
         <label>
             @L["Filter_Theme"]
-            <select id="filter-theme" value="@(_filter.Theme ?? "")" @onchange="e => Update(_filter with { Theme = Empty(e) })">
+            <select id="filter-theme" value="@(_filter.Theme ?? "")" @onchange="e => UpdateAsync(_filter with { Theme = Empty(e) })">
                 <option value="">@L["Filter_AllThemes"]</option>
                 @foreach (var theme in Content.Themes)
                 {
@@ -76,13 +77,13 @@
         </label>
         <label class="check">
             <input id="filter-separable" type="checkbox" checked="@_filter.SeparableOnly"
-                   @onchange="e => Update(_filter with { SeparableOnly = e.Value is true })" />
+                   @onchange="e => UpdateAsync(_filter with { SeparableOnly = e.Value is true })" />
             @L["Filter_SeparableOnly"]
         </label>
     </div>
     @if (!_filter.IsEmpty)
     {
-        <button type="button" class="btn-link" @onclick="() => Update(new VerbFilter())">@L["Filter_Clear"]</button>
+        <button type="button" class="btn-link" @onclick="() => UpdateAsync(new VerbFilter())">@L["Filter_Clear"]</button>
     }
 </details>
 
@@ -199,7 +200,7 @@ else
         if (delay <= 0)
         {
             Refresh();
-            SyncUrl();
+            await SyncUrlAsync();
             return;
         }
 
@@ -213,48 +214,48 @@ else
         }
 
         Refresh();
-        SyncUrl();
         StateHasChanged();
+        await SyncUrlAsync();
     }
 
-    private void OnKind(ChangeEventArgs e) => Update(_filter with
+    private Task OnKind(ChangeEventArgs e) => UpdateAsync(_filter with
     {
         Kind = VerbFilter.ParseKind(e.Value?.ToString()),
     });
 
-    private void OnAux(ChangeEventArgs e) => Update(_filter with
+    private Task OnAux(ChangeEventArgs e) => UpdateAsync(_filter with
     {
         Auxiliary = VerbFilter.ParseAuxiliary(e.Value?.ToString()),
     });
 
-    private void OnLevel(ChangeEventArgs e) => Update(_filter with
+    private Task OnLevel(ChangeEventArgs e) => UpdateAsync(_filter with
     {
         Level = VerbFilter.ParseLevel(e.Value?.ToString()),
     });
 
-    private void OnTop(ChangeEventArgs e) => Update(_filter with
+    private Task OnTop(ChangeEventArgs e) => UpdateAsync(_filter with
     {
         Top = VerbFilter.ParseTop(e.Value?.ToString()),
     });
 
-    private void Update(VerbFilter filter)
+    private async Task UpdateAsync(VerbFilter filter)
     {
         _filter = filter;
         Refresh();
-        SyncUrl();
+        await SyncUrlAsync();
     }
 
-    private void ShowAll()
+    private async Task ShowAll()
     {
         _query = string.Empty;
         _filter = new VerbFilter();
         _searchNumber++;
         Refresh();
-        SyncUrl();
+        await SyncUrlAsync();
     }
 
     /// <summary>Keeps filters and search in the address bar so the list can be shared as a link.</summary>
-    private void SyncUrl()
+    private Task SyncUrlAsync()
     {
         var query = _filter.ToQueryString();
         if (!string.IsNullOrWhiteSpace(_query))
@@ -262,7 +263,7 @@ else
             query = (query.Length == 0 ? "" : query + "&") + "q=" + Uri.EscapeDataString(_query);
         }
 
-        Navigation.NavigateTo(query.Length == 0 ? "/werkwoorden" : $"/werkwoorden?{query}", replace: true);
+        return Address.ReplaceAsync(query.Length == 0 ? "/werkwoorden" : $"/werkwoorden?{query}");
     }
 
     private static string? Empty(ChangeEventArgs e) =>

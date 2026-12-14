@@ -26,6 +26,20 @@ internal sealed class InMemoryProgressStore : IProgressStore
     }
 }
 
+/// <summary>Remembers the addresses a page wrote, instead of calling the browser.</summary>
+internal sealed class RecordingAddressBar() : AddressBar(null!, Microsoft.Extensions.Logging.Abstractions.NullLogger<AddressBar>.Instance)
+{
+    public List<string> Urls { get; } = [];
+
+    public string? Last => Urls.LastOrDefault();
+
+    public override Task ReplaceAsync(string url)
+    {
+        Urls.Add(url);
+        return Task.CompletedTask;
+    }
+}
+
 internal sealed class InMemoryReportStore : IContentReportStore
 {
     public List<ContentReport> Reports { get; } = [];
@@ -90,6 +104,10 @@ internal static class TestServices
         context.Services.AddSingleton(Store);
         context.Services.AddScoped<LanguageSettings>();
         context.Services.AddScoped<BrowserStorage>();
+        // An instance, so the container does not dispose it (it only implements IAsyncDisposable).
+        var address = new RecordingAddressBar();
+        context.Services.AddSingleton(address);
+        context.Services.AddSingleton<AddressBar>(address);
         context.Services.AddSingleton(TimeProvider.System);
         context.Services.AddSingleton<IProgressStore>(progress);
         context.Services.AddScoped<ProgressService>();
