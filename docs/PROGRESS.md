@@ -2,6 +2,15 @@
 
 MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
 
+> **Status (2026-12-14):** all steps are built and tested locally as a chain of branches
+> (each branch = previous one + one story). The GitHub repository was still empty, so no pull
+> request could be opened yet: a PR needs a `main` branch to target, and pushing directly to `main`
+> is not allowed. As soon as `main` exists, the branches are pushed and merged one PR at a time
+> in the order below.
+
+Local checks for every step: `dotnet build` (warnings as errors) and `dotnet test` — the same steps as CI.
+Final state: 211 tests, all green.
+
 | Step | Status | Branch |
 |------|--------|----|
 | Scaffold: solution, projects, tests, CI | done | chore/scaffold |
@@ -28,8 +37,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-21 Works on a phone | done | feature/us-21-phone |
 | US-22 About and footer | done | feature/us-22-about |
 | US-23 Report a mistake | done | feature/us-23-report |
-| US-24 Content validation in the build | next | |
+| US-24 Content validation in the build | done | feature/us-24-content-validation |
 
 ## Next
 
-US-24: ContentValidator — build fails on missing forms/translations/icons, answers that do not match FormBuilder, themes under 8 verbs, missing or outdated theory translations; messages name the file and id.
+MVP (US-01 … US-24) is built. Next: open the pull requests on GitHub as soon as `main` exists (see the note at the top), then v2 starting with US-25 (accounts).

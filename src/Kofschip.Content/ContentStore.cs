@@ -75,6 +75,9 @@ public sealed class ContentStore
     /// <summary>Texts for Invullen (texts/*.json).</summary>
     public IReadOnlyList<InvullenText> Texts { get; init; } = [];
 
+    /// <summary>File of each sentence and text, for error messages.</summary>
+    public IReadOnlyDictionary<string, string> SourceFiles { get; init; } = new Dictionary<string, string>();
+
     /// <summary>"Why?" explanations per mistake type.</summary>
     public FeedbackTexts Feedback { get; init; } = new(new Dictionary<string, IReadOnlyDictionary<string, string>>());
 

@@ -45,12 +45,23 @@ internal static class ContentLoader
 
         var (uitleg, uitlegTranslations) = LoadUitleg(Path.Combine(dataDirectory, "uitleg"));
 
+        var sources = new Dictionary<string, string>(StringComparer.Ordinal);
         var sentences = LoadFolder<SentenceDto>(dataDirectory, "sentences")
-            .Select(x => x.Item.ToSentence(x.File))
+            .Select(x =>
+            {
+                var sentence = x.Item.ToSentence(x.File);
+                sources.TryAdd(sentence.Id, x.File);
+                return sentence;
+            })
             .ToList();
 
         var texts = LoadFolder<TextDto>(dataDirectory, "texts")
-            .Select(x => x.Item.ToText(x.File))
+            .Select(x =>
+            {
+                var text = x.Item.ToText(x.File);
+                sources.TryAdd(text.Id, x.File);
+                return text;
+            })
             .ToList();
 
         var feedback = File.Exists(Path.Combine(dataDirectory, "feedback.json"))
@@ -61,6 +72,7 @@ internal static class ContentLoader
         {
             Sentences = sentences,
             Texts = texts,
+            SourceFiles = sources,
             Feedback = new FeedbackTexts(feedback.ToDictionary(
                 kv => kv.Key,
                 kv => (IReadOnlyDictionary<string, string>)kv.Value,
