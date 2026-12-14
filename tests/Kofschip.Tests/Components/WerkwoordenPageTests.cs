@@ -37,3 +37,35 @@ public class WerkwoordenPageTests : BunitContext
         Assert.True(cut.FindAll("tbody tr").Count > 100);
     }
 }
+
+public class WerkwoordenFilterTests : BunitContext
+{
+    public WerkwoordenFilterTests()
+    {
+        Services.AddSingleton(ContentStore.Load());
+        Services.AddScoped<LanguageSettings>();
+    }
+
+    [Fact]
+    public void Filters_are_read_from_the_url_and_learn_links_keep_them()
+    {
+        var nav = Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>();
+        nav.NavigateTo("/werkwoorden?thema=beweging&hulp=zijn");
+
+        var cut = Render<Werkwoorden>();
+
+        Assert.All(cut.FindAll("tbody tr th a"), a => Assert.NotEqual("bewegen", a.TextContent));
+        Assert.Contains(cut.FindAll(".learn-bar a"), a => a.GetAttribute("href") == "/kaarten?thema=beweging&hulp=zijn");
+    }
+
+    [Fact]
+    public void Changing_a_filter_updates_the_url()
+    {
+        var nav = Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>();
+        var cut = Render<Werkwoorden>();
+
+        cut.Find("#filter-type").Change("onregelmatig");
+
+        Assert.EndsWith("/werkwoorden?type=onregelmatig", nav.Uri);
+    }
+}
