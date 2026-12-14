@@ -26,10 +26,10 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-19 Interface language | done | feature/us-19-interface-language |
 | US-20 Translation language | done | feature/us-20-translation-language |
 | US-21 Works on a phone | done | feature/us-21-phone |
-| US-22 About and footer | next | |
-| US-23 Report a mistake | todo | |
+| US-22 About and footer | done | feature/us-22-about |
+| US-23 Report a mistake | next | |
 | US-24 Content validation in the build | todo | |
 
 ## Next
 
-US-22: /over page (description, author, made with Claude, LinkedIn, what is stored, icon authors, update date) and footer on every page.
+US-23: "Report a mistake" on every task — optional comment, saved with the task id in SQLite (EF Core, migrations at startup), then "Thank you".

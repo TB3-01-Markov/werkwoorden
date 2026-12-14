@@ -373,3 +373,6 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
     .stats { grid-template-columns: 1fr; }
     .lang-menu { position: fixed; inset-inline: 12px; top: 56px; min-width: 0; }
 }
+.about { border-radius: var(--radius-lg); }
+.about .lead { font-size: 1.1rem; }
+.about li { margin-block: 6px; }

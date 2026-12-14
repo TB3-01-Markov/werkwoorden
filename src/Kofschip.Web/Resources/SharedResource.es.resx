@@ -4,6 +4,17 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="About_Author" xml:space="preserve"><value>Hecho por {0}.</value></data>
+  <data name="About_Desc" xml:space="preserve"><value>Un entrenador de los tiempos pasados del neerlandés, los verbos irregulares y hebben o zijn, en el portátil y en el móvil.</value></data>
+  <data name="About_Icons" xml:space="preserve"><value>Iconos de los verbos: {0}, licencia {1}.</value></data>
+  <data name="About_MadeWith" xml:space="preserve"><value>Desarrollado con la ayuda de Claude.</value></data>
+  <data name="About_Sister" xml:space="preserve"><value>Proyecto hermano: {0}: practica de y het.</value></data>
+  <data name="About_Stored" xml:space="preserve"><value>Qué se guarda</value></data>
+  <data name="About_Stored_Browser" xml:space="preserve"><value>En tu navegador (localStorage): puntos, verbos dominados, la lista de errores, la última serie elegida y el ajuste de avance automático. Nada de esto se envía al servidor.</value></data>
+  <data name="About_Stored_Cookies" xml:space="preserve"><value>Cookies: solo el idioma de la interfaz y el de las traducciones.</value></data>
+  <data name="About_Stored_Server" xml:space="preserve"><value>En el servidor: solo los avisos de error que envíes (el id de la tarea, tu comentario y la hora). Sin cuenta, sin nombre, sin e-mail.</value></data>
+  <data name="About_Updated" xml:space="preserve"><value>Última actualización: {0}</value></data>
   <data name="Again" xml:space="preserve"><value>Otra vez</value></data>
   <data name="All" xml:space="preserve"><value>Todos</value></data>
   <data name="AllTextsDone" xml:space="preserve"><value>Todos los textos hechos · +{0} puntos</value></data>

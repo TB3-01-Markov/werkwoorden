@@ -35,6 +35,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 builder.Services.AddSingleton(_ => ContentStore.Load());
 builder.Services.AddScoped<LanguageSettings>();
 builder.Services.AddScoped<BrowserStorage>();
+builder.Services.Configure<SiteInfo>(builder.Configuration.GetSection("Site"));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IProgressStore, BrowserProgressStore>();
 builder.Services.AddScoped<ProgressService>();
