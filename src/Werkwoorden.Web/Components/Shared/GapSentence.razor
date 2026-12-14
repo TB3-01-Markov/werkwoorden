@@ -1,0 +1,31 @@
+@using Werkwoorden.Domain.Exercises
+@* A one-gap sentence: an empty gap before the answer, the correct form in green after it. *@
+
+<div class="question card" lang="nl">
+    <p class="sentence">
+        @foreach (var segment in Question.Sentence.Segments)
+        {
+            if (!segment.IsField)
+            {
+                @segment.Text
+            }
+            else if (Answered)
+            {
+                <span class="gap filled-ok">@Question.Correct</span>
+            }
+            else
+            {
+                <span class="gap" aria-label="@L["Gap"]">&nbsp;</span>
+            }
+        }
+    </p>
+    <p class="hint">@KiezenGenerator.Hint(Question)</p>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public KiezenQuestion Question { get; set; } = default!;
+
+    [Parameter]
+    public bool Answered { get; set; }
+}

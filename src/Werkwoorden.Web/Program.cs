@@ -45,6 +45,7 @@ builder.Services.AddSingleton(sp =>
 });
 builder.Services.AddScoped<LanguageSettings>();
 builder.Services.AddScoped<BrowserStorage>();
+builder.Services.Configure<ExerciseOptions>(builder.Configuration.GetSection("Exercises"));
 builder.Services.Configure<SiteInfo>(builder.Configuration.GetSection("Site"));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IProgressStore, BrowserProgressStore>();
