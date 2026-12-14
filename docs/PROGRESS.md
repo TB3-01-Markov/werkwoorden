@@ -20,8 +20,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-13 Kiezen answer | done | feature/us-13-kiezen-answer |
 | US-14 Series result | done | feature/us-14-series-result |
 | US-15 Invullen input | done | feature/us-15-invullen-input |
-| US-16 Invullen check | next | |
-| US-17 Guest progress | todo | |
+| US-16 Invullen check | done | feature/us-16-invullen-check |
+| US-17 Guest progress | next | |
 | US-18 Mastered verbs | todo | |
 | US-19 Interface language | todo | |
 | US-20 Translation language | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-16: Invullen check — green ✓ / red struck-through with the correct form; case and extra spaces ignored; missing trema accepted with a note; any listed answer accepted; +2 per field, +3 for a perfect text; Next button.
+US-17: guest progress — survives reloads (already stored since US-10), points in the header, hint that progress is kept only in this browser, "Reset progress" with confirmation.

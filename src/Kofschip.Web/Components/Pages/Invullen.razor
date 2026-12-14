@@ -2,10 +2,13 @@
 @rendermode InteractiveServer
 @using Kofschip.Content
 @using Kofschip.Domain.Exercises
+@using Kofschip.Domain.Progress
+@using Kofschip.Web.Progress
 @using Kofschip.Web.Services
 @inject ContentStore Content
 @inject BrowserStorage Storage
 @inject NavigationManager Navigation
+@inject ProgressService Progress
 
 <PageTitle>Invullen — ’t Kofschip</PageTitle>
 
@@ -38,13 +41,39 @@ else
             {
                 var field = segment.Field!.Value;
                 var gap = text.GapOf(field);
-                <GapInput Id="@($"field-{field}")" Value="@_values[field]" ValueChanged="v => _values[field] = v"
-                          Placeholder="@(_hinted[field] ? text.AnswersOf(field)[0][..1] + "…" : null)"
-                          Label="@($"{gap.VerbId}, field {field - gap.FirstField + 1} of {gap.FieldCount}")" />
+                if (_result is null)
+                {
+                    <GapInput Id="@($"field-{field}")" Value="@_values[field]" ValueChanged="v => _values[field] = v"
+                              Placeholder="@(_hinted[field] ? text.AnswersOf(field)[0][..1] + "…" : null)"
+                              Label="@($"{gap.VerbId}, field {field - gap.FirstField + 1} of {gap.FieldCount}")" />
+                }
+                else
+                {
+                    var r = _result.Fields[field];
+                    switch (r.Verdict)
+                    {
+                        case FieldVerdict.Correct:
+                            <span id="@($"field-{field}")" class="answer ok-answer">@r.Input ✓</span>
+                            break;
+                        case FieldVerdict.CorrectWithNote:
+                            <span id="@($"field-{field}")" class="answer note-answer" title="Counted: written without the trema">@r.Expected*</span>
+                            break;
+                        default:
+                            <span id="@($"field-{field}")" class="answer-pair">
+                                @if (!string.IsNullOrEmpty(r.Input))
+                                {
+                                    <s class="answer bad-answer"><span class="visually-hidden">wrong: </span>@r.Input</s>
+                                }
+                                <span class="answer ok-answer"><span class="visually-hidden">correct: </span>@r.Expected</span>
+                            </span>
+                            break;
+                    }
+                }
+
                 if (field == gap.LastField)
                 {
                     <span class="infinitive">(@gap.VerbId)</span>
-                    @if (!gap.Fields.All(f => _hinted[f]))
+                    @if (_result is null && !gap.Fields.All(f => _hinted[f]))
                     {
                         <button type="button" class="hint-btn" tabindex="-1" aria-label="@($"Hint for {gap.VerbId}: first letter, half points")"
                                 @onclick="() => Hint(gap)">?</button>
@@ -58,7 +87,40 @@ else
         }
     </article>
 
-    <p class="muted small">“?” shows the first letter; that field then gives half the points.</p>
+    @if (_result is null)
+    {
+        <p class="muted small">“?” shows the first letter; that field then gives half the points.</p>
+        <button type="button" id="check" class="btn btn-primary" @onclick="Check">Check</button>
+    }
+    else
+    {
+        <div class="card result-line" role="status">
+            <span><strong>@_result.CorrectCount of @_result.Fields.Count correct</strong>@(_result.Perfect ? " · no mistakes!" : "")</span>
+            <span class="ok"><strong>+@_earned points</strong></span>
+        </div>
+        <ul class="legend">
+            <li><span class="swatch ok-swatch"></span>correct — +2 per field</li>
+            <li><span class="swatch bad-swatch"></span>struck through — mistake, the correct form next to it</li>
+            @if (_result.Fields.Any(f => f.Verdict == FieldVerdict.CorrectWithNote))
+            {
+                <li><span class="swatch note-swatch"></span>* counted: written without the trema</li>
+            }
+        </ul>
+        @if (_textIndex + 1 < _texts.Count)
+        {
+            <button type="button" id="next-text" class="btn btn-primary" @onclick="() => StartText(_textIndex + 1)">Next text</button>
+        }
+        else
+        {
+            <section class="card summary">
+                <h2>All texts done · +@_sessionPoints points</h2>
+                <div class="summary-actions">
+                    <button type="button" id="again" class="btn btn-primary" @onclick="() => Load(_request with { Seed = Random.Shared.Next(1, 1_000_000) })">Again</button>
+                    <a class="btn" href="/oefenen?mode=invullen">Other theme</a>
+                </div>
+            </section>
+        }
+    }
 }
 
 @code {
@@ -68,6 +130,9 @@ else
     private int _setSize;
     private string[] _values = [];
     private bool[] _hinted = [];
+    private TextResult? _result;
+    private int _earned;
+    private int _sessionPoints;
 
     protected override void OnInitialized()
     {
@@ -93,6 +158,7 @@ else
         var set = VerbSetPicker.Pick(Content.Verbs, _request);
         _setSize = set.Verbs.Count;
         _texts = InvullenPicker.Pick(Content.Texts, _request, set.Verbs, new Random(_request.Seed!.Value));
+        _sessionPoints = 0;
         StartText(0);
     }
 
@@ -102,6 +168,19 @@ else
         var count = _texts is { Count: > 0 } ? _texts[index].FieldCount : 0;
         _values = new string[count];
         _hinted = new bool[count];
+        _result = null;
+        _earned = 0;
+    }
+
+    private async Task Check()
+    {
+        var text = _texts![_textIndex];
+        _result = AnswerChecker.CheckText(text, _values, _hinted);
+        _earned = await Progress.RecordAnswersAsync(
+            Modes.Invullen,
+            _result.Fields.Select(f => (text.GapOf(f.Field).VerbId, $"{text.Id}#{f.Field}", f.IsCorrect, f.Points)),
+            _result.Perfect ? Kofschip.Domain.Scoring.ScoreRules.InvullenPerfectText : 0);
+        _sessionPoints += _earned;
     }
 
     /// <summary>Accepted answers of a field in the current text (used by tests).</summary>

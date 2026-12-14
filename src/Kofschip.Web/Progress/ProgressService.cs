@@ -64,6 +64,37 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         return (points, bonus);
     }
 
+    /// <summary>
+    /// Several answers at once (Invullen): each field counts for the streak, wrong fields go on the
+    /// mistake list, and <paramref name="extraPoints"/> (the perfect-text bonus) is added. Saved once.
+    /// Returns the points earned including streak bonuses.
+    /// </summary>
+    public async Task<int> RecordAnswersAsync(string mode, IEnumerable<(string VerbId, string ItemId, bool Correct, int Points)> answers, int extraPoints)
+    {
+        ArgumentNullException.ThrowIfNull(answers);
+        await EnsureLoadedAsync();
+        var now = clock.GetUtcNow();
+        var snapshot = _snapshot!;
+        var total = extraPoints;
+        foreach (var (verbId, itemId, correct, basePoints) in answers)
+        {
+            var (points, streak, _) = ScoreRules.Answer(snapshot.AnswerStreak, correct, basePoints);
+            total += points;
+            snapshot.AnswerStreak = streak;
+            if (!correct)
+            {
+                snapshot.AddMistake(verbId, mode, itemId, now);
+            }
+
+            var stat = snapshot.Verbs.TryGetValue(verbId, out var existing) ? existing : snapshot.Verbs[verbId] = new VerbStat();
+            stat.LastSeen = now;
+        }
+
+        snapshot.Points += total;
+        await SaveAsync(now);
+        return total;
+    }
+
     private async Task SaveAsync(DateTimeOffset now)
     {
         _snapshot!.UpdatedAt = now;
