@@ -8,8 +8,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-01 Verb table | done | feature/us-01-verb-table |
 | US-02 Search by any form | done | feature/us-02-search |
 | US-03 Reference filters | done | feature/us-03-filters |
-| US-04 Verb page | next | |
-| US-05 Theory | todo | |
+| US-04 Verb page | done | feature/us-04-verb-page |
+| US-05 Theory | next | |
 | US-06 Choose a theme | todo | |
 | US-07 Random set | todo | |
 | US-08 Flip a card | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-04: verb page /werkwoorden/{infinitive} with icon, forms, translation, example and themes; 404 with search.
+US-05: theory pages /uitleg and /uitleg/{section} from Markdown in simple Dutch, with reviewed translations and a Translate button.

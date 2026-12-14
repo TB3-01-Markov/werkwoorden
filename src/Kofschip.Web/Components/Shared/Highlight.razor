@@ -1,0 +1,34 @@
+@* Renders text and marks whole words that are in Words (case-insensitive), e.g. the verb form in an example. *@
+
+@foreach (var (token, hit) in Split())
+{
+    if (hit)
+    {
+        <mark>@token</mark>
+    }
+    else
+    {
+        @token
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public string Text { get; set; } = string.Empty;
+
+    [Parameter]
+    public IReadOnlyList<string> Words { get; set; } = [];
+
+    private IEnumerable<(string Token, bool Hit)> Split()
+    {
+        var words = new HashSet<string>(Words, StringComparer.OrdinalIgnoreCase);
+        var parts = System.Text.RegularExpressions.Regex.Split(Text, @"(\p{L}+)");
+        foreach (var part in parts)
+        {
+            if (part.Length > 0)
+            {
+                yield return (part, words.Contains(part));
+            }
+        }
+    }
+}

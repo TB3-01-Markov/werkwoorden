@@ -1,7 +1,19 @@
-﻿@page "/not-found"
+@page "/not-found"
 @layout MainLayout
 
 <PageTitle>404 — ’t Kofschip</PageTitle>
 
-<h1>404</h1>
-<p>This page does not exist.</p>
+<div class="page-intro">
+    <h1>404</h1>
+    <p>This page does not exist. Looking for a verb?</p>
+</div>
+
+<form class="card not-found-search" method="get" action="/werkwoorden" role="search">
+    <label for="nf-search">Search a verb by any form</label>
+    <div class="row">
+        <input id="nf-search" name="q" type="search" placeholder="liep, gelopen, to walk …"
+               autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    <a href="/werkwoorden">All verbs</a>
+</form>
