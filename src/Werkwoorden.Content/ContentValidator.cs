@@ -43,7 +43,7 @@ public static partial class ContentValidator
     private static void ValidateVerbs(ContentStore content, string? iconDirectory, List<string> errors)
     {
         const string file = "verbs.json";
-        foreach (var duplicate in content.Verbs.GroupBy(v => v.Id).Where(g => g.Count() > 1))
+        foreach (var duplicate in content.Verbs.GroupBy(v => v.Id, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1))
         {
             errors.Add($"{file}: '{duplicate.Key}': id is used {duplicate.Count()} times.");
         }
@@ -102,7 +102,7 @@ public static partial class ContentValidator
     private static void ValidateThemes(ContentStore content, List<string> errors)
     {
         const string file = "themes.json";
-        foreach (var duplicate in content.Themes.GroupBy(t => t.Id).Where(g => g.Count() > 1))
+        foreach (var duplicate in content.Themes.GroupBy(t => t.Id, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1))
         {
             errors.Add($"{file}: '{duplicate.Key}': id is used {duplicate.Count()} times.");
         }
@@ -124,7 +124,7 @@ public static partial class ContentValidator
 
     private static void ValidateSentences(ContentStore content, List<string> errors)
     {
-        foreach (var duplicate in content.Sentences.GroupBy(s => s.Id).Where(g => g.Count() > 1))
+        foreach (var duplicate in content.Sentences.GroupBy(s => s.Id, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1))
         {
             errors.Add($"sentences: '{duplicate.Key}': id is used {duplicate.Count()} times.");
         }
@@ -145,7 +145,7 @@ public static partial class ContentValidator
 
     private static void ValidateTexts(ContentStore content, List<string> errors)
     {
-        foreach (var duplicate in content.Texts.GroupBy(t => t.Id).Where(g => g.Count() > 1))
+        foreach (var duplicate in content.Texts.GroupBy(t => t.Id, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1))
         {
             errors.Add($"texts: '{duplicate.Key}': id is used {duplicate.Count()} times.");
         }
@@ -231,7 +231,14 @@ public static partial class ContentValidator
                 {
                     errors.Add($"{file}: '{section.Slug}': anchors differ from the Dutch text, so \"Why?\" links would break.");
                 }
+
+                if (translation is not null)
+                {
+                    ValidateMarkdownSafety(file, section.Slug, translation.Markdown, errors);
+                }
             }
+
+            ValidateMarkdownSafety($"uitleg/nl/{section.Slug}.md", section.Slug, section.Markdown, errors);
         }
 
         foreach (var orphan in content.UitlegTranslations.Where(t => content.FindUitleg(t.Slug) is null))
@@ -258,6 +265,39 @@ public static partial class ContentValidator
         }
     }
 
+    /// <summary>
+    /// Links allowed in content: this site (<c>/…</c>, <c>#…</c>) or <c>https://</c>.
+    /// The theory page's renderer applies the same rule.
+    /// </summary>
+    public static bool IsSafeLink(string? url) =>
+        url is not null
+        && (url.StartsWith('#')
+            || (url.StartsWith('/') && !url.StartsWith("//", StringComparison.Ordinal) && !url.StartsWith("/\\", StringComparison.Ordinal))
+            || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        && !url.Any(char.IsControl);
+
+    /// <summary>
+    /// Theory Markdown becomes HTML on the site: only {#id} attribute blocks and safe links are allowed
+    /// (no onclick=…, no javascript: links), so a careless translation cannot add scripts.
+    /// </summary>
+    private static void ValidateMarkdownSafety(string file, string slug, string markdown, List<string> errors)
+    {
+        foreach (var block in AttributeBlockRegex().Matches(markdown).Select(m => m.Value).Where(b => !AnchorRegex().IsMatch(b) || b.Length != AnchorRegex().Match(b).Length))
+        {
+            errors.Add($"{file}: '{slug}': attribute block {block} is not allowed; only {{#anchor}}.");
+        }
+
+        foreach (var url in LinkRegex().Matches(markdown).Select(m => m.Groups[1].Value).Where(u => !IsSafeLink(u)))
+        {
+            errors.Add($"{file}: '{slug}': link '{url}' is not allowed; use /…, #… or https://….");
+        }
+
+        foreach (Match autolink in AutolinkRegex().Matches(markdown))
+        {
+            errors.Add($"{file}: '{slug}': automatic link {autolink.Value} is not allowed; write [text](https://…).");
+        }
+    }
+
     private static IReadOnlyList<string> Anchors(string markdown) =>
         AnchorRegex().Matches(markdown).Select(m => m.Value).ToList();
 
@@ -266,4 +306,13 @@ public static partial class ContentValidator
 
     [GeneratedRegex(@"\{#[\w-]+\}")]
     private static partial Regex AnchorRegex();
+
+    [GeneratedRegex(@"\{[^}\n]*\}")]
+    private static partial Regex AttributeBlockRegex();
+
+    [GeneratedRegex(@"\]\(\s*<?([^)\s>]*)")]
+    private static partial Regex LinkRegex();
+
+    [GeneratedRegex(@"<[A-Za-z][A-Za-z0-9+.-]*:[^>\s]*>")]
+    private static partial Regex AutolinkRegex();
 }

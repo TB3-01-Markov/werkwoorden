@@ -154,10 +154,11 @@ internal static class ContentLoader
             throw new ContentException($"{fileName}: file not found.");
         }
 
+        T? result;
         try
         {
             using var stream = File.OpenRead(path);
-            return JsonSerializer.Deserialize<T>(stream, Json) ?? throw new ContentException($"{fileName}: file is empty.");
+            result = JsonSerializer.Deserialize<T>(stream, Json);
         }
         catch (JsonException ex)
         {
@@ -165,13 +166,18 @@ internal static class ContentLoader
         }
         catch (ContentException ex)
         {
+            // Thrown while converting a record (e.g. a bad enum value): add the file name once.
             throw new ContentException($"{fileName}: {ex.Message}", ex);
         }
+
+        return result ?? throw new ContentException($"{fileName}: file is empty.");
     }
 
     internal static T ParseEnum<T>(string? value, string id, string field)
         where T : struct, Enum =>
-        Enum.TryParse<T>(value, ignoreCase: true, out var result)
+        // Names only: Enum.TryParse also accepts numbers ("7") and lists ("a, b") that are no member.
+        !string.IsNullOrEmpty(value) && char.IsLetter(value[0]) && value.All(char.IsLetterOrDigit)
+            && Enum.TryParse<T>(value, ignoreCase: true, out var result) && Enum.IsDefined(result)
             ? result
             : throw new ContentException($"'{id}': invalid {field} '{value}'.");
 }

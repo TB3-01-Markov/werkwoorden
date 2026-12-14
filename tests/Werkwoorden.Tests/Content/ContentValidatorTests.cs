@@ -113,6 +113,71 @@ public class ContentValidatorTests
         Assert.Contains(ContentValidator.Validate(store), e => e.StartsWith("uitleg/uk/tijden.md: 'tijden': translation is missing", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void Duplicate_ids_are_reported_also_with_other_case()
+    {
+        var lopen = Real.FindVerb("lopen")!;
+        var store = With(d => d with { Verbs = [.. d.Verbs, lopen with { Id = "Lopen" }] });
+
+        var errors = ContentValidator.Validate(store);
+
+        Assert.Contains("verbs.json: 'lopen': id is used 2 times.", errors);
+        Assert.Same(lopen, store.FindVerb("LOPEN"));
+    }
+
+    [Theory]
+    [InlineData("## Kop {onclick=alert(1)}", "attribute block {onclick=alert(1)} is not allowed")]
+    [InlineData("## Kop {#ok .rood}", "attribute block {#ok .rood} is not allowed")]
+    [InlineData("[klik](javascript:alert(1))", "link 'javascript:alert(1' is not allowed")]
+    [InlineData("[klik](//evil.example)", "link '//evil.example' is not allowed")]
+    [InlineData("<javascript:alert(1)>", "automatic link <javascript:alert(1)> is not allowed")]
+    public void Unsafe_markdown_is_reported(string markdown, string message)
+    {
+        var store = Rebuild(uitleg: Real.Uitleg.Select(s => s.Slug == "kofschip" ? s with { Markdown = s.Markdown + "\n\n" + markdown } : s).ToList());
+
+        var errors = ContentValidator.Validate(store);
+
+        Assert.Contains(errors, e => e.StartsWith("uitleg/nl/kofschip.md: 'kofschip': ", StringComparison.Ordinal) && e.Contains(message, StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("/uitleg/tijden#perfectum")]
+    [InlineData("#zijn")]
+    [InlineData("https://nl.wikipedia.org/wiki/Werkwoord")]
+    public void Safe_links_are_allowed(string url) => Assert.True(ContentValidator.IsSafeLink(url));
+
+    [Theory]
+    [InlineData("perfectum", true)]
+    [InlineData("Perfectum", true)]
+    [InlineData("2", false)]
+    [InlineData("-1", false)]
+    [InlineData("perfectum, imperfectum", false)]
+    [InlineData("", false)]
+    public void Enum_values_in_content_must_be_names(string value, bool valid)
+    {
+        if (valid)
+        {
+            Assert.Equal(Tense.Perfectum, ContentLoader.ParseEnum<Tense>(value, "x", "tense"));
+        }
+        else
+        {
+            var ex = Assert.Throws<ContentException>(() => ContentLoader.ParseEnum<Tense>(value, "x", "tense"));
+            Assert.Equal($"'x': invalid tense '{value}'.", ex.Message);
+        }
+    }
+
+    [Fact]
+    public void An_empty_file_is_named_once()
+    {
+        var directory = Directory.CreateTempSubdirectory("werkwoorden-test-").FullName;
+        File.WriteAllText(Path.Combine(directory, "verbs.json"), "null");
+
+        var ex = Assert.Throws<ContentException>(() => ContentLoader.ReadJson<List<object>>(directory, "verbs.json"));
+
+        Assert.Equal("verbs.json: file is empty.", ex.Message);
+        Directory.Delete(directory, recursive: true);
+    }
+
     private static ContentStore Rebuild(
         IReadOnlyList<Sentence>? sentences = null,
         IReadOnlyDictionary<string, string>? sources = null,
