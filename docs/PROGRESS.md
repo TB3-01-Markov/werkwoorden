@@ -34,6 +34,18 @@ Final state: 211 tests, all green in CI.
 | US-23 Report a mistake | done | #24 |
 | US-24 Content validation in the build | done | #25 |
 
+## Refactoring after the MVP
+
+| Step | What | PR |
+|------|------|----|
+| R1 | Fix: progress loaded twice could lose an answer; auto-next after leaving Kiezen | #29 |
+| R2 | One code path for recorded answers | #30 |
+| R3 | `ExercisePage` base: shared set loading for Kaarten, Kiezen, Invullen | #31 |
+| R4 | Kiezen split into GapSentence, AnswerFeedback, TimerBar, KiezenSummary; delay from settings | #32 |
+| R5 | `IExerciseGenerator` per mode, `Shuffled()`, filter parse helpers | #33 |
+| R6 | `ContentData` record, DTOs in their own files | #34 |
+| R7 | Service registration per area, footer from settings, explicit auxiliary in "Why?", `tools/i18n` | #35 |
+
 ## Next
 
 v2, starting with US-25 (accounts). Before that: deploy to velixir (check WebSockets, a persistent volume for SQLite, .NET 10 support).

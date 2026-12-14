@@ -79,3 +79,32 @@ public class DistractorBuilderTests
         Assert.Equal("liep", sentence.Answers[0][0]);
     }
 }
+
+public class CorrectAuxiliaryTests
+{
+    private static readonly ContentStore Store = ContentStore.Load();
+
+    private static KiezenQuestion Question(string sentenceId)
+    {
+        var sentence = Store.Sentences.Single(s => s.Id == sentenceId);
+        var verb = Store.FindVerb(sentence.VerbId)!;
+        return new KiezenQuestion(sentence, verb, DistractorBuilder.Options(verb, sentence.Tense, sentence.Subject, sentence.Answers[0].ToList(), new Random(1)));
+    }
+
+    [Fact]
+    public void Auxiliary_comes_from_the_sentence_not_from_spelling()
+    {
+        var rijden = Store.Sentences.First(s => s.VerbId == "rijden" && s.Answers[0][0] == "is");
+        var question = Question(rijden.Id);
+
+        Assert.Equal(Werkwoorden.Domain.Verbs.Auxiliary.Zijn, question.CorrectAuxiliary);
+        var text = Store.Feedback.Explain(ErrorType.OtherAuxiliary, "nl", question.Verb, "heeft", question.Correct, question.CorrectAuxiliary);
+        Assert.Contains("met zijn", text);
+    }
+
+    [Fact]
+    public void Imperfectum_has_no_auxiliary()
+    {
+        Assert.Null(Question(Store.Sentences.First(s => s.Tense == Tense.Imperfectum).Id).CorrectAuxiliary);
+    }
+}

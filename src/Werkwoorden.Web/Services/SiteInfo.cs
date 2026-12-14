@@ -7,6 +7,9 @@ public sealed class SiteInfo
 {
     public string Author { get; set; } = "Kostiantyn Markov";
 
+    /// <summary>Year in the footer's copyright line.</summary>
+    public int FirstYear { get; set; } = 2026;
+
     /// <summary>Empty = no LinkedIn link is shown.</summary>
     public string LinkedInUrl { get; set; } = string.Empty;
 

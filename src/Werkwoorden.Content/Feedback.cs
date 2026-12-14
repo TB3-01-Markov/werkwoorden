@@ -24,7 +24,8 @@ public sealed class FeedbackTexts(IReadOnlyDictionary<string, IReadOnlyDictionar
     };
 
     /// <summary>The explanation in <paramref name="language"/>, or null if that language has none.</summary>
-    public string? Explain(ErrorType error, string language, Verb verb, string wrong, string correct)
+    /// <param name="auxiliary">The auxiliary of the correct answer, when the task is about perfectum or plusquamperfectum.</param>
+    public string? Explain(ErrorType error, string language, Verb verb, string wrong, string correct, Auxiliary? auxiliary = null)
     {
         ArgumentNullException.ThrowIfNull(verb);
         if (!Templates.TryGetValue(Key(error), out var byLanguage) || !byLanguage.TryGetValue(language, out var template))
@@ -38,12 +39,9 @@ public sealed class FeedbackTexts(IReadOnlyDictionary<string, IReadOnlyDictionar
             .Replace("{participle}", verb.Participle, StringComparison.Ordinal)
             .Replace("{wrong}", wrong, StringComparison.Ordinal)
             .Replace("{correct}", correct, StringComparison.Ordinal)
-            .Replace("{auxiliary}", AuxiliaryOf(verb, correct), StringComparison.Ordinal)
+            .Replace("{auxiliary}", AuxiliaryName(auxiliary ?? verb.Auxiliaries[0]), StringComparison.Ordinal)
             .Replace("{suffix}", KofschipRule.PastSuffix(verb), StringComparison.Ordinal);
     }
 
-    private static string AuxiliaryOf(Verb verb, string correct) =>
-        correct is "ben" or "bent" or "is" or "zijn" or "was" or "waren" ? "zijn"
-        : correct is "heb" or "hebt" or "heeft" or "hebben" or "had" or "hadden" ? "hebben"
-        : verb.UsesZijn && !verb.UsesHebben ? "zijn" : "hebben";
+    private static string AuxiliaryName(Auxiliary auxiliary) => auxiliary == Auxiliary.Zijn ? "zijn" : "hebben";
 }

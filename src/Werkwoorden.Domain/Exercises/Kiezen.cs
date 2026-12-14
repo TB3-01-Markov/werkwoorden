@@ -9,6 +9,31 @@ namespace Werkwoorden.Domain.Exercises;
 public sealed record KiezenQuestion(Sentence Sentence, Verb Verb, IReadOnlyList<AnswerOption> Options)
 {
     public string Correct => Options.First(o => o.IsCorrect).Text;
+
+    /// <summary>
+    /// The auxiliary the correct answer uses: found from the sentence's tense and subject,
+    /// so "Why?" can name hebben or zijn without guessing from spelling. Null in imperfectum.
+    /// </summary>
+    public Auxiliary? CorrectAuxiliary
+    {
+        get
+        {
+            if (Sentence.Tense == Tense.Imperfectum)
+            {
+                return null;
+            }
+
+            foreach (var auxiliary in Verb.Auxiliaries)
+            {
+                if (FormBuilder.AuxiliaryForm(auxiliary, Sentence.Tense, Sentence.Subject).Accepts(Correct))
+                {
+                    return auxiliary;
+                }
+            }
+
+            return Verb.Auxiliaries.Count == 1 ? Verb.Auxiliaries[0] : null;
+        }
+    }
 }
 
 /// <summary>Builds a Kiezen series from the verbs of a set: written sentences first, the verbs' examples as backup.</summary>

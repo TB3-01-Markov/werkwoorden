@@ -1,4 +1,6 @@
 ﻿@inherits LayoutComponentBase
+@using Werkwoorden.Web.Services
+@inject Microsoft.Extensions.Options.IOptions<SiteInfo> Site
 
 <header class="site-header">
     <a class="brand" href="/">Werkwoorden</a>
@@ -19,7 +21,7 @@
 </main>
 
 <footer class="site-footer">
-    © 2026 Kostiantyn Markov · <a href="/over">@L["About"]</a>
+    © @CopyrightYear @Site.Value.Author · <a href="/over">@L["About"]</a>
 </footer>
 
 <div id="blazor-error-ui" data-nosnippet>
@@ -27,3 +29,8 @@
     <a href="." class="reload">@L["Error_Reload"]</a>
     <span class="dismiss">🗙</span>
 </div>
+
+@code {
+    /// <summary>First year of the site; the footer stays "© 2026" (SiteInfo.FirstYear).</summary>
+    private int CopyrightYear => Site.Value.FirstYear;
+}
