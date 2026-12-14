@@ -82,6 +82,8 @@ public static partial class ContentValidator
                 errors.Add($"{at}: weak verb, so ’t kofschip expects -{KofschipRule.PastSuffix(verb)} but the imperfectum is '{verb.ImperfectSingular}'.");
             }
 
+            ValidatePrefix(verb, at, errors);
+
             foreach (var theme in verb.Themes.Where(t => !themeIds.Contains(t)))
             {
                 errors.Add($"{at}: unknown theme '{theme}'.");
@@ -96,6 +98,33 @@ public static partial class ContentValidator
             {
                 errors.Add($"{at}: icon file '{verb.Icon}.svg' does not exist.");
             }
+        }
+    }
+
+    /// <summary>
+    /// The inseparable prefix (D-97) drives the "regularized" distractors: it must be a known prefix, start
+    /// the infinitive and the participle; and a participle without ge- needs one (betalen → betaald).
+    /// </summary>
+    private static void ValidatePrefix(Verb verb, string at, List<string> errors)
+    {
+        var main = KofschipRule.MainInfinitive(verb);
+        var participle = verb.IsSeparable && verb.Participle.StartsWith(verb.SeparablePrefix!, StringComparison.Ordinal)
+            ? verb.Participle[verb.SeparablePrefix!.Length..]
+            : verb.Participle;
+        if (verb.InseparablePrefix is { } prefix)
+        {
+            if (!KofschipRule.UnstressedPrefixes.Contains(prefix))
+            {
+                errors.Add($"{at}: unknown prefix '{prefix}' (allowed: {string.Join(", ", KofschipRule.UnstressedPrefixes)}).");
+            }
+            else if (!main.StartsWith(prefix, StringComparison.Ordinal) || !participle.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                errors.Add($"{at}: the infinitive and the participle must start with the prefix '{prefix}'.");
+            }
+        }
+        else if (participle.Length > 0 && !participle.StartsWith("ge", StringComparison.Ordinal))
+        {
+            errors.Add($"{at}: the participle '{verb.Participle}' has no ge-, so the verb needs \"prefix\" (be, ver, ont …).");
         }
     }
 

@@ -102,6 +102,34 @@ public class CorrectAuxiliaryTests
         Assert.Contains("met zijn", text);
     }
 
+    [Theory]
+    [InlineData("rijden")]
+    [InlineData("genezen")]
+    [InlineData("veranderen")]
+    public void Verbs_with_both_auxiliaries_never_call_a_form_of_zijn_the_wrong_auxiliary(string verbId)
+    {
+        foreach (var sentence in Store.Sentences.Where(s => s.VerbId == verbId && s.Tense != Tense.Imperfectum))
+        {
+            var verb = Store.FindVerb(verbId)!;
+            var options = DistractorBuilder.Distractors(verb, sentence.Tense, sentence.Subject,
+                DistractorBuilder.RoleOf(verb, sentence.Tense, sentence.Subject, sentence.Answers[0][0]), sentence.Answers[0]);
+
+            // Both auxiliaries are right for this verb in some sentence: a wrong option can only be a wrong tense or number.
+            Assert.DoesNotContain(options, o => o.Error == ErrorType.OtherAuxiliary);
+        }
+    }
+
+    [Fact]
+    public void Auxiliary_distractors_follow_the_auxiliary_of_the_answer()
+    {
+        var rijden = Store.Sentences.First(s => s.VerbId == "rijden" && s.Tense == Tense.Perfectum && s.Answers[0][0] == "is");
+        var verb = Store.FindVerb("rijden")!;
+
+        var options = DistractorBuilder.Distractors(verb, rijden.Tense, rijden.Subject, GapRole.Auxiliary, rijden.Answers[0]);
+
+        Assert.Contains(options, o => o.Text == "was" && o.Error == ErrorType.OtherTense);
+    }
+
     [Fact]
     public void Imperfectum_has_no_auxiliary()
     {

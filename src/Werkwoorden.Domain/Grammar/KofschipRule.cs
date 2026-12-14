@@ -9,7 +9,22 @@ namespace Werkwoorden.Domain.Grammar;
 /// </summary>
 public static class KofschipRule
 {
-    private static readonly string[] UnstressedPrefixes = ["be", "ge", "her", "ont", "ver", "er", "onder"];
+    /// <summary>Unstressed, inseparable prefixes a verb may have (<see cref="Verb.InseparablePrefix"/>).</summary>
+    public static readonly IReadOnlyList<string> UnstressedPrefixes = ["be", "ge", "her", "ont", "ver", "er", "onder"];
+
+    /// <summary>
+    /// Stems the spelling rules cannot derive: one-syllable verbs on -n (ik doe, ik ga) and komen (ik kom,
+    /// a short o in an open syllable). Keys are infinitives without any prefix.
+    /// </summary>
+    private static readonly Dictionary<string, string> IrregularStems = new(StringComparer.Ordinal)
+    {
+        ["doen"] = "doe",
+        ["zien"] = "zie",
+        ["gaan"] = "ga",
+        ["staan"] = "sta",
+        ["slaan"] = "sla",
+        ["komen"] = "kom",
+    };
 
     /// <summary>"te" or "de" for the verb's imperfectum.</summary>
     public static string PastSuffix(Verb verb)
@@ -20,22 +35,42 @@ public static class KofschipRule
 
     public static string PastSuffix(string infinitive) => TakesTe(RawStem(infinitive)) ? "te" : "de";
 
-    /// <summary>The imperfectum, plural and participle the verb would have if it were weak.</summary>
+    /// <summary>
+    /// The imperfectum, plural and participle the verb would have if it were weak: the typical mistake
+    /// for a strong verb (loopte, geloopt; gade, gegaad; vergeette, vergeet). The stem is taken from the
+    /// infinitive without separable and inseparable prefixes; an inseparable prefix replaces ge-.
+    /// </summary>
     public static (string Singular, string Plural, string Participle) RegularForms(Verb verb)
     {
         ArgumentNullException.ThrowIfNull(verb);
-        var infinitive = MainInfinitive(verb);
-        var raw = RawStem(infinitive);
-        var stem = SpelledStem(raw);
-        var te = TakesTe(raw);
-        var singular = stem + (te ? "te" : "de");
+        var main = MainInfinitive(verb);
+        var prefix = verb.InseparablePrefix is { } p && main.StartsWith(p, StringComparison.Ordinal) ? p : string.Empty;
+        var baseInfinitive = main[prefix.Length..];
 
-        var participle = HasUnstressedPrefix(infinitive) ? stem : WithGe(stem);
-        if (!stem.EndsWith('t') && !stem.EndsWith('d'))
+        string raw, stem;
+        if (IrregularStems.TryGetValue(baseInfinitive, out var known))
         {
-            participle += te ? "t" : "d";
+            raw = stem = known;
+        }
+        else
+        {
+            raw = RawStem(baseInfinitive);
+            stem = SpelledStem(raw);
         }
 
+        var te = TakesTe(raw);
+        var singular = prefix + stem + (te ? "te" : "de");
+
+        // A single a/o/u at the end is open; before -t/-d the syllable closes and the vowel is written twice (ga → gaad).
+        var participleStem = stem.Length >= 2 && "aou".Contains(stem[^1], StringComparison.Ordinal) && !IsVowel(stem[^2])
+            ? stem + stem[^1]
+            : stem;
+        if (!stem.EndsWith('t') && !stem.EndsWith('d'))
+        {
+            participleStem += te ? "t" : "d";
+        }
+
+        var participle = prefix.Length > 0 ? prefix + participleStem : WithGe(participleStem);
         return (singular, singular + "n", (verb.SeparablePrefix ?? string.Empty) + participle);
     }
 
@@ -48,7 +83,10 @@ public static class KofschipRule
             : verb.Id;
     }
 
-    /// <summary>Infinitive minus -en (or -n for gaan, zien, doen): werken → werk, verhuizen → verhuiz.</summary>
+    /// <summary>
+    /// Infinitive minus -en: werken → werk, verhuizen → verhuiz. Enough to choose -te or -de;
+    /// one-syllable verbs (gaan, doen) get their stem from a table in <see cref="RegularForms"/>.
+    /// </summary>
     public static string RawStem(string infinitive)
     {
         ArgumentNullException.ThrowIfNull(infinitive);
@@ -100,12 +138,6 @@ public static class KofschipRule
         stem.Length > 0 && stem[0] == 'e' ? "geë" + stem[1..]
         : stem.Length > 0 && stem[0] == 'i' ? "geï" + stem[1..]
         : "ge" + stem;
-
-    /// <summary>be-, ge-, her-, ont-, ver-, er- count as a prefix only if a real stem with a vowel follows (betalen, not bellen).</summary>
-    private static bool HasUnstressedPrefix(string infinitive) =>
-        UnstressedPrefixes.Any(p => infinitive.StartsWith(p, StringComparison.Ordinal)
-            && RawStem(infinitive[p.Length..]) is { Length: >= 2 } rest
-            && rest.Any(IsVowel));
 
     private static bool IsVowel(char c) => "aeiouyë".Contains(c, StringComparison.Ordinal);
 }

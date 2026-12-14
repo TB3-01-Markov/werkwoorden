@@ -178,6 +178,27 @@ public class ContentValidatorTests
         Directory.Delete(directory, recursive: true);
     }
 
+    [Fact]
+    public void Prefix_data_is_checked()
+    {
+        var store = With(d => d with
+        {
+            Verbs = d.Verbs.Select(v => v.Id switch
+            {
+                "betalen" => v with { InseparablePrefix = null },
+                "geven" => v with { InseparablePrefix = "ge" },
+                "vertellen" => v with { InseparablePrefix = "vert" },
+                _ => v,
+            }).ToList(),
+        });
+
+        var errors = ContentValidator.Validate(store);
+
+        Assert.Contains(errors, e => e.StartsWith("verbs.json: 'betalen': the participle 'betaald' has no ge-", StringComparison.Ordinal));
+        Assert.DoesNotContain(errors, e => e.StartsWith("verbs.json: 'geven'", StringComparison.Ordinal));
+        Assert.Contains(errors, e => e.StartsWith("verbs.json: 'vertellen': unknown prefix 'vert'", StringComparison.Ordinal));
+    }
+
     private static ContentStore Rebuild(
         IReadOnlyList<Sentence>? sentences = null,
         IReadOnlyDictionary<string, string>? sources = null,

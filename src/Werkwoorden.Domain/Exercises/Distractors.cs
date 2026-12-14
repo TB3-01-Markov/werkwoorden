@@ -92,7 +92,7 @@ public static class DistractorBuilder
         {
             GapRole.Finite => FiniteCandidates(verb, subject, correct),
             GapRole.Participle => ParticipleCandidates(verb),
-            _ => AuxiliaryCandidates(verb, tense, subject),
+            _ => AuxiliaryCandidates(verb, tense, subject, correct),
         };
 
         var acceptedSet = new HashSet<string>(accepted, StringComparer.OrdinalIgnoreCase);
@@ -161,10 +161,15 @@ public static class DistractorBuilder
         yield return new AnswerOption(verb.ImperfectPlural, ErrorType.PastInsteadOfParticiple);
     }
 
-    private static IEnumerable<AnswerOption> AuxiliaryCandidates(Verb verb, Tense tense, Subject subject)
+    /// <summary>
+    /// Wrong auxiliaries. The auxiliary is the one of the correct answer, not the verb's first one:
+    /// rijden takes hebben and zijn, and "is gereden" needs zijn (review B-09).
+    /// </summary>
+    private static IEnumerable<AnswerOption> AuxiliaryCandidates(Verb verb, Tense tense, Subject subject, string correct)
     {
-        var used = verb.Auxiliaries[0];
+        var used = verb.Auxiliaries.FirstOrDefault(a => FormBuilder.AuxiliaryForm(a, tense, subject).Accepts(correct), verb.Auxiliaries[0]);
         var other = used == Auxiliary.Hebben ? Auxiliary.Zijn : Auxiliary.Hebben;
+        var bothPossible = verb.Auxiliaries.Count > 1;
         var otherTense = tense == Tense.Perfectum ? Tense.Plusquamperfectum : Tense.Perfectum;
         var otherNumber = subject.IsPlural ? new Subject(Person.Hij) : new Subject(Person.Wij);
 
@@ -176,7 +181,8 @@ public static class DistractorBuilder
 
         yield return new AnswerOption(FormBuilder.AuxiliaryForm(used, otherTense, subject).Main, ErrorType.OtherTense);
         yield return new AnswerOption(FormBuilder.AuxiliaryForm(used, tense, otherNumber).Main, ErrorType.OtherNumber);
-        yield return new AnswerOption(FormBuilder.AuxiliaryForm(other, otherTense, subject).Main, ErrorType.OtherAuxiliary);
+        // With both auxiliaries possible, the other one is not "wrong auxiliary": only its tense is wrong.
+        yield return new AnswerOption(FormBuilder.AuxiliaryForm(other, otherTense, subject).Main, bothPossible ? ErrorType.OtherTense : ErrorType.OtherAuxiliary);
         yield return new AnswerOption(FormBuilder.AuxiliaryForm(used, otherTense, otherNumber).Main, ErrorType.OtherTense);
     }
 

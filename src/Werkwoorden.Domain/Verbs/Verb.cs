@@ -46,6 +46,12 @@ public sealed record Verb
 
     public string? SeparablePrefix { get; init; }
 
+    /// <summary>
+    /// Unstressed, inseparable prefix (be-, ge-, her-, ont-, ver-, er-, onder-): such verbs get no ge- in the
+    /// participle (betalen → betaald). Stored, not guessed: "geven" starts with ge- but has no prefix.
+    /// </summary>
+    public string? InseparablePrefix { get; init; }
+
     public bool Reflexive { get; init; }
 
     public required int FrequencyRank { get; init; }
