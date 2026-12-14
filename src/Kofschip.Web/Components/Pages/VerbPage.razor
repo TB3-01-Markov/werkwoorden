@@ -1,0 +1,103 @@
+@page "/werkwoorden/{Id}"
+@using Kofschip.Content
+@using Kofschip.Domain.Grammar
+@using Kofschip.Domain.Verbs
+@using Kofschip.Web.Services
+@inject ContentStore Content
+@inject LanguageSettings Languages
+@inject NavigationManager Navigation
+
+@if (_verb is not null)
+{
+    <PageTitle>@_verb.DisplayInfinitive — ’t Kofschip</PageTitle>
+
+    <nav class="breadcrumb"><a href="/werkwoorden">← Werkwoordenlijst</a></nav>
+
+    <article class="verb-page card">
+        <header class="verb-head">
+            <VerbIcon Verb="_verb" Size="72" />
+            <div>
+                <h1>@_verb.DisplayInfinitive</h1>
+                <p class="translation">@Content.Translation(_verb.Id, Languages.TranslationLanguage)</p>
+                <p class="verb-tags">
+                    <span class="tag">@KindLabel</span>
+                    <span class="tag">@_verb.Level</span>
+                    @if (_verb.IsSeparable)
+                    {
+                        <span class="tag">separable: @_verb.SeparablePrefix-</span>
+                    }
+                </p>
+            </div>
+        </header>
+
+        <dl class="forms">
+            <dt>Infinitief</dt>
+            <dd>@_verb.DisplayInfinitive</dd>
+            <dt>Imperfectum (ev)</dt>
+            <dd>@FormBuilder.Build(_verb, Tense.Imperfectum, FormBuilder.ThirdPerson).ReferenceDisplay</dd>
+            <dt>Imperfectum (mv)</dt>
+            <dd>@FormBuilder.Build(_verb, Tense.Imperfectum, new Subject(Person.Wij)).ReferenceDisplay</dd>
+            <dt>Voltooid deelwoord</dt>
+            <dd>@_verb.Participle</dd>
+            <dt>Perfectum</dt>
+            <dd>
+                @foreach (var phrase in FormBuilder.BuildAll(_verb, Tense.Perfectum, FormBuilder.ThirdPerson))
+                {
+                    <AuxPhrase Phrase="phrase" />
+                }
+            </dd>
+            <dt>Plusquamperfectum</dt>
+            <dd>
+                @foreach (var phrase in FormBuilder.BuildAll(_verb, Tense.Plusquamperfectum, FormBuilder.ThirdPerson))
+                {
+                    <AuxPhrase Phrase="phrase" />
+                }
+            </dd>
+        </dl>
+
+        <section>
+            <h2>Voorbeeld</h2>
+            <p class="example" lang="nl"><Highlight Text="@_verb.Example" Words="ExampleForms" /></p>
+        </section>
+
+        @if (_verb.Themes.Count > 0)
+        {
+            <section>
+                <h2>Thema’s</h2>
+                <ul class="theme-links">
+                    @foreach (var themeId in _verb.Themes)
+                    {
+                        var theme = Content.FindTheme(themeId);
+                        <li><a class="btn" href="/werkwoorden?thema=@themeId">@(theme?.Name(Languages.InterfaceLanguage) ?? themeId)</a></li>
+                    }
+                </ul>
+            </section>
+        }
+    </article>
+}
+
+@code {
+    private Verb? _verb;
+
+    [Parameter]
+    public string Id { get; set; } = string.Empty;
+
+    private string KindLabel => VerbFilter.KindOf(_verb!) switch
+    {
+        VerbKind.Regular => "regular",
+        VerbKind.Mixed => "mixed",
+        _ => "irregular",
+    };
+
+    private IReadOnlyList<string> ExampleForms =>
+        _verb is null ? [] : [_verb.ImperfectSingular, _verb.ImperfectPlural, .. _verb.IsSeparable ? new[] { _verb.SeparablePrefix! } : []];
+
+    protected override void OnParametersSet()
+    {
+        _verb = Content.FindVerb(Uri.UnescapeDataString(Id));
+        if (_verb is null)
+        {
+            Navigation.NotFound();
+        }
+    }
+}
