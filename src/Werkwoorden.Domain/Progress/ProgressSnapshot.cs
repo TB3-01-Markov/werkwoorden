@@ -44,6 +44,9 @@ public sealed class ProgressSnapshot
 {
     public const int CurrentVersion = 1;
 
+    /// <summary>The mistake list keeps the most recent entries only, so stored progress stays small.</summary>
+    public const int MaxMistakes = 300;
+
     public int Version { get; set; } = CurrentVersion;
 
     public int Points { get; set; }
@@ -69,13 +72,35 @@ public sealed class ProgressSnapshot
         }
 
         Mistakes.Add(new MistakeEntry { VerbId = verbId, Mode = mode, ItemId = itemId, CreatedAt = now });
+        if (Mistakes.Count > MaxMistakes)
+        {
+            Mistakes.RemoveRange(0, Mistakes.Count - MaxMistakes);
+        }
     }
+}
+
+public enum LoadStatus
+{
+    Loaded,
+
+    /// <summary>Nothing stored yet (a new learner).</summary>
+    Empty,
+
+    /// <summary>Stored progress exists but could not be read. It must not be overwritten.</summary>
+    Failed,
+}
+
+public sealed record ProgressLoad(LoadStatus Status, ProgressSnapshot Snapshot)
+{
+    public static ProgressLoad Empty() => new(LoadStatus.Empty, new ProgressSnapshot());
+
+    public static ProgressLoad Failed() => new(LoadStatus.Failed, new ProgressSnapshot());
 }
 
 /// <summary>Where progress is kept: the browser for guests, the server for accounts (v2).</summary>
 public interface IProgressStore
 {
-    Task<ProgressSnapshot> LoadAsync();
+    Task<ProgressLoad> LoadAsync();
 
     Task SaveAsync(ProgressSnapshot snapshot);
 

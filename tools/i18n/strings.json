@@ -944,6 +944,15 @@
     "ru": "Твой прогресс",
     "uk": "Твій прогрес"
   },
+  "Progress_Unavailable": {
+    "en": "Your saved progress could not be read right now. Nothing is overwritten — reload the page to try again.",
+    "nl": "Je opgeslagen voortgang kan nu niet gelezen worden. Er wordt niets overschreven — laad de pagina opnieuw om het nog eens te proberen.",
+    "fr": "Ta progression enregistrée ne peut pas être lue pour le moment. Rien n’est écrasé — recharge la page pour réessayer.",
+    "de": "Dein gespeicherter Fortschritt kann gerade nicht gelesen werden. Nichts wird überschrieben — lade die Seite neu, um es erneut zu versuchen.",
+    "es": "Ahora no se puede leer tu progreso guardado. No se sobrescribe nada: recarga la página para intentarlo de nuevo.",
+    "ru": "Сохранённый прогресс сейчас не удалось прочитать. Ничего не перезаписывается — перезагрузи страницу, чтобы попробовать снова.",
+    "uk": "Збережений прогрес зараз не вдалося прочитати. Нічого не перезаписується — перезавантаж сторінку, щоб спробувати ще раз."
+  },
   "Question_Of": {
     "en": "Question {0} of {1}",
     "nl": "Vraag {0} van {1}",

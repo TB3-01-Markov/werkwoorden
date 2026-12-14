@@ -20,6 +20,12 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
     public bool IsLoaded => _snapshot is not null;
 
+    /// <summary>
+    /// False when stored progress exists but could not be read. Then nothing is saved, so the
+    /// learner's real progress is not overwritten by an empty one; pages show a notice instead.
+    /// </summary>
+    public bool IsAvailable { get; private set; } = true;
+
     public ProgressSnapshot Snapshot => _snapshot ?? new ProgressSnapshot();
 
     /// <summary>
@@ -30,7 +36,9 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
     private async Task LoadAsync()
     {
-        _snapshot = await store.LoadAsync();
+        var load = await store.LoadAsync();
+        IsAvailable = load.Status != LoadStatus.Failed;
+        _snapshot = load.Snapshot;
         Changed?.Invoke();
     }
 
@@ -38,7 +46,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     public async Task RecordSelfCheckAsync(string verbId, bool knew)
     {
         await EnsureLoadedAsync();
-        var now = clock.GetUtcNow();
+        var now = Now();
         if (!knew)
         {
             _snapshot!.AddMistake(verbId, Modes.Kaarten, null, now);
@@ -54,7 +62,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     public async Task<(int Points, bool Bonus)> RecordAnswerAsync(string verbId, string mode, string? itemId, bool correct, int basePoints)
     {
         await EnsureLoadedAsync();
-        var now = clock.GetUtcNow();
+        var now = Now();
         var result = Apply(new Answer(verbId, itemId, correct, basePoints), mode, now);
         await SaveAsync(now);
         return result;
@@ -69,7 +77,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     {
         ArgumentNullException.ThrowIfNull(answers);
         await EnsureLoadedAsync();
-        var now = clock.GetUtcNow();
+        var now = Now();
         var total = answers.Sum(answer => Apply(answer, mode, now).Points) + extraPoints;
         _snapshot!.Points += extraPoints;
         await SaveAsync(now);
@@ -84,7 +92,15 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         await store.ClearAsync();
         _snapshot = new ProgressSnapshot();
         _loading = Task.CompletedTask;
+        IsAvailable = true;
         Changed?.Invoke();
+    }
+
+    /// <summary>Whole seconds are enough and keep the stored JSON shorter.</summary>
+    private DateTimeOffset Now()
+    {
+        var now = clock.GetUtcNow();
+        return now.AddTicks(-(now.Ticks % TimeSpan.TicksPerSecond));
     }
 
     /// <summary>One answer: points and streak, mistake list, verb statistics and mastery.</summary>
@@ -111,6 +127,12 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
     private async Task SaveAsync(DateTimeOffset now)
     {
+        if (!IsAvailable)
+        {
+            Changed?.Invoke();
+            return;
+        }
+
         _snapshot!.UpdatedAt = now;
         await store.SaveAsync(_snapshot);
         Changed?.Invoke();

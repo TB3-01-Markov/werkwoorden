@@ -67,7 +67,6 @@ else
 }
 
 @code {
-    private const string AutoNextKey = "werkwoorden.kiezen.autoNext";
 
     private IReadOnlyList<KiezenQuestion>? _questions;
     private int _index;
@@ -84,7 +83,7 @@ else
 
     protected override async Task OnFirstRenderAsync()
     {
-        _autoNext = await Storage.GetAsync(AutoNextKey) != "0";
+        _autoNext = await Storage.GetAsync(BrowserStorage.AutoNextKey) != "0";
         await Progress.EnsureLoadedAsync();
         await ListenToKeys();
     }
@@ -199,7 +198,7 @@ else
     {
         _autoNext = e.Value is true;
 
-        await Storage.SetAsync(AutoNextKey, _autoNext ? "1" : "0");
+        await Storage.SetAsync(BrowserStorage.AutoNextKey, _autoNext ? "1" : "0");
     }
 
     private string OptionClass(AnswerOption option) =>

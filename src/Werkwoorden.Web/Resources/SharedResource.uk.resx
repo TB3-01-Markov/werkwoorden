@@ -109,6 +109,7 @@
   <data name="Progress_ResetYes" xml:space="preserve"><value>Так, скинути</value></data>
   <data name="Progress_StorageNote" xml:space="preserve"><value>Прогрес зберігається лише в цьому браузері. На іншому пристрої чи в іншому браузері все почнеться з нуля.</value></data>
   <data name="Progress_Title" xml:space="preserve"><value>Твій прогрес</value></data>
+  <data name="Progress_Unavailable" xml:space="preserve"><value>Збережений прогрес зараз не вдалося прочитати. Нічого не перезаписується — перезавантаж сторінку, щоб спробувати ще раз.</value></data>
   <data name="Question_Of" xml:space="preserve"><value>Питання {0} з {1}</value></data>
   <data name="Random_Another" xml:space="preserve"><value>Інший набір</value></data>
   <data name="Random_Aux" xml:space="preserve"><value>Допоміжне дієслово</value></data>

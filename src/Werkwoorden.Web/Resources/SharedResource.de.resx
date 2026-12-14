@@ -109,6 +109,7 @@
   <data name="Progress_ResetYes" xml:space="preserve"><value>Ja, zurücksetzen</value></data>
   <data name="Progress_StorageNote" xml:space="preserve"><value>Dein Fortschritt wird nur in diesem Browser gespeichert. Auf einem anderen Gerät oder Browser fängst du bei null an.</value></data>
   <data name="Progress_Title" xml:space="preserve"><value>Dein Fortschritt</value></data>
+  <data name="Progress_Unavailable" xml:space="preserve"><value>Dein gespeicherter Fortschritt kann gerade nicht gelesen werden. Nichts wird überschrieben — lade die Seite neu, um es erneut zu versuchen.</value></data>
   <data name="Question_Of" xml:space="preserve"><value>Frage {0} von {1}</value></data>
   <data name="Random_Another" xml:space="preserve"><value>Anderes Set</value></data>
   <data name="Random_Aux" xml:space="preserve"><value>Hilfsverb</value></data>

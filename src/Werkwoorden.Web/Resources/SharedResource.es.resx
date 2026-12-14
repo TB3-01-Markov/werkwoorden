@@ -109,6 +109,7 @@
   <data name="Progress_ResetYes" xml:space="preserve"><value>Sí, borrar</value></data>
   <data name="Progress_StorageNote" xml:space="preserve"><value>Tu progreso se guarda solo en este navegador. En otro dispositivo o navegador empiezas de cero.</value></data>
   <data name="Progress_Title" xml:space="preserve"><value>Tu progreso</value></data>
+  <data name="Progress_Unavailable" xml:space="preserve"><value>Ahora no se puede leer tu progreso guardado. No se sobrescribe nada: recarga la página para intentarlo de nuevo.</value></data>
   <data name="Question_Of" xml:space="preserve"><value>Pregunta {0} de {1}</value></data>
   <data name="Random_Another" xml:space="preserve"><value>Otra serie</value></data>
   <data name="Random_Aux" xml:space="preserve"><value>Verbo auxiliar</value></data>
