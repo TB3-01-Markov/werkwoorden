@@ -1,4 +1,5 @@
 using Kofschip.Domain.Progress;
+using Kofschip.Domain.Scoring;
 
 namespace Kofschip.Web.Progress;
 
@@ -37,6 +38,30 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
         }
 
         await SaveAsync(now);
+    }
+
+    /// <summary>
+    /// A checked answer in an exercise: adds points (with the streak bonus), and a wrong answer
+    /// goes on the mistake list. Returns the points earned, including any bonus.
+    /// </summary>
+    public async Task<(int Points, bool Bonus)> RecordAnswerAsync(string verbId, string mode, string? itemId, bool correct, int basePoints)
+    {
+        await EnsureLoadedAsync();
+        var now = clock.GetUtcNow();
+        var snapshot = _snapshot!;
+        var (points, streak, bonus) = ScoreRules.Answer(snapshot.AnswerStreak, correct, basePoints);
+        snapshot.Points += points;
+        snapshot.AnswerStreak = streak;
+        if (!correct)
+        {
+            snapshot.AddMistake(verbId, mode, itemId, now);
+        }
+
+        var stat = snapshot.Verbs.TryGetValue(verbId, out var existing) ? existing : snapshot.Verbs[verbId] = new VerbStat();
+        stat.LastSeen = now;
+
+        await SaveAsync(now);
+        return (points, bonus);
     }
 
     private async Task SaveAsync(DateTimeOffset now)

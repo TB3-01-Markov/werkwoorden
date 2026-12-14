@@ -1,0 +1,65 @@
+{
+  "regularized": {
+    "nl": "{verb} is een onregelmatig werkwoord: {verb} – {past} – {participle}. ‘{wrong}’ bestaat niet.",
+    "en": "{verb} is an irregular verb: {verb} – {past} – {participle}. ‘{wrong}’ does not exist.",
+    "fr": "{verb} est un verbe irrégulier : {verb} – {past} – {participle}. « {wrong} » n’existe pas.",
+    "de": "{verb} ist ein unregelmäßiges Verb: {verb} – {past} – {participle}. „{wrong}“ gibt es nicht.",
+    "es": "{verb} es un verbo irregular: {verb} – {past} – {participle}. «{wrong}» no existe.",
+    "ru": "{verb} — неправильный глагол: {verb} – {past} – {participle}. Формы «{wrong}» нет.",
+    "uk": "{verb} — неправильне дієслово: {verb} – {past} – {participle}. Форми «{wrong}» немає."
+  },
+  "otherNumber": {
+    "nl": "Kijk naar het onderwerp: enkelvoud of meervoud? Hier is ‘{correct}’ juist.",
+    "en": "Look at the subject: singular or plural? Here ‘{correct}’ is right.",
+    "fr": "Regarde le sujet : singulier ou pluriel ? Ici, c’est « {correct} ».",
+    "de": "Schau auf das Subjekt: Singular oder Plural? Hier ist „{correct}“ richtig.",
+    "es": "Mira el sujeto: ¿singular o plural? Aquí lo correcto es «{correct}».",
+    "ru": "Посмотри на подлежащее: единственное или множественное число? Здесь верно «{correct}».",
+    "uk": "Подивись на підмет: однина чи множина? Тут правильно «{correct}»."
+  },
+  "participleInsteadOfPast": {
+    "nl": "‘{wrong}’ is een deelwoord. Dat staat altijd met hebben of zijn. Zonder hulpwerkwoord gebruik je het imperfectum: ‘{correct}’.",
+    "en": "‘{wrong}’ is a participle. It always goes with hebben or zijn. Without an auxiliary you use the imperfectum: ‘{correct}’.",
+    "fr": "« {wrong} » est un participe. Il va toujours avec hebben ou zijn. Sans auxiliaire, on utilise l’imperfectum : « {correct} ».",
+    "de": "„{wrong}“ ist ein Partizip. Es steht immer mit hebben oder zijn. Ohne Hilfsverb benutzt du das Imperfectum: „{correct}“.",
+    "es": "«{wrong}» es un participio. Siempre va con hebben o zijn. Sin auxiliar se usa el imperfectum: «{correct}».",
+    "ru": "«{wrong}» — причастие. Оно всегда стоит с hebben или zijn. Без вспомогательного глагола нужен imperfectum: «{correct}».",
+    "uk": "«{wrong}» — дієприкметник. Він завжди стоїть з hebben або zijn. Без допоміжного дієслова потрібен imperfectum: «{correct}»."
+  },
+  "pastInsteadOfParticiple": {
+    "nl": "Na hebben of zijn komt het deelwoord: ‘{correct}’. ‘{wrong}’ is een vorm van het imperfectum.",
+    "en": "After hebben or zijn comes the participle: ‘{correct}’. ‘{wrong}’ is an imperfectum form.",
+    "fr": "Après hebben ou zijn vient le participe : « {correct} ». « {wrong} » est une forme de l’imperfectum.",
+    "de": "Nach hebben oder zijn kommt das Partizip: „{correct}“. „{wrong}“ ist eine Form des Imperfectum.",
+    "es": "Después de hebben o zijn va el participio: «{correct}». «{wrong}» es una forma del imperfectum.",
+    "ru": "После hebben или zijn нужно причастие: «{correct}». «{wrong}» — форма imperfectum.",
+    "uk": "Після hebben або zijn потрібен дієприкметник: «{correct}». «{wrong}» — форма imperfectum."
+  },
+  "otherAuxiliary": {
+    "nl": "{verb} maakt het perfectum hier met {auxiliary}: ‘{correct}’.",
+    "en": "Here {verb} forms the perfectum with {auxiliary}: ‘{correct}’.",
+    "fr": "Ici, {verb} forme le perfectum avec {auxiliary} : « {correct} ».",
+    "de": "Hier bildet {verb} das Perfectum mit {auxiliary}: „{correct}“.",
+    "es": "Aquí {verb} forma el perfectum con {auxiliary}: «{correct}».",
+    "ru": "Здесь {verb} образует perfectum с {auxiliary}: «{correct}».",
+    "uk": "Тут {verb} утворює perfectum з {auxiliary}: «{correct}»."
+  },
+  "kofschipSwap": {
+    "nl": "Denk aan ’t kofschip: {verb} krijgt -{suffix}. Juist is ‘{correct}’.",
+    "en": "Think of ’t kofschip: {verb} takes -{suffix}. The right form is ‘{correct}’.",
+    "fr": "Pense à ’t kofschip : {verb} prend -{suffix}. La bonne forme est « {correct} ».",
+    "de": "Denk an ’t kofschip: {verb} bekommt -{suffix}. Richtig ist „{correct}“.",
+    "es": "Piensa en ’t kofschip: {verb} lleva -{suffix}. Lo correcto es «{correct}».",
+    "ru": "Вспомни ’t kofschip: {verb} получает -{suffix}. Правильно: «{correct}».",
+    "uk": "Згадай ’t kofschip: {verb} отримує -{suffix}. Правильно: «{correct}»."
+  },
+  "otherTense": {
+    "nl": "Kijk naar de tijd van de zin. Juist is ‘{correct}’.",
+    "en": "Look at the tense of the sentence. The right form is ‘{correct}’.",
+    "fr": "Regarde le temps de la phrase. La bonne forme est « {correct} ».",
+    "de": "Schau auf die Zeit des Satzes. Richtig ist „{correct}“.",
+    "es": "Mira el tiempo de la frase. Lo correcto es «{correct}».",
+    "ru": "Посмотри на время предложения. Правильно: «{correct}».",
+    "uk": "Подивись на час речення. Правильно: «{correct}»."
+  }
+}

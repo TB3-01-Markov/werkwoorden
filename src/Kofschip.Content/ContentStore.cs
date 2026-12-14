@@ -72,6 +72,9 @@ public sealed class ContentStore
     /// <summary>Sentences with gaps (sentences/*.json).</summary>
     public IReadOnlyList<Sentence> Sentences { get; init; } = [];
 
+    /// <summary>"Why?" explanations per mistake type.</summary>
+    public FeedbackTexts Feedback { get; init; } = new(new Dictionary<string, IReadOnlyDictionary<string, string>>());
+
     /// <summary>Theory sections in Dutch, ordered.</summary>
     public IReadOnlyList<UitlegSection> Uitleg { get; init; } = [];
 

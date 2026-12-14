@@ -17,8 +17,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-10 Self-check | done | feature/us-10-self-check |
 | US-11 Icon or translation | done | feature/us-11-icon-or-translation |
 | US-12 Kiezen task | done | feature/us-12-kiezen |
-| US-13 Kiezen answer | next | |
-| US-14 Series result | todo | |
+| US-13 Kiezen answer | done | feature/us-13-kiezen-answer |
+| US-14 Series result | next | |
 | US-15 Invullen input | todo | |
 | US-16 Invullen check | todo | |
 | US-17 Guest progress | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-13: Kiezen answer — green ✓ +1 and auto-next after 1.5 s with timer bar; red ✗ with correct answer and Next button; Why? opens the broken rule; auto-next setting; keys 1–4 and Enter.
+US-14: end of a Kiezen series — correct count, points, list of mistakes with correct answers; buttons Again and Other theme.

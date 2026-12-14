@@ -277,3 +277,22 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
     background: var(--primary-soft); color: var(--primary); overflow-wrap: anywhere; padding: 6px;
 }
 .option:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.option { position: relative; }
+.option-key { position: absolute; inset-inline-start: 10px; top: 6px; font-size: .75rem; font-weight: 700; opacity: .55; }
+.option.is-correct { background: var(--ok-strong); color: #fff; }
+.option.is-wrong { background: var(--bad-strong); color: #fff; }
+.option.is-dimmed { background: var(--track); color: var(--muted); }
+.feedback { display: flex; flex-direction: column; gap: 10px; }
+.verdict { margin: 0; font-size: 1.05rem; }
+.verdict.ok strong, .ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.timer { height: 6px; background: var(--track); border-radius: 999px; overflow: hidden; }
+.timer > div { height: 100%; background: var(--ok-strong); width: 0; animation: timer-fill 1.5s linear forwards; }
+@keyframes timer-fill { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .timer > div { animation-duration: 0s; width: 100%; } }
+.small { font-size: .85rem; margin: 0; }
+.explanation { background: var(--warn-soft); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.explanation p { margin: 0; line-height: 1.45; }
+.rule-link { font-weight: 600; }
+.feedback-actions { display: flex; gap: 8px; }
+.feedback-actions #next { flex: 1; }
