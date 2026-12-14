@@ -67,7 +67,7 @@ public static class LanguageEndpoints
         !string.IsNullOrEmpty(url)
         && url[0] == '/'
         && (url.Length == 1 || (url[1] != '/' && url[1] != '\\'))
-        && !url.Any(char.IsControl)
+        && url.All(c => c is >= ' ' and <= '~')   // printable ASCII only: a Location header allows nothing else (N-04)
             ? url
             : "/";
 }

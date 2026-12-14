@@ -24,9 +24,11 @@ public sealed class VerbStat
 /// <summary>A verb the learner got wrong; Herhalen (v2) will show it again.</summary>
 public sealed class MistakeEntry
 {
-    public required string VerbId { get; init; }
+    // Not "required": a stored entry without them must not make the whole progress unreadable;
+    // the store drops such entries when it normalizes (second review, N-02).
+    public string VerbId { get; init; } = string.Empty;
 
-    public required string Mode { get; init; }
+    public string Mode { get; init; } = string.Empty;
 
     /// <summary>The exercise item (sentence or text id), or null for a card.</summary>
     public string? ItemId { get; init; }
@@ -106,6 +108,4 @@ public interface IProgressStore
     Task<ProgressLoad> LoadAsync();
 
     Task SaveAsync(ProgressSnapshot snapshot);
-
-    Task ClearAsync();
 }

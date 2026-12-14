@@ -77,6 +77,66 @@ public class BrowserProgressStoreTests
         Assert.Equal(1, tabB.Snapshot.Points);
     }
 
+    /// <summary>Second review N-01: after a reset the revision must not start again from 0.</summary>
+    [Fact]
+    public async Task A_reset_cannot_be_undone_by_a_tab_that_read_an_old_revision()
+    {
+        var storage = new FakeBrowserStorage();
+        var tabA = new ProgressService(Store(storage), TimeProvider.System);
+        await tabA.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);   // revision 1
+        var tabB = new ProgressService(Store(storage), TimeProvider.System);
+        await tabB.EnsureLoadedAsync();                                                              // B read revision 1
+        await tabA.RecordAnswerAsync("lopen", Modes.Kiezen, "s-2", correct: true, basePoints: 1);   // revision 2
+
+        await tabA.ResetAsync();
+        await tabA.RecordAnswerAsync("zien", Modes.Kiezen, "s-3", correct: true, basePoints: 1);
+        await tabB.RecordAnswerAsync("doen", Modes.Kiezen, "s-4", correct: true, basePoints: 1);
+
+        var fresh = new ProgressService(Store(storage), TimeProvider.System);
+        await fresh.EnsureLoadedAsync();
+        Assert.Equal(["doen", "zien"], fresh.Snapshot.Verbs.Keys.Order());
+        Assert.Equal(2, fresh.Snapshot.Points);
+    }
+
+    [Fact]
+    public async Task Progress_from_a_newer_version_is_kept_read_only()
+    {
+        var storage = new FakeBrowserStorage();
+        const string newer = "{\"version\":2,\"points\":500}";
+        storage.Items[BrowserProgressStore.Key] = newer;
+        var service = new ProgressService(Store(storage), TimeProvider.System);
+
+        await service.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
+
+        Assert.False(service.IsAvailable);
+        Assert.Equal(newer, storage.Items[BrowserProgressStore.Key]);
+    }
+
+    [Fact]
+    public async Task A_mistake_without_a_field_does_not_wipe_the_rest()
+    {
+        var storage = new FakeBrowserStorage();
+        storage.Items[BrowserProgressStore.Key] = "{\"version\":1,\"points\":500,\"mistakes\":[{\"verbId\":\"lopen\"},{\"verbId\":\"gaan\",\"mode\":\"kiezen\"}]}";
+
+        var load = await Store(storage).LoadAsync();
+
+        Assert.Equal(LoadStatus.Loaded, load.Status);
+        Assert.Equal(500, load.Snapshot.Points);
+        Assert.Equal(["gaan"], load.Snapshot.Mistakes.Select(m => m.VerbId));
+    }
+
+    [Fact]
+    public async Task Broken_json_is_copied_before_a_fresh_start()
+    {
+        var storage = new FakeBrowserStorage();
+        storage.Items[BrowserProgressStore.Key] = "{\"version\":1,\"points\":";
+
+        var load = await Store(storage).LoadAsync();
+
+        Assert.Equal(LoadStatus.Empty, load.Status);
+        Assert.Equal("{\"version\":1,\"points\":", storage.Items[BrowserProgressStore.BackupKey]);
+    }
+
     [Fact]
     public async Task Unreadable_progress_is_never_overwritten()
     {
@@ -173,7 +233,11 @@ public class BrowserProgressStoreTests
 
         await service.ResetAsync();
 
-        Assert.False(storage.Items.ContainsKey(BrowserProgressStore.Key));
+        // An empty snapshot with a higher revision, so other tabs see that something changed (N-01).
+        var stored = await Store(storage).LoadAsync();
+        Assert.Equal(0, stored.Snapshot.Points);
+        Assert.Empty(stored.Snapshot.Verbs);
+        Assert.Equal(2, stored.Snapshot.Revision);
         Assert.Equal(0, service.Snapshot.Points);
     }
 }
@@ -280,8 +344,6 @@ public class ProgressLoadRaceTests
             Saved = snapshot;
             return Task.CompletedTask;
         }
-
-        public Task ClearAsync() => Task.CompletedTask;
     }
 
     [Fact]
