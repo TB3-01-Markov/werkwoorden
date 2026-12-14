@@ -1,5 +1,7 @@
 using Kofschip.Content;
+using Kofschip.Domain.Progress;
 using Kofschip.Web.Components;
+using Kofschip.Web.Progress;
 using Kofschip.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +13,9 @@ builder.Services.AddRazorComponents()
 builder.Services.AddSingleton(_ => ContentStore.Load());
 builder.Services.AddScoped<LanguageSettings>();
 builder.Services.AddScoped<BrowserStorage>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IProgressStore, BrowserProgressStore>();
+builder.Services.AddScoped<ProgressService>();
 
 var app = builder.Build();
 

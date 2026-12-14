@@ -12,10 +12,7 @@ public class KaartenTests : BunitContext
 {
     public KaartenTests()
     {
-        Services.AddSingleton(ContentStore.Load());
-        Services.AddScoped<LanguageSettings>();
-        Services.AddScoped<BrowserStorage>();
-        JSInterop.Mode = JSRuntimeMode.Loose;
+        this.AddKofschip();
     }
 
     private Flashcard Card(string id) => new(Services.GetRequiredService<ContentStore>().FindVerb(id)!);
@@ -91,11 +88,7 @@ public class KaartenToolbarTests : BunitContext
 {
     public KaartenToolbarTests()
     {
-        Services.AddSingleton(ContentStore.Load());
-        Services.AddScoped<LanguageSettings>();
-        Services.AddScoped<BrowserStorage>();
-        JSInterop.Mode = JSRuntimeMode.Loose;
-        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/kaarten?thema=dagritme");
+        this.AddKofschip("/kaarten?thema=dagritme");
     }
 
     [Fact]
@@ -136,5 +129,58 @@ public class KaartenToolbarTests : BunitContext
         var cut = Render<Kaarten>();
 
         Assert.StartsWith("/oefenen?mode=kaarten&thema=dagritme", cut.Find(".set-bar").GetAttribute("href"));
+    }
+}
+
+public class KaartenSelfCheckTests : BunitContext
+{
+    private readonly InMemoryProgressStore _progress;
+
+    public KaartenSelfCheckTests()
+    {
+        _progress = this.AddKofschip("/kaarten?thema=dagritme");
+    }
+
+    [Fact]
+    public void Knew_and_didnt_know_appear_only_after_all_forms()
+    {
+        var cut = Render<Kaarten>();
+        Assert.Empty(cut.FindAll(".self-check"));
+
+        for (var i = 0; i < 4; i++)
+        {
+            cut.FindAll(".verb-card-face")[0].Click();
+        }
+
+        Assert.Single(cut.FindAll(".self-check"));
+    }
+
+    [Fact]
+    public void Didnt_know_puts_the_verb_on_the_mistake_list()
+    {
+        var cut = Render<Kaarten>();
+        cut.FindAll(".side-switch button").Last().Click();
+
+        var first = cut.FindAll(".verb-card-face")[0].GetAttribute("aria-label")!.Split(':')[0].Replace("zich ", "");
+        cut.FindAll(".self-check .didnt")[0].Click();
+
+        var mistake = Assert.Single(_progress.Saved.Mistakes);
+        Assert.Equal(first, mistake.VerbId);
+        Assert.Equal("kaarten", mistake.Mode);
+    }
+
+    [Fact]
+    public void Summary_shows_knew_x_of_y_when_all_cards_are_marked()
+    {
+        var cut = Render<Kaarten>();
+        cut.FindAll(".side-switch button").Last().Click();
+
+        cut.FindAll(".self-check .didnt")[0].Click();
+        while (cut.FindAll(".self-check .knew").Count > 0)
+        {
+            cut.FindAll(".self-check .knew")[0].Click();
+        }
+
+        Assert.Equal("Knew 7 of 8", cut.Find(".summary h2").TextContent);
     }
 }
