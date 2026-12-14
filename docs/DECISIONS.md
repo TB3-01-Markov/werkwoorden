@@ -56,3 +56,4 @@ architecture, user stories, mock-ups) gave no answer. Newest at the bottom.
 | D-49 | US-13 | Keys: 1–4 choose an option, Enter goes to the next question. A small JS module listens on the document; typing in a field and Enter on a focused button are left alone. | US-13: keys 1–4 and Enter on a laptop. |
 | D-50 | US-13 | Auto-next is on by default and stored in localStorage (`kofschip.kiezen.autoNext`). The timer bar is a CSS animation; with "reduced motion" it is shown full at once. | US-13 setting "No auto-next". |
 | D-51 | US-13 | Points: +1 per correct Kiezen answer, +5 bonus at every 5 correct answers in a row across exercises (concept); a wrong answer resets the streak and goes on the mistake list. | Concept "Очки". |
+| D-52 | US-14 | The mistakes list shows the full sentence with the correct form filled in, and "wrong → correct" under it. "Other theme" opens the set picker in Kiezen mode. | Seeing the right form in context helps to remember it. |

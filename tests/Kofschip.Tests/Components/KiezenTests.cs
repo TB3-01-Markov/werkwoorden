@@ -124,3 +124,56 @@ public class KiezenTests : BunitContext
         Assert.NotNull(cut.Find(".summary"));
     }
 }
+
+public class KiezenSummaryTests : BunitContext
+{
+    public KiezenSummaryTests()
+    {
+        this.AddKofschip("/kiezen?thema=beweging&seed=11");
+    }
+
+    [Fact]
+    public void Summary_shows_score_points_and_mistakes_with_correct_answers()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        var wrong = new List<string>();
+
+        for (var i = 0; i < 10; i++)
+        {
+            var correct = cut.Instance.CurrentCorrect!;
+            if (i < 3)
+            {
+                cut.FindAll(".option").First(o => !o.TextContent.Contains(correct)).Click();
+                wrong.Add(correct);
+            }
+            else
+            {
+                cut.FindAll(".option").First(o => o.TextContent[1..] == correct).Click();
+            }
+
+            cut.Find(".feedback .btn-primary").Click();
+        }
+
+        Assert.Equal("7 of 10 correct", cut.Find(".summary h2").TextContent);
+        Assert.Contains("+", cut.Find(".summary-points").TextContent);
+        var items = cut.FindAll(".mistake-list li");
+        Assert.Equal(3, items.Count);
+        Assert.All(items.Zip(wrong), x => Assert.Equal(x.Second, x.First.QuerySelector("strong")!.TextContent));
+        Assert.Equal("/oefenen?mode=kiezen", cut.Find("#other-theme").GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Again_starts_a_new_series()
+    {
+        var cut = Render<Kiezen>(p => p.Add(k => k.AutoNextDelayOverride, 60_000));
+        for (var i = 0; i < 10; i++)
+        {
+            cut.FindAll(".option")[0].Click();
+            cut.Find(".feedback .btn-primary").Click();
+        }
+
+        cut.Find("#again").Click();
+
+        Assert.StartsWith("1 / 10", cut.Find(".exercise-count").TextContent.Trim());
+    }
+}

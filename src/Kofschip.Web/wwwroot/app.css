@@ -296,3 +296,8 @@ mark { background: var(--warn-soft); color: inherit; font-weight: 700; padding: 
 .rule-link { font-weight: 600; }
 .feedback-actions { display: flex; gap: 8px; }
 .feedback-actions #next { flex: 1; }
+.summary-points { margin: 0; font-weight: 800; color: var(--ok); font-size: 1.1rem; }
+.summary h3 { margin: 6px 0 0; font-size: 1rem; }
+.mistake-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; text-align: start; width: 100%; }
+.mistake-list li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--bg); }
+.mistake-forms { font-size: .95rem; }

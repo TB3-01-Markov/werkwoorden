@@ -18,8 +18,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-11 Icon or translation | done | feature/us-11-icon-or-translation |
 | US-12 Kiezen task | done | feature/us-12-kiezen |
 | US-13 Kiezen answer | done | feature/us-13-kiezen-answer |
-| US-14 Series result | next | |
-| US-15 Invullen input | todo | |
+| US-14 Series result | done | feature/us-14-series-result |
+| US-15 Invullen input | next | |
 | US-16 Invullen check | todo | |
 | US-17 Guest progress | todo | |
 | US-18 Mastered verbs | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-14: end of a Kiezen series — correct count, points, list of mistakes with correct answers; buttons Again and Other theme.
+US-15: Invullen — a paragraph with input fields, infinitive in brackets, two fields for perfectum and separable verbs, Tab between fields, no autocorrect on phones, hint shows the first letter (half points).
