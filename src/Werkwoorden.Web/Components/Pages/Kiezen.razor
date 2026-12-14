@@ -280,17 +280,30 @@ else
     /// Moves on after a correct answer. The answer number guards against a late timer: if the learner
     /// already pressed Next, or switched auto-next off, nothing happens.
     /// </summary>
+    /// <remarks>Started without awaiting, so it must never throw: the page may be gone when the delay ends.</remarks>
     private async Task AutoNextAsync(int answer)
     {
-        await Task.Delay(AutoNextDelayOverride ?? AutoNextDelayMs);
-        await InvokeAsync(async () =>
+        try
         {
-            if (!_disposed && _autoNext && _answerNumber == answer && _chosen is { IsCorrect: true })
+            await Task.Delay(AutoNextDelayOverride ?? AutoNextDelayMs);
+            if (_disposed)
             {
-                await Next();
-                StateHasChanged();
+                return;
             }
-        });
+
+            await InvokeAsync(async () =>
+            {
+                if (!_disposed && _autoNext && _answerNumber == answer && _chosen is { IsCorrect: true })
+                {
+                    await Next();
+                    StateHasChanged();
+                }
+            });
+        }
+        catch (ObjectDisposedException)
+        {
+            // The circuit or the renderer was disposed while waiting.
+        }
     }
 
     private Task Next()

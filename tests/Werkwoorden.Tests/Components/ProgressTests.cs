@@ -148,3 +148,48 @@ public class MasteredDisplayTests : BunitContext
         cut.WaitForAssertion(() => Assert.Contains(cut.FindAll(".theme-sub"), s => s.TextContent == "8 verbs · mastered 2 of 8"));
     }
 }
+
+public class ProgressLoadRaceTests
+{
+    /// <summary>A store whose first load waits until the test releases it.</summary>
+    private sealed class SlowStore : IProgressStore
+    {
+        public TaskCompletionSource<ProgressSnapshot> Gate { get; } = new();
+
+        public int Loads { get; private set; }
+
+        public ProgressSnapshot? Saved { get; private set; }
+
+        public Task<ProgressSnapshot> LoadAsync()
+        {
+            Loads++;
+            // Every load returns its own copy, like reading localStorage again.
+            return Gate.Task.ContinueWith(t => new ProgressSnapshot { Points = t.Result.Points }, TaskScheduler.Default);
+        }
+
+        public Task SaveAsync(ProgressSnapshot snapshot)
+        {
+            Saved = snapshot;
+            return Task.CompletedTask;
+        }
+
+        public Task ClearAsync() => Task.CompletedTask;
+    }
+
+    [Fact]
+    public async Task Page_and_header_share_one_load_so_no_answer_is_lost()
+    {
+        var store = new SlowStore();
+        var service = new ProgressService(store, TimeProvider.System);
+
+        var header = service.EnsureLoadedAsync();
+        var answer = service.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
+        store.Gate.SetResult(new ProgressSnapshot { Points = 10 });
+        await Task.WhenAll(header, answer);
+        await service.EnsureLoadedAsync();
+
+        Assert.Equal(1, store.Loads);
+        Assert.Equal(11, service.Snapshot.Points);
+        Assert.Equal(11, store.Saved!.Points);
+    }
+}

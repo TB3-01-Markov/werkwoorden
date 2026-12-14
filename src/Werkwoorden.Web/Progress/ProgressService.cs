@@ -11,6 +11,7 @@ namespace Werkwoorden.Web.Progress;
 public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 {
     private ProgressSnapshot? _snapshot;
+    private Task? _loading;
 
     public event Action? Changed;
 
@@ -18,13 +19,16 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
     public ProgressSnapshot Snapshot => _snapshot ?? new ProgressSnapshot();
 
-    public async Task EnsureLoadedAsync()
+    /// <summary>
+    /// Loads progress once per circuit. The page and the header badge may both ask at the same time;
+    /// they share one load, so a second load can never overwrite answers saved in between.
+    /// </summary>
+    public Task EnsureLoadedAsync() => _loading ??= LoadAsync();
+
+    private async Task LoadAsync()
     {
-        if (_snapshot is null)
-        {
-            _snapshot = await store.LoadAsync();
-            Changed?.Invoke();
-        }
+        _snapshot = await store.LoadAsync();
+        Changed?.Invoke();
     }
 
     /// <summary>Kaarten: "Didn't know" puts the verb on the mistake list; Kaarten give no points.</summary>
@@ -104,6 +108,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
     {
         await store.ClearAsync();
         _snapshot = new ProgressSnapshot();
+        _loading = Task.CompletedTask;
         Changed?.Invoke();
     }
 
