@@ -54,7 +54,8 @@ An external review ("Werkwoorden — анализ кода") listed bugs B-01…
 |------|------|----|-------|
 | F1 | B-01 large progress broke the connection; B-04 deep normalize of stored progress | #36 | 237 |
 | F2 | B-02 two open tabs overwrote each other's progress | #37 | 243 |
-| F3 | B-03 double clicks, B-07 seed in the address, B-10 keys with modifiers, B-13 small fixes | (this PR) | 247 |
+| F3 | B-03 double clicks, B-07 seed in the address, B-10 keys with modifiers, B-13 small fixes | #38 | 247 |
+| F4 | B-06 content checked at startup and /healthz, B-11 duplicate ids, B-12 strict enum names, S-01 safe theory Markdown | (this PR) | 268 |
 
 ## Next
 

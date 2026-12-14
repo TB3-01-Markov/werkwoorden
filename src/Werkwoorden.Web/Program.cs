@@ -18,8 +18,13 @@ builder.Services
     .AddWerkwoordenExercises(builder.Configuration)
     .AddWerkwoordenData(builder.Configuration);
 
+builder.Services.AddHealthChecks()
+    .AddCheck<DatabaseHealthCheck>("database");
+
 var app = builder.Build();
 
+// Load and validate the content now: broken content must stop the start, not the first request.
+app.Services.GetRequiredService<Werkwoorden.Content.ContentStore>();
 await app.MigrateDatabaseAsync();
 
 if (!app.Environment.IsDevelopment())
@@ -36,6 +41,7 @@ app.UseLanguageSettings();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapHealthChecks("/healthz");
 app.MapLanguageEndpoints();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

@@ -22,8 +22,12 @@ public sealed class ContentStore
         ArgumentNullException.ThrowIfNull(data);
         Data = data;
         _translations = data.Translations;
-        _verbsById = data.Verbs.ToDictionary(v => v.Id, StringComparer.OrdinalIgnoreCase);
-        _themesById = data.Themes.ToDictionary(t => t.Id, StringComparer.OrdinalIgnoreCase);
+        // Tolerant indexes: a duplicate id must not throw here, before ContentValidator can report it
+        // with its file name. Lookups ignore case, so the validator checks duplicates the same way.
+        _verbsById = data.Verbs.GroupBy(v => v.Id, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        _themesById = data.Themes.GroupBy(t => t.Id, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
         Feedback = new FeedbackTexts(data.Feedback);
         SearchIndex = new VerbSearchIndex(data.Verbs, v => _translations.Values
             .Select(map => map.GetValueOrDefault(v.Id))
