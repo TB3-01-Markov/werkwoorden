@@ -10,7 +10,7 @@ architecture, user stories, mock-ups) gave no answer. Newest at the bottom.
 | D-03 | Scaffold | The SDK is pinned with `global.json` (10.0.100, `latestFeature` roll-forward); CI reads the same file. | Local build and CI use the same SDK band. |
 | D-04 | Scaffold | Code, comments, commits and docs are in English; the UI is localized later (US-19). | As requested. |
 | D-05 | Scaffold | The test project pins `Microsoft.Extensions.Validation` 10.0.16. | bUnit pulls 10.0.13 transitively, which has a known high-severity advisory (NU1903 fails the build with warnings-as-errors). |
-| D-06 | Scaffold | The empty repository has no `main` yet, so the very first commit (`Initial commit`, empty) has to exist on `main` before any PR can target it. Everything else goes through PRs. | A pull request needs a base branch. |
+| D-06 | Scaffold | The repository was empty; the owner created `main` with a README commit, and the scaffold PR replaced that README with the project README. Everything else went through PRs. | A pull request needs a base branch; no direct pushes to `main`. |
 | D-07 | US-01 | MVP starts with 181 verbs: the common irregular verbs plus frequent regular verbs, chosen so that each of the 22 themes has at least 8 verbs. | Concept: "all irregular + most frequent regular"; the exact list is left open. More verbs can be added as data only. |
 | D-08 | US-01 | `frequencyRank` is an approximate rank (author's estimate, 1 = most frequent), not yet taken from SUBTLEX-NL. | The SUBTLEX-NL licence still has to be checked (concept). Ranks can be replaced later without code changes. |
 | D-09 | US-01 | `zullen` is not in the reference. | It has no participle, so it cannot have all forms the validator requires. |
