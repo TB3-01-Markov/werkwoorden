@@ -1,4 +1,5 @@
 using System.Globalization;
+using Werkwoorden.Domain.Common;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Domain.Exercises;
@@ -117,25 +118,11 @@ public static class VerbSetPicker
         var candidates = Candidates(all, request);
         var size = request.Random ? request.Count : MaxSetSize;
         var chosen = candidates.Count > size || request.Random
-            ? Shuffle(candidates, random).Take(size).ToList()
+            ? candidates.Shuffled(random).Take(size).ToList()
             : candidates.ToList();
         return new VerbSet(chosen, candidates.Count, candidates.Count < MinUsefulSize);
     }
 
     public static VerbSet Pick(IReadOnlyList<Verb> all, VerbSetRequest request) =>
         Pick(all, request, request.Seed is int seed ? new Random(seed) : new Random());
-
-    /// <summary>Fisher–Yates shuffle into a new list.</summary>
-    public static List<T> Shuffle<T>(IEnumerable<T> items, Random random)
-    {
-        ArgumentNullException.ThrowIfNull(random);
-        var list = items.ToList();
-        for (var i = list.Count - 1; i > 0; i--)
-        {
-            var j = random.Next(i + 1);
-            (list[i], list[j]) = (list[j], list[i]);
-        }
-
-        return list;
-    }
 }

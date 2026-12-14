@@ -1,4 +1,6 @@
+using Werkwoorden.Domain.Common;
 using Werkwoorden.Domain.Grammar;
+using Werkwoorden.Domain.Progress;
 using Werkwoorden.Domain.Verbs;
 
 namespace Werkwoorden.Domain.Exercises;
@@ -56,9 +58,17 @@ public sealed record InvullenText
 }
 
 /// <summary>Chooses the texts for an Invullen session.</summary>
-public static class InvullenPicker
+public sealed class InvullenGenerator : IExerciseGenerator<InvullenText>
 {
     public const int MaxTexts = 5;
+
+    public string Mode => Modes.Invullen;
+
+    public IReadOnlyList<InvullenText> Generate(ExerciseContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        return Pick(context.Texts, context.Request, context.Verbs, context.Random);
+    }
 
     /// <summary>
     /// A theme gives the texts of that theme. Any other set gives random texts of the right level
@@ -76,13 +86,13 @@ public static class InvullenPicker
             var themed = texts.Where(t => string.Equals(t.Theme, theme, StringComparison.OrdinalIgnoreCase)).ToList();
             if (themed.Count > 0)
             {
-                return VerbSetPicker.Shuffle(themed, random).Take(MaxTexts).ToList();
+                return themed.Shuffled(random).Take(MaxTexts).ToList();
             }
         }
 
         var level = request.Filter.Level;
         var ids = setVerbs.Select(v => v.Id).ToHashSet(StringComparer.Ordinal);
-        return VerbSetPicker.Shuffle(texts.Where(t => level is null || t.Level <= level), random)
+        return texts.Where(t => level is null || t.Level <= level).Shuffled(random)
             .OrderByDescending(t => t.Gaps.Count(g => ids.Contains(g.VerbId)))
             .Take(MaxTexts)
             .ToList();

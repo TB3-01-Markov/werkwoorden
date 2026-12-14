@@ -103,28 +103,39 @@ public sealed record VerbFilter
     public static VerbFilter Parse(Func<string, string?> query)
     {
         ArgumentNullException.ThrowIfNull(query);
-        var top = int.TryParse(query("top"), out var n) && TopOptions.Contains(n) ? n : (int?)null;
         return new VerbFilter
         {
             Theme = NullIfEmpty(query("thema")),
-            Kind = query("type")?.ToLowerInvariant() switch
-            {
-                "regelmatig" => VerbKind.Regular,
-                "onregelmatig" => VerbKind.Irregular,
-                "gemengd" => VerbKind.Mixed,
-                _ => null,
-            },
-            Auxiliary = query("hulp")?.ToLowerInvariant() switch
-            {
-                "hebben" => Verbs.Auxiliary.Hebben,
-                "zijn" => Verbs.Auxiliary.Zijn,
-                _ => null,
-            },
+            Kind = ParseKind(query("type")),
+            Auxiliary = ParseAuxiliary(query("hulp")),
             SeparableOnly = query("scheidbaar") is "1" or "true",
-            Level = Enum.TryParse<Level>(query("niveau"), ignoreCase: true, out var level) ? level : null,
-            Top = top,
+            Level = ParseLevel(query("niveau")),
+            Top = ParseTop(query("top")),
         };
     }
+
+    /// <summary>regelmatig / onregelmatig / gemengd; anything else = no filter.</summary>
+    public static VerbKind? ParseKind(string? value) => value?.ToLowerInvariant() switch
+    {
+        "regelmatig" => VerbKind.Regular,
+        "onregelmatig" => VerbKind.Irregular,
+        "gemengd" => VerbKind.Mixed,
+        _ => null,
+    };
+
+    public static Auxiliary? ParseAuxiliary(string? value) => value?.ToLowerInvariant() switch
+    {
+        "hebben" => Verbs.Auxiliary.Hebben,
+        "zijn" => Verbs.Auxiliary.Zijn,
+        _ => null,
+    };
+
+    public static Level? ParseLevel(string? value) =>
+        Enum.TryParse<Level>(value, ignoreCase: true, out var level) && Enum.IsDefined(level) ? level : null;
+
+    /// <summary>Only 50, 100 or 200.</summary>
+    public static int? ParseTop(string? value) =>
+        int.TryParse(value, out var n) && TopOptions.Contains(n) ? n : null;
 
     private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

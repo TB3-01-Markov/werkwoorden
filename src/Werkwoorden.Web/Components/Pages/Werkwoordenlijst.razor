@@ -175,22 +175,22 @@ else
 
     private void OnKind(ChangeEventArgs e) => Update(_filter with
     {
-        Kind = VerbFilter.Parse(k => k == "type" ? e.Value?.ToString() : null).Kind,
+        Kind = VerbFilter.ParseKind(e.Value?.ToString()),
     });
 
     private void OnAux(ChangeEventArgs e) => Update(_filter with
     {
-        Auxiliary = VerbFilter.Parse(k => k == "hulp" ? e.Value?.ToString() : null).Auxiliary,
+        Auxiliary = VerbFilter.ParseAuxiliary(e.Value?.ToString()),
     });
 
     private void OnLevel(ChangeEventArgs e) => Update(_filter with
     {
-        Level = VerbFilter.Parse(k => k == "niveau" ? e.Value?.ToString() : null).Level,
+        Level = VerbFilter.ParseLevel(e.Value?.ToString()),
     });
 
     private void OnTop(ChangeEventArgs e) => Update(_filter with
     {
-        Top = VerbFilter.Parse(k => k == "top" ? e.Value?.ToString() : null).Top,
+        Top = VerbFilter.ParseTop(e.Value?.ToString()),
     });
 
     private void Update(VerbFilter filter)

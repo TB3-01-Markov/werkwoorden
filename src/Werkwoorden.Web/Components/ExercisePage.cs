@@ -28,6 +28,10 @@ public abstract class ExercisePage : ComponentBase
 
     protected bool IsSetLoaded { get; private set; }
 
+    /// <summary>Input for the mode's generator; the random source follows the set's seed.</summary>
+    protected ExerciseContext Context =>
+        new(Request, Set.Verbs, Content.Sentences, Content.Texts, new Random(Request.Seed ?? 0));
+
     /// <summary>The page builds its exercise from <see cref="Request"/> and <see cref="Set"/>.</summary>
     protected abstract void OnSetLoaded();
 
