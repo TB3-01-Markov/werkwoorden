@@ -10,6 +10,7 @@ builder.Services.AddRazorComponents()
 // Content is loaded once at startup and shared by all requests.
 builder.Services.AddSingleton(_ => ContentStore.Load());
 builder.Services.AddScoped<LanguageSettings>();
+builder.Services.AddScoped<BrowserStorage>();
 
 var app = builder.Build();
 
