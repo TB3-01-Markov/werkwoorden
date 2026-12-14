@@ -193,3 +193,32 @@ public class ProgressLoadRaceTests
         Assert.Equal(11, store.Saved!.Points);
     }
 }
+
+public class ProgressServiceAnswerTests
+{
+    [Fact]
+    public async Task Batch_and_single_answers_follow_the_same_rules()
+    {
+        var single = new ProgressService(new InMemoryProgressStore(), TimeProvider.System);
+        var batch = new ProgressService(new InMemoryProgressStore(), TimeProvider.System);
+        Answer[] answers =
+        [
+            new("lopen", "t#0", true, 2), new("lopen", "t#1", true, 2), new("gaan", "t#2", false, 2),
+            new("gaan", "t#3", true, 2), new("zijn", "t#4", true, 2), new("zijn", "t#5", true, 2),
+            new("komen", "t#6", true, 2), new("komen", "t#7", true, 2),
+        ];
+
+        var singleTotal = 0;
+        foreach (var a in answers)
+        {
+            singleTotal += (await single.RecordAnswerAsync(a.VerbId, "invullen", a.ItemId, a.Correct, a.BasePoints)).Points;
+        }
+
+        var batchTotal = await batch.RecordAnswersAsync("invullen", answers, extraPoints: 3);
+
+        Assert.Equal(singleTotal + 3, batchTotal);
+        Assert.Equal(single.Snapshot.Points + 3, batch.Snapshot.Points);
+        Assert.Equal(single.Snapshot.AnswerStreak, batch.Snapshot.AnswerStreak);
+        Assert.Equal(single.Snapshot.Mistakes.Select(m => m.ItemId), batch.Snapshot.Mistakes.Select(m => m.ItemId));
+    }
+}

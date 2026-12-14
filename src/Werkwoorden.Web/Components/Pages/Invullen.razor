@@ -180,7 +180,7 @@ else
         _result = AnswerChecker.CheckText(text, _values, _hinted);
         _earned = await Progress.RecordAnswersAsync(
             Modes.Invullen,
-            _result.Fields.Select(f => (text.GapOf(f.Field).VerbId, $"{text.Id}#{f.Field}", f.IsCorrect, f.Points)),
+            _result.Fields.Select(f => new Answer(text.GapOf(f.Field).VerbId, $"{text.Id}#{f.Field}", f.IsCorrect, f.Points)),
             _result.Perfect ? Werkwoorden.Domain.Scoring.ScoreRules.InvullenPerfectText : 0);
         _sessionPoints += _earned;
     }
