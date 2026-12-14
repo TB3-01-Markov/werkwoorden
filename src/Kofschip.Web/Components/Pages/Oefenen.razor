@@ -2,6 +2,7 @@
 @rendermode InteractiveServer
 @using Kofschip.Content
 @using Kofschip.Domain.Exercises
+@using Kofschip.Domain.Verbs
 @using Kofschip.Web.Services
 @inject ContentStore Content
 @inject LanguageSettings Languages
@@ -12,26 +13,87 @@
 
 <div class="page-intro">
     <h1>What do we learn?</h1>
-    <p>Choose a theme.</p>
+    <p>Choose a theme or a random set.</p>
 </div>
 
-<ul class="theme-list card" aria-label="Themes">
-    @foreach (var theme in Content.Themes)
-    {
-        var count = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id)).Count;
-        var selected = _request.Filter.Theme == theme.Id;
-        <li>
-            <button type="button" class="theme-row @(selected ? "on" : "")" aria-pressed="@(selected ? "true" : "false")"
-                    @onclick="() => SelectTheme(theme.Id)">
-                <span class="theme-text">
-                    <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
-                    <span class="theme-sub">@count verbs</span>
-                </span>
-                <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
-            </button>
-        </li>
-    }
-</ul>
+<div class="segmented stretch" role="group" aria-label="Kind of set">
+    <button type="button" id="tab-themes" aria-pressed="@(!_request.Random ? "true" : "false")" @onclick="ShowThemes">Themes</button>
+    <button type="button" id="tab-random" aria-pressed="@(_request.Random ? "true" : "false")" @onclick="ShowRandom">Random</button>
+</div>
+
+@if (!_request.Random)
+{
+    <ul class="theme-list card" aria-label="Themes">
+        @foreach (var theme in Content.Themes)
+        {
+            var count = VerbSetPicker.Candidates(Content.Verbs, VerbSetRequest.ForTheme(theme.Id)).Count;
+            var selected = _request.Filter.Theme == theme.Id;
+            <li>
+                <button type="button" class="theme-row @(selected ? "on" : "")" aria-pressed="@(selected ? "true" : "false")"
+                        @onclick="() => SelectTheme(theme.Id)">
+                    <span class="theme-text">
+                        <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
+                        <span class="theme-sub">@count verbs</span>
+                    </span>
+                    <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
+                </button>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <section class="card random-panel" aria-label="Random set">
+        <div class="field">
+            <span class="field-label" id="lbl-count">How many verbs</span>
+            <div class="segmented" role="group" aria-labelledby="lbl-count">
+                @foreach (var n in VerbSetRequest.RandomSizes)
+                {
+                    <button type="button" class="count-option" aria-pressed="@(_request.Count == n ? "true" : "false")"
+                            @onclick="() => UpdateRandom(_request with { Count = n })">@n</button>
+                }
+            </div>
+        </div>
+        <div class="field">
+            <span class="field-label" id="lbl-aux">Auxiliary verb</span>
+            <div class="segmented" role="group" aria-labelledby="lbl-aux">
+                <button type="button" aria-pressed="@(_request.Filter.Auxiliary is null ? "true" : "false")"
+                        @onclick="() => UpdateRandom(_request with { Filter = _request.Filter with { Auxiliary = null } })">All</button>
+                <button type="button" aria-pressed="@(_request.Filter.Auxiliary == Auxiliary.Hebben ? "true" : "false")"
+                        @onclick="() => UpdateRandom(_request with { Filter = _request.Filter with { Auxiliary = Auxiliary.Hebben } })">hebben</button>
+                <button type="button" aria-pressed="@(_request.Filter.Auxiliary == Auxiliary.Zijn ? "true" : "false")"
+                        @onclick="() => UpdateRandom(_request with { Filter = _request.Filter with { Auxiliary = Auxiliary.Zijn } })">zijn</button>
+            </div>
+        </div>
+        <label class="check">
+            <input id="random-irregular" type="checkbox" checked="@_request.IrregularOnly"
+                   @onchange="e => UpdateRandom(_request with { IrregularOnly = e.Value is true })" />
+            Irregular verbs only
+        </label>
+        <label class="field">
+            <span class="field-label">Level</span>
+            <select id="random-level" value="@(_request.Filter.Level?.ToString() ?? "")" @onchange="OnLevel">
+                <option value="">All levels</option>
+                <option value="A1">up to A1</option>
+                <option value="A2">up to A2</option>
+                <option value="B1">up to B1</option>
+            </select>
+        </label>
+
+        @if (_set.TooFew)
+        {
+            <p class="warning" role="status">Only @_set.Available verbs match these filters. The exercises will repeat quickly.</p>
+        }
+
+        <ul class="verb-chips" aria-label="Verbs in this set">
+            @foreach (var verb in _set.Verbs)
+            {
+                <li>@verb.DisplayInfinitive</li>
+            }
+        </ul>
+        <button type="button" id="another-set" class="btn" @onclick="AnotherSet">Another set</button>
+    </section>
+}
 
 <div class="start-bar">
     <span class="start-label">Start</span>
@@ -44,6 +106,8 @@
 
 @code {
     private VerbSetRequest _request = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
+    private VerbSet _set = new([], 0, false);
+    private string? _lastTheme;
 
     [SupplyParameterFromQuery(Name = "mode")]
     public string? Mode { get; set; }
@@ -55,6 +119,8 @@
         {
             _request = fromUrl;
         }
+
+        Refresh();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -62,6 +128,7 @@
         if (firstRender && VerbSetRequest.Parse(QueryReader.From(Navigation.Uri)).IsEmpty)
         {
             _request = VerbSetDescriber.Resolve(Navigation.Uri, await Storage.GetAsync(BrowserStorage.LastSetKey));
+            Refresh();
             StateHasChanged();
         }
     }
@@ -69,8 +136,54 @@
     private async Task SelectTheme(string themeId)
     {
         _request = VerbSetRequest.ForTheme(themeId);
-        await Storage.SetAsync(BrowserStorage.LastSetKey, _request.ToQueryString(includeSeed: false));
+        _lastTheme = themeId;
+        Refresh();
+        await Remember();
     }
+
+    private void ShowThemes()
+    {
+        if (_request.Random)
+        {
+            _request = VerbSetRequest.ForTheme(_lastTheme ?? VerbSetDescriber.DefaultTheme);
+            Refresh();
+        }
+    }
+
+    private async Task ShowRandom()
+    {
+        if (!_request.Random)
+        {
+            _lastTheme = _request.Filter.Theme;
+            await UpdateRandom(new VerbSetRequest { Random = true, Count = 10 });
+        }
+    }
+
+    private async Task UpdateRandom(VerbSetRequest request)
+    {
+        _request = request with { Random = true, Seed = System.Random.Shared.Next(1, 1_000_000) };
+        Refresh();
+        await Remember();
+    }
+
+    private Task AnotherSet() => UpdateRandom(_request);
+
+    private Task OnLevel(ChangeEventArgs e) => UpdateRandom(_request with
+    {
+        Filter = _request.Filter with { Level = VerbFilter.Parse(k => k == "niveau" ? e.Value?.ToString() : null).Level },
+    });
+
+    private void Refresh()
+    {
+        if (_request.Random && _request.Seed is null)
+        {
+            _request = _request with { Seed = System.Random.Shared.Next(1, 1_000_000) };
+        }
+
+        _set = VerbSetPicker.Pick(Content.Verbs, _request);
+    }
+
+    private Task Remember() => Storage.SetAsync(BrowserStorage.LastSetKey, _request.ToQueryString(includeSeed: false));
 
     private string Link(string page) => $"{page}?{_request.ToQueryString()}";
 }

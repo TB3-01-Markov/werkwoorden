@@ -11,8 +11,8 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 | US-04 Verb page | done | feature/us-04-verb-page |
 | US-05 Theory | done | feature/us-05-theory |
 | US-06 Choose a theme | done | feature/us-06-themes |
-| US-07 Random set | next | |
-| US-08 Flip a card | todo | |
+| US-07 Random set | done | feature/us-07-random |
+| US-08 Flip a card | next | |
 | US-09 Card toolbar | todo | |
 | US-10 Self-check | todo | |
 | US-11 Icon or translation | todo | |
@@ -32,4 +32,4 @@ MVP = scaffold + US-01 … US-24. One pull request per user story, merged when C
 
 ## Next
 
-US-07: random set (10/20, level, irregular only, hebben/zijn), "Another set" button, warning under 8 verbs.
+US-08: Kaarten — flip a card through picture → infinitive → imperfectum → perfectum → plusquamperfectum; label and dots on every side.
