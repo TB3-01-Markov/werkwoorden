@@ -67,4 +67,25 @@ public sealed class ContentStore
         _translations.TryGetValue(language, out var map) && map.TryGetValue(verbId, out var text) && !string.IsNullOrWhiteSpace(text);
 
     public IEnumerable<string> LoadedTranslationLanguages => _translations.Keys;
+
+    /// <summary>Theory sections in Dutch, ordered.</summary>
+    public IReadOnlyList<UitlegSection> Uitleg { get; init; } = [];
+
+    /// <summary>Reviewed translations of the theory sections.</summary>
+    public IReadOnlyList<UitlegTranslation> UitlegTranslations { get; init; } = [];
+
+    public UitlegSection? FindUitleg(string slug) =>
+        Uitleg.FirstOrDefault(s => string.Equals(s.Slug, slug, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>The translation of a section, only if it was made from the current Dutch version.</summary>
+    public UitlegTranslation? FindUitlegTranslation(string slug, string language)
+    {
+        var section = FindUitleg(slug);
+        return section is null
+            ? null
+            : UitlegTranslations.FirstOrDefault(t =>
+                string.Equals(t.Slug, section.Slug, StringComparison.Ordinal)
+                && string.Equals(t.Language, language, StringComparison.OrdinalIgnoreCase)
+                && t.SourceVersion == section.Version);
+    }
 }
