@@ -2,7 +2,7 @@
 
 MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
 
-> **Status (2026-12-15):** MVP is done, and the findings of the external code review are fixed (#36 – #47, 293 tests).
+> **Status (2026-12-15):** MVP is done; the findings of both external code reviews are fixed (#36 – #47 and #49 – #54, 326 tests).
 >
 > **Status (2026-12-14):** MVP is done. Every step was merged through its own pull request (#1 – #25) after a green CI run.
 
@@ -74,7 +74,7 @@ A second external review ("Werkwoorden — глубокий анализ код�
 | G2 | N-03 search and filters no longer reload the page from the server; N-07 "Again" puts the new seed in the address | #50 | 300 |
 | G3 | Integration tests of the whole site (headers, 404, seed redirect, language links, health check, error page); Data Protection keys on the volume; phone check in CI (informative) | #51, #52 | 313 |
 | G4 | N-05 gap read by screen readers, N-06 NFC answers, N-08 theory links checked on the parsed text, N-09 file name in enum errors; one language list; placeholder test; strict level in addresses; one address per verb page | #53 | 325 |
-| G5 | Content: 22 more plusquamperfectum sentences in Kiezen (4 → 26) and a first Invullen text with plusquamperfectum ("Te laat thuis", theme tijd); the auxiliary of a participle gap is read from the sentence | (this PR) | 326 |
+| G5 | Content: 22 more plusquamperfectum sentences in Kiezen (4 → 26) and a first Invullen text with plusquamperfectum ("Te laat thuis", theme tijd); the auxiliary of a participle gap is read from the sentence | #54 | 326 |
 
 Still open from the second review (see D-109): Flemish *ik ben gezeten / gestaan / gelegen* (D-11); sentences for the 48 verbs that have none and texts for the 77 verbs not in any text; an own deterministic random generator before group competitions; a page to read error reports, and `DateTimeOffset` in SQLite, before v2.
 
