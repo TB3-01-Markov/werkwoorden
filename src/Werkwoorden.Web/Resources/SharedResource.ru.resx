@@ -136,6 +136,7 @@
   <data name="Set_Filtered" xml:space="preserve"><value>Набор по фильтрам</value></data>
   <data name="Set_Random" xml:space="preserve"><value>Случайные · {0}</value></data>
   <data name="Set_Selection" xml:space="preserve"><value>Твоя подборка</value></data>
+  <data name="Sets_DoubleClick" xml:space="preserve"><value>Совет: двойной щелчок по теме — сразу начать.</value></data>
   <data name="Sets_Intro" xml:space="preserve"><value>Выбери тему или случайный набор.</value></data>
   <data name="Sets_Kind" xml:space="preserve"><value>Тип набора</value></data>
   <data name="Sets_Title" xml:space="preserve"><value>Что учим?</value></data>

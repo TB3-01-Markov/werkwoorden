@@ -7,6 +7,9 @@ public sealed record Theme
 
     public required IReadOnlyDictionary<string, string> Names { get; init; }
 
+    /// <summary>OpenMoji hexcode of the theme's picture (file icons/{Icon}.svg), or null.</summary>
+    public string? Icon { get; init; }
+
     public string Name(string language) =>
         Names.TryGetValue(language, out var name) ? name
         : Names.TryGetValue("en", out var en) ? en

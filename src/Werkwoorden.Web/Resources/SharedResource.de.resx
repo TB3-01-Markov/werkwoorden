@@ -136,6 +136,7 @@
   <data name="Set_Filtered" xml:space="preserve"><value>Gefiltertes Set</value></data>
   <data name="Set_Random" xml:space="preserve"><value>Zufällig · {0}</value></data>
   <data name="Set_Selection" xml:space="preserve"><value>Deine Auswahl</value></data>
+  <data name="Sets_DoubleClick" xml:space="preserve"><value>Tipp: Doppelklick auf ein Thema startet sofort.</value></data>
   <data name="Sets_Intro" xml:space="preserve"><value>Wähle ein Thema oder ein zufälliges Set.</value></data>
   <data name="Sets_Kind" xml:space="preserve"><value>Art des Sets</value></data>
   <data name="Sets_Title" xml:space="preserve"><value>Was lernen wir?</value></data>

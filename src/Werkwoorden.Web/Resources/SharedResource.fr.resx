@@ -136,6 +136,7 @@
   <data name="Set_Filtered" xml:space="preserve"><value>Série filtrée</value></data>
   <data name="Set_Random" xml:space="preserve"><value>Aléatoire · {0}</value></data>
   <data name="Set_Selection" xml:space="preserve"><value>Ta sélection</value></data>
+  <data name="Sets_DoubleClick" xml:space="preserve"><value>Astuce : double-clique sur un thème pour commencer tout de suite.</value></data>
   <data name="Sets_Intro" xml:space="preserve"><value>Choisis un thème ou une série aléatoire.</value></data>
   <data name="Sets_Kind" xml:space="preserve"><value>Type de série</value></data>
   <data name="Sets_Title" xml:space="preserve"><value>Qu’est-ce qu’on apprend ?</value></data>
