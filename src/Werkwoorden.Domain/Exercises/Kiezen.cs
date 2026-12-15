@@ -13,6 +13,8 @@ public sealed record KiezenQuestion(Sentence Sentence, Verb Verb, IReadOnlyList<
     /// <summary>
     /// The auxiliary the correct answer uses: found from the sentence's tense and subject,
     /// so "Why?" can name hebben or zijn without guessing from spelling. Null in imperfectum.
+    /// When the gap is the participle, the auxiliary is the one written in the sentence
+    /// ("Ik ben gisteren naar huis {0}." → zijn), also for verbs that take both.
     /// </summary>
     public Auxiliary? CorrectAuxiliary
     {
@@ -31,7 +33,7 @@ public sealed record KiezenQuestion(Sentence Sentence, Verb Verb, IReadOnlyList<
                 }
             }
 
-            return Verb.Auxiliaries.Count == 1 ? Verb.Auxiliaries[0] : null;
+            return Verb.Auxiliaries.Count == 1 ? Verb.Auxiliaries[0] : Sentence.AuxiliaryInText(Verb);
         }
     }
 }

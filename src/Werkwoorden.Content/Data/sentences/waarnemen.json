@@ -64,5 +64,18 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0158",
+    "verb": "zien",
+    "tense": "plusquamperfectum",
+    "subject": "ik",
+    "text": "Ik {0} die film al twee keer gezien.",
+    "answers": [
+      [
+        "had"
+      ]
+    ],
+    "level": "B1"
   }
 ]

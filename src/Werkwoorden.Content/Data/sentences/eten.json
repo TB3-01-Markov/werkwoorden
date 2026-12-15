@@ -102,5 +102,18 @@
       ]
     ],
     "level": "B1"
+  },
+  {
+    "id": "s-0142",
+    "verb": "drinken",
+    "tense": "plusquamperfectum",
+    "subject": "hij",
+    "text": "Hij had te veel koffie {0} en kon niet slapen.",
+    "answers": [
+      [
+        "gedronken"
+      ]
+    ],
+    "level": "B1"
   }
 ]

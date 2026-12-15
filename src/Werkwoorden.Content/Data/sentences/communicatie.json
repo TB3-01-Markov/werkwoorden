@@ -102,5 +102,31 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0146",
+    "verb": "schrijven",
+    "tense": "plusquamperfectum",
+    "subject": "ik",
+    "text": "Ik {0} hem al een brief geschreven voordat hij belde.",
+    "answers": [
+      [
+        "had"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0153",
+    "verb": "bellen",
+    "tense": "plusquamperfectum",
+    "subject": "ik",
+    "text": "Ik had haar drie keer {0}, maar ze nam niet op.",
+    "answers": [
+      [
+        "gebeld"
+      ]
+    ],
+    "level": "B1"
   }
 ]

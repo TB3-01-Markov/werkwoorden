@@ -36,6 +36,26 @@ public sealed partial record Sentence
 
     public IReadOnlyList<TextSegment> Segments => Split(Text);
 
+    /// <summary>
+    /// The auxiliary written in the text (outside the gaps) for a perfect tense: "Ik ben … {0}." → zijn.
+    /// Null when none or more than one of the verb's auxiliaries appears. The validator requires exactly
+    /// one for a participle gap of a verb that takes both hebben and zijn.
+    /// </summary>
+    public Auxiliary? AuxiliaryInText(Verb verb)
+    {
+        ArgumentNullException.ThrowIfNull(verb);
+        if (Tense == Tense.Imperfectum)
+        {
+            return null;
+        }
+
+        var words = WordRegex().Matches(PlaceholderRegex().Replace(Text, " ")).Select(m => m.Value.ToLowerInvariant()).ToHashSet();
+        var found = verb.Auxiliaries
+            .Where(a => FormBuilder.AuxiliaryForm(a, Tense, Subject).Options.Any(words.Contains))
+            .ToList();
+        return found.Count == 1 ? found[0] : null;
+    }
+
     /// <summary>Numbers of all placeholders in the text, in order of appearance.</summary>
     public static IReadOnlyList<int> Placeholders(string text) =>
         PlaceholderRegex().Matches(text).Select(m => int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture)).ToList();
@@ -93,4 +113,7 @@ public sealed partial record Sentence
 
     [GeneratedRegex(@"\{(\d+)\}")]
     private static partial Regex PlaceholderRegex();
+
+    [GeneratedRegex(@"\p{L}+")]
+    private static partial Regex WordRegex();
 }

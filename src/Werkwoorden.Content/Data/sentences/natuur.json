@@ -89,5 +89,31 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0149",
+    "verb": "regenen",
+    "tense": "plusquamperfectum",
+    "subject": "het",
+    "text": "Het {0} de hele nacht geregend, dus het gras was nat.",
+    "answers": [
+      [
+        "had"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0150",
+    "verb": "vallen",
+    "tense": "plusquamperfectum",
+    "subject": "hij",
+    "text": "Hij was op het ijs {0} en had pijn aan zijn been.",
+    "answers": [
+      [
+        "gevallen"
+      ]
+    ],
+    "level": "B1"
   }
 ]

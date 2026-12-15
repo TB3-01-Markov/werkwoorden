@@ -130,6 +130,15 @@ public class CorrectAuxiliaryTests
         Assert.Contains(options, o => o.Text == "was" && o.Error == ErrorType.OtherTense);
     }
 
+    /// <summary>Second review §5: a participle gap of a verb with both auxiliaries takes the one in the sentence.</summary>
+    [Fact]
+    public void Participle_gap_takes_the_auxiliary_written_in_the_sentence()
+    {
+        var lopen = Store.Sentences.Single(s => s.Id == "s-0016");
+
+        Assert.Equal(Werkwoorden.Domain.Verbs.Auxiliary.Zijn, Question(lopen.Id).CorrectAuxiliary);
+    }
+
     [Fact]
     public void Imperfectum_has_no_auxiliary()
     {

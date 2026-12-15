@@ -64,5 +64,18 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0159",
+    "verb": "opstaan",
+    "tense": "plusquamperfectum",
+    "subject": "hij",
+    "text": "Hij was om zes uur {0} en zat om zeven uur in de trein.",
+    "answers": [
+      [
+        "opgestaan"
+      ]
+    ],
+    "level": "B1"
   }
 ]

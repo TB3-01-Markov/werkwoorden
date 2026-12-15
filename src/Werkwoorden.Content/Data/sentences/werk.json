@@ -50,5 +50,18 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0145",
+    "verb": "werken",
+    "tense": "plusquamperfectum",
+    "subject": "zij",
+    "text": "Ze had de hele nacht {0} en was erg moe.",
+    "answers": [
+      [
+        "gewerkt"
+      ]
+    ],
+    "level": "B1"
   }
 ]
