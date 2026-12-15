@@ -28,6 +28,20 @@ jobs:
       - name: Test
         run: dotnet test Werkwoorden.slnx --no-build --configuration Release --verbosity normal
 
+  # The same tests on Windows: most contributors (and the author's laptop) run Windows, where paths have drive
+  # letters, backslashes and spaces ("C:\Users\Markov Kostiantyn").
+  windows-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          global-json-file: global.json
+
+      - name: Build and test
+        run: dotnet test Werkwoorden.slnx --configuration Release
+
   # Layout check on a phone-sized screen (tools/phone-check.py). Informative: a failure is shown but does not
   # block the pull request.
   phone-check:
