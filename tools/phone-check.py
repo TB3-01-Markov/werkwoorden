@@ -9,6 +9,7 @@ parser.add_argument("--chrome", default="/usr/bin/google-chrome" if os.path.exis
                     help="Chrome executable (default: /usr/bin/google-chrome if present)")
 parser.add_argument("--shots", default=tempfile.gettempdir(), help="folder for screenshots")
 args = parser.parse_args()
+gha = os.environ.get("GITHUB_ACTIONS") == "true"   # in CI, problems also become annotations on the check
 base = args.base.rstrip("/")
 pages = ["/", "/oefenen", "/kaarten?thema=beweging", "/kiezen?thema=beweging&seed=3", "/invullen?thema=beweging",
          "/werkwoorden", "/werkwoorden/lopen", "/uitleg", "/uitleg/kofschip", "/over", "/nope"]
@@ -34,7 +35,12 @@ with sync_playwright() as p:
         pg.screenshot(path=os.path.join(args.shots, f"werkwoorden-shots-{name}.png"), full_page=False)
         print(path, "overflow:", r["over"], "small:", r["small"])
         problems += (r["over"] > 0) + len(r["small"])
+        if gha and (r["over"] > 0 or r["small"]):
+            print(f"::warning title=phone-check {path}::overflow {r['over']} px, small targets {r['small']}")
     print("js errors:", errors[:3])
+    if gha:
+        for error in errors[:5]:
+            print(f"::warning title=phone-check script error::{error}")
     b.close()
 # Exit code for CI: 1 when a page scrolls sideways, a touch target is too small, or a script failed.
 sys.exit(1 if problems or errors else 0)
