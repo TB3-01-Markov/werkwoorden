@@ -48,4 +48,13 @@ public class AnswerCheckerTests
         Assert.False(withMistake.Perfect);
         Assert.Equal((text.FieldCount - 2) * 2 + 1, withMistake.Points);
     }
+
+    /// <summary>"ë" typed as e + combining diaeresis is the same answer (second review, N-06).</summary>
+    [Fact]
+    public void Decomposed_trema_is_a_correct_answer_without_a_note()
+    {
+        var decomposed = "ge\u0065\u0308indigd";
+
+        Assert.Equal(FieldVerdict.Correct, AnswerChecker.Check(decomposed, ["geëindigd"]));
+    }
 }

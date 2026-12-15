@@ -157,12 +157,12 @@ public class ContentValidatorTests
     {
         if (valid)
         {
-            Assert.Equal(Tense.Perfectum, ContentLoader.ParseEnum<Tense>(value, "x", "tense"));
+            Assert.Equal(Tense.Perfectum, ContentLoader.ParseEnum<Tense>(value, "verbs.json: 'x'", "tense"));
         }
         else
         {
-            var ex = Assert.Throws<ContentException>(() => ContentLoader.ParseEnum<Tense>(value, "x", "tense"));
-            Assert.Equal($"'x': invalid tense '{value}'.", ex.Message);
+            var ex = Assert.Throws<ContentException>(() => ContentLoader.ParseEnum<Tense>(value, "verbs.json: 'x'", "tense"));
+            Assert.Equal($"verbs.json: 'x': invalid tense '{value}'.", ex.Message);
         }
     }
 

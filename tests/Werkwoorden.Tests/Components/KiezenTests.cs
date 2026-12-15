@@ -148,6 +148,16 @@ public class KiezenTests : BunitContext
     }
 
     [Fact]
+    public void The_gap_is_read_out_by_screen_readers()
+    {
+        var cut = Render<Kiezen>();
+
+        var gap = cut.Find(".sentence .gap");
+        Assert.Null(gap.GetAttribute("aria-label"));
+        Assert.Equal("gap", gap.QuerySelector(".visually-hidden")!.TextContent.Trim().ToLowerInvariant());
+    }
+
+    [Fact]
     public void Auto_next_can_be_switched_off()
     {
         this.Timing().AutoNextDelayMs = 10;

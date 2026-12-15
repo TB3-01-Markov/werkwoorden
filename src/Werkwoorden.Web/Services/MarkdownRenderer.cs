@@ -26,6 +26,36 @@ public static class MarkdownRenderer
 
     public static MarkupString Render(string markdown) => new(Cache.GetOrAdd(markdown ?? string.Empty, ToSafeHtml));
 
+    /// <summary>
+    /// What the renderer would have to remove from <paramref name="markdown"/>: unsafe links (inline, reference
+    /// and automatic) and attributes other than an id. The tests run this on every theory text, so content
+    /// never relies on the second line of defence (second review, N-08).
+    /// </summary>
+    public static IReadOnlyList<string> UnsafeParts(string markdown)
+    {
+        var problems = new List<string>();
+        foreach (var node in Markdown.Parse(markdown ?? string.Empty, Pipeline).Descendants())
+        {
+            if (node.TryGetAttributes() is { } attributes
+                && (attributes.Classes is { Count: > 0 } || attributes.Properties is { Count: > 0 }))
+            {
+                problems.Add($"attributes on line {node.Line + 1}");
+            }
+
+            switch (node)
+            {
+                case LinkInline link when !Werkwoorden.Content.ContentValidator.IsSafeLink(link.Url):
+                    problems.Add($"link '{link.Url}' on line {node.Line + 1}");
+                    break;
+                case AutolinkInline autolink when autolink.IsEmail || !Werkwoorden.Content.ContentValidator.IsSafeLink(autolink.Url):
+                    problems.Add($"automatic link '{autolink.Url}' on line {node.Line + 1}");
+                    break;
+            }
+        }
+
+        return problems;
+    }
+
     private static string ToSafeHtml(string markdown)
     {
         var document = Markdown.Parse(markdown, Pipeline);

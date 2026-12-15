@@ -15,7 +15,8 @@
             }
             else
             {
-                <span class="gap" aria-label="@L["Gap"]">&nbsp;</span>
+                @* aria-label on a span without a role is ignored by screen readers (N-05): hidden text is read. *@
+                <span class="gap"><span class="visually-hidden">@L["Gap"]</span>&nbsp;</span>
             }
         }
     </p>

@@ -14,7 +14,7 @@ public static partial class ContentValidator
     public const int MinVerbsPerTheme = 8;
 
     /// <summary>Languages every theory section and explanation must be translated into.</summary>
-    public static readonly IReadOnlyList<string> EnabledLanguages = ["en", "fr", "de", "es", "ru", "uk"];
+    public static IReadOnlyList<string> EnabledLanguages => Domain.Languages.Translation;
 
     /// <param name="iconDirectory">Folder with the icon SVGs; null skips the icon check.</param>
     public static IReadOnlyList<string> Validate(ContentStore content, string? iconDirectory = null)

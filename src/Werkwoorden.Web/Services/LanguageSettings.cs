@@ -11,7 +11,7 @@ namespace Werkwoorden.Web.Services;
 public sealed class LanguageSettings
 {
     /// <summary>Interface languages, in the order of the language switcher.</summary>
-    public static readonly IReadOnlyList<string> InterfaceLanguages = ["nl", "en", "fr", "de", "es", "ru", "uk"];
+    public static IReadOnlyList<string> InterfaceLanguages => Domain.Languages.Interface;
 
     public const string DefaultInterfaceLanguage = "en";
 

@@ -164,20 +164,16 @@ internal static class ContentLoader
         {
             throw new ContentException($"{fileName}: invalid JSON at line {ex.LineNumber + 1}: {ex.Message}", ex);
         }
-        catch (ContentException ex)
-        {
-            // Thrown while converting a record (e.g. a bad enum value): add the file name once.
-            throw new ContentException($"{fileName}: {ex.Message}", ex);
-        }
 
         return result ?? throw new ContentException($"{fileName}: file is empty.");
     }
 
-    internal static T ParseEnum<T>(string? value, string id, string field)
+    /// <param name="where">File and record for the message, e.g. "verbs.json: 'lopen'".</param>
+    internal static T ParseEnum<T>(string? value, string where, string field)
         where T : struct, Enum =>
         // Names only: Enum.TryParse also accepts numbers ("7") and lists ("a, b") that are no member.
         !string.IsNullOrEmpty(value) && char.IsLetter(value[0]) && value.All(char.IsLetterOrDigit)
             && Enum.TryParse<T>(value, ignoreCase: true, out var result) && Enum.IsDefined(result)
             ? result
-            : throw new ContentException($"'{id}': invalid {field} '{value}'.");
+            : throw new ContentException($"{where}: invalid {field} '{value}'.");
 }

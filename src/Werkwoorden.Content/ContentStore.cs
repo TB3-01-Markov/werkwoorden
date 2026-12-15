@@ -10,7 +10,7 @@ namespace Werkwoorden.Content;
 public sealed class ContentStore
 {
     /// <summary>Languages that verb translations exist for (MVP).</summary>
-    public static readonly IReadOnlyList<string> TranslationLanguages = ["en", "fr", "de", "es", "ru", "uk"];
+    public static IReadOnlyList<string> TranslationLanguages => Domain.Languages.Translation;
 
     private readonly Dictionary<string, Verb> _verbsById;
     private readonly Dictionary<string, Theme> _themesById;

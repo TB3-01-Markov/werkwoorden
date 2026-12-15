@@ -88,6 +88,15 @@ public sealed class SiteTests(SiteFactory factory) : IClassFixture<SiteFactory>
     }
 
     [Fact]
+    public async Task A_verb_page_has_one_address()
+    {
+        var response = await _client.GetAsync(new Uri("/werkwoorden/LOPEN", UriKind.Relative));
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.Equal("/werkwoorden/lopen", response.Headers.Location!.AbsolutePath);
+    }
+
+    [Fact]
     public async Task Health_check_reports_healthy()
     {
         var response = await _client.GetAsync(new Uri("/healthz", UriKind.Relative));

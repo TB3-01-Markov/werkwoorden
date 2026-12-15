@@ -54,6 +54,58 @@ public class LocalizationTests : BunitContext
         }
     }
 
+    private static System.Text.Json.JsonElement StringTable() =>
+        System.Text.Json.JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(ResourceDirectory(), "..", "..", "..", "tools", "i18n", "strings.json"))).RootElement;
+
+    /// <summary>Every text has exactly the site's languages (Werkwoorden.Domain.Languages).</summary>
+    [Fact]
+    public void String_table_has_the_sites_languages()
+    {
+        foreach (var entry in StringTable().EnumerateObject())
+        {
+            Assert.Equal(
+                Werkwoorden.Domain.Languages.Interface.Order(),
+                entry.Value.EnumerateObject().Select(p => p.Name).Order());
+        }
+    }
+
+    /// <summary>
+    /// The same {0}, {1} … in every language, and no stray brace: a "{" in a translation would throw a
+    /// FormatException and break the page (second review).
+    /// </summary>
+    [Fact]
+    public void Placeholders_match_in_every_language()
+    {
+        var problems = new List<string>();
+        foreach (var entry in StringTable().EnumerateObject())
+        {
+            var english = Placeholders(entry.Value.GetProperty("en").GetString()!);
+            foreach (var text in entry.Value.EnumerateObject())
+            {
+                var value = text.Value.GetString()!;
+                if (!Placeholders(value).SetEquals(english))
+                {
+                    problems.Add($"{entry.Name} ({text.Name}): placeholders differ from English");
+                }
+
+                try
+                {
+                    _ = string.Format(CultureInfo.InvariantCulture, value, "a", "b", "c", "d", "e");
+                }
+                catch (FormatException)
+                {
+                    problems.Add($"{entry.Name} ({text.Name}): not a valid format string");
+                }
+            }
+        }
+
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    private static HashSet<string> Placeholders(string text) =>
+        System.Text.RegularExpressions.Regex.Matches(text, @"\{\d+[^}]*\}").Select(m => m.Value).ToHashSet();
+
     [Fact]
     public void No_string_is_left_empty()
     {

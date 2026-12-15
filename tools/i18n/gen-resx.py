@@ -10,7 +10,6 @@ import os
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LANGS = ["en", "nl", "fr", "de", "es", "ru", "uk"]
 HEAD = """<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
@@ -20,6 +19,8 @@ HEAD = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 strings = json.load(open(os.path.join(ROOT, "tools", "i18n", "strings.json"), encoding="utf-8"))
+# The languages come from the texts themselves (the C# list is Werkwoorden.Domain.Languages; a test keeps them equal).
+LANGS = list(next(iter(strings.values())).keys())
 out = os.path.join(ROOT, "src", "Werkwoorden.Web", "Resources")
 for lang in LANGS:
     missing = [k for k, v in strings.items() if not v.get(lang, "").strip()]
