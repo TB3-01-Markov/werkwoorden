@@ -71,7 +71,8 @@ A second external review ("Werkwoorden — глубокий анализ код�
 | Step | What | PR | Tests |
 |------|------|----|-------|
 | G1 | N-01 a reset could be undone by another tab; N-02 progress of a newer format or with one broken entry was wiped; N-04 non-ASCII return address gave 500 | #49 | 299 |
-| G2 | N-03 search and filters no longer reload the page from the server; N-07 "Again" puts the new seed in the address | (this PR) | 300 |
+| G2 | N-03 search and filters no longer reload the page from the server; N-07 "Again" puts the new seed in the address | #50 | 300 |
+| G3 | Integration tests of the whole site (headers, 404, seed redirect, language links, health check, error page); Data Protection keys on the volume; phone check in CI (informative) | (this PR) | 313 |
 
 ## Next
 
@@ -80,4 +81,5 @@ v2, starting with US-25 (accounts). Before that: deploy to velixir. Checklist:
 - a persistent volume for SQLite and `ConnectionStrings__Werkwoorden="Data Source=/data/werkwoorden.db"` (the site does not start if the folder is missing, D-94);
 - `Hosting__KnownProxies__0=<proxy address>` or `Hosting__TrustAllProxies=true` (D-93);
 - `AllowedHosts=<the site's domain>`;
+- `DataProtection__KeysPath=/data/keys` (needed before accounts, D-104);
 - health check on `/healthz`.

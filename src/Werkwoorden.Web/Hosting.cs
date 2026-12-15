@@ -1,4 +1,5 @@
 using System.Net;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 
 namespace Werkwoorden.Web;
@@ -28,6 +29,14 @@ public static class Hosting
                 options.KnownProxies.Add(IPAddress.Parse(proxy));
             }
         });
+        // Data Protection keys (antiforgery now, sign-in cookies with accounts in v2). In a container the default
+        // folder is lost at every deploy, so on a hosting they go to the persistent volume: DataProtection:KeysPath.
+        var dataProtection = services.AddDataProtection().SetApplicationName("Werkwoorden");
+        if (configuration["DataProtection:KeysPath"] is { Length: > 0 } keysPath)
+        {
+            dataProtection.PersistKeysToFileSystem(Directory.CreateDirectory(keysPath));
+        }
+
         return services;
     }
 
