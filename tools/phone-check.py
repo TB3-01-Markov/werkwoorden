@@ -1,7 +1,7 @@
 # Checks every MVP page at 360 px: no horizontal scrolling, touch targets >= 44 px, no JS errors.
 # Usage: run the site, then: python3 tools/phone-check.py [--base URL] [--chrome PATH] [--shots DIR]
 # Needs: pip install playwright, and Chrome (or omit --chrome to use Playwright's own Chromium).
-import argparse, os, tempfile
+import argparse, os, sys, tempfile
 from playwright.sync_api import sync_playwright
 parser = argparse.ArgumentParser(description="Phone layout check for every MVP page.")
 parser.add_argument("--base", default="http://localhost:5199", help="address of the running site")
@@ -17,6 +17,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 360, "height": 740}, device_scale_factor=1, is_mobile=True, has_touch=True)
     pg = ctx.new_page()
     errors = []
+    problems = 0
     pg.on("pageerror", lambda e: errors.append(str(e)))
     for path in pages:
         pg.goto(base + path, wait_until="networkidle")
@@ -32,5 +33,8 @@ with sync_playwright() as p:
         name = path.strip("/").replace("/", "_").replace("?", "_").replace("&", "_").replace("=", "-") or "home"
         pg.screenshot(path=os.path.join(args.shots, f"werkwoorden-shots-{name}.png"), full_page=False)
         print(path, "overflow:", r["over"], "small:", r["small"])
+        problems += (r["over"] > 0) + len(r["small"])
     print("js errors:", errors[:3])
     b.close()
+# Exit code for CI: 1 when a page scrolls sideways, a touch target is too small, or a script failed.
+sys.exit(1 if problems or errors else 0)
