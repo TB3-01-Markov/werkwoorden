@@ -16,7 +16,7 @@
     "themes": [
       "basis"
     ],
-    "icon": null,
+    "icon": "1F9D8",
     "example": "Gisteren was ik moe."
   },
   {
@@ -37,7 +37,7 @@
       "basis",
       "dingen"
     ],
-    "icon": null,
+    "icon": "1F45B",
     "example": "Vroeger had ik een hond."
   },
   {
@@ -58,7 +58,7 @@
       "basis",
       "tijd"
     ],
-    "icon": null,
+    "icon": "1F98B",
     "example": "In de winter werd het vroeg donker."
   },
   {
@@ -101,7 +101,7 @@
       "basis",
       "beweging"
     ],
-    "icon": null,
+    "icon": "1F44B",
     "example": "Hij kwam te laat op zijn werk."
   },
   {
@@ -121,7 +121,7 @@
     "themes": [
       "basis"
     ],
-    "icon": null,
+    "icon": "1F528",
     "example": "Ik deed de deur dicht."
   },
   {
@@ -183,7 +183,7 @@
     "themes": [
       "modaal"
     ],
-    "icon": null,
+    "icon": "1F4AA",
     "example": "Ik kon niet slapen."
   },
   {
@@ -203,7 +203,7 @@
     "themes": [
       "modaal"
     ],
-    "icon": null,
+    "icon": "2757",
     "example": "Ik moest lang wachten."
   },
   {
@@ -223,7 +223,7 @@
     "themes": [
       "modaal"
     ],
-    "icon": null,
+    "icon": "1F64B",
     "example": "Ze wilde een nieuwe fiets."
   },
   {
@@ -243,7 +243,7 @@
     "themes": [
       "modaal"
     ],
-    "icon": null,
+    "icon": "2705",
     "example": "Ik mocht niet naar buiten."
   },
   {
@@ -303,7 +303,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "1F4A1",
     "example": "Ik wist het antwoord niet."
   },
   {
@@ -364,7 +364,7 @@
     "themes": [
       "dingen"
     ],
-    "icon": null,
+    "icon": "270A",
     "example": "Ik nam de bus naar het centrum."
   },
   {
@@ -405,7 +405,7 @@
       "modaal",
       "tijd"
     ],
-    "icon": null,
+    "icon": "2693",
     "example": "Op zondag bleven we thuis."
   },
   {
@@ -487,7 +487,7 @@
       "dingen",
       "denken"
     ],
-    "icon": null,
+    "icon": "1F50E",
     "example": "Ik vond mijn sleutels niet."
   },
   {
@@ -589,7 +589,7 @@
     "themes": [
       "modaal"
     ],
-    "icon": null,
+    "icon": "1FA81",
     "example": "Hij liet zijn telefoon thuis."
   },
   {
@@ -671,7 +671,7 @@
     "themes": [
       "dingen"
     ],
-    "icon": null,
+    "icon": "1F4E6",
     "example": "Hij bracht de kinderen naar school."
   },
   {
@@ -793,7 +793,7 @@
       "relaties",
       "werk"
     ],
-    "icon": null,
+    "icon": "1F6DF",
     "example": "Mijn buurman hielp me."
   },
   {
@@ -814,7 +814,7 @@
       "tijd",
       "werk"
     ],
-    "icon": null,
+    "icon": "1F6A6",
     "example": "De les begon om negen uur."
   },
   {
@@ -835,7 +835,7 @@
       "denken",
       "relaties"
     ],
-    "icon": null,
+    "icon": "1FAC2",
     "example": "Ik kende hem niet."
   },
   {
@@ -856,7 +856,7 @@
       "dingen",
       "winkel"
     ],
-    "icon": null,
+    "icon": "1F4E5",
     "example": "Ik haalde brood bij de bakker."
   },
   {
@@ -876,7 +876,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "1F4DC",
     "example": "Opa vertelde een verhaal."
   },
   {
@@ -916,7 +916,7 @@
     "themes": [
       "school"
     ],
-    "icon": null,
+    "icon": "1F9D1-200D-1F393",
     "example": "Ik leerde elke dag Nederlands."
   },
   {
@@ -937,7 +937,7 @@
       "dingen",
       "werk"
     ],
-    "icon": null,
+    "icon": "1F527",
     "example": "Ik gebruikte een woordenboek."
   },
   {
@@ -1018,7 +1018,7 @@
     "themes": [
       "school"
     ],
-    "icon": null,
+    "icon": "1F3AF",
     "example": "Ik probeerde het nog een keer."
   },
   {
@@ -1079,7 +1079,7 @@
     "themes": [
       "modaal"
     ],
-    "icon": null,
+    "icon": "1F937",
     "example": "Ik hoefde niet te werken."
   },
   {
@@ -1099,7 +1099,7 @@
     "themes": [
       "tijd"
     ],
-    "icon": null,
+    "icon": "1F4A5",
     "example": "Wat gebeurde er gisteren?"
   },
   {
@@ -1120,7 +1120,7 @@
       "gevoel",
       "lichaam"
     ],
-    "icon": null,
+    "icon": "1FAF6",
     "example": "Ik voelde me niet goed."
   },
   {
@@ -1141,7 +1141,7 @@
       "school",
       "denken"
     ],
-    "icon": null,
+    "icon": "1F9E9",
     "example": "Ik begreep de vraag niet."
   },
   {
@@ -1162,7 +1162,7 @@
       "natuur",
       "beweging"
     ],
-    "icon": null,
+    "icon": "1F342",
     "example": "Ik viel van de trap."
   },
   {
@@ -1204,7 +1204,7 @@
       "relaties",
       "tijd"
     ],
-    "icon": null,
+    "icon": "1F9EC",
     "example": "Mijn opa leefde lang."
   },
   {
@@ -1246,7 +1246,7 @@
       "school",
       "denken"
     ],
-    "icon": null,
+    "icon": "1FAE5",
     "example": "Ik vergat mijn sleutels."
   },
   {
@@ -1288,7 +1288,7 @@
       "denken",
       "waarnemen"
     ],
-    "icon": null,
+    "icon": "1F46F",
     "example": "Het leek een goed idee."
   },
   {
@@ -1330,7 +1330,7 @@
       "positie",
       "dingen"
     ],
-    "icon": null,
+    "icon": "1F4CC",
     "example": "Ik zette de vaas op tafel."
   },
   {
@@ -1351,7 +1351,7 @@
       "modaal",
       "gevoel"
     ],
-    "icon": null,
+    "icon": "1F981",
     "example": "Ik durfde het niet te zeggen."
   },
   {
@@ -1392,7 +1392,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "1F64F",
     "example": "Ik geloofde hem niet."
   },
   {
@@ -1413,7 +1413,7 @@
       "positie",
       "dingen"
     ],
-    "icon": null,
+    "icon": "1FAF3",
     "example": "Ik legde het boek op de kast."
   },
   {
@@ -1433,7 +1433,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "1F3F7",
     "example": "Ze noemden hun zoon Lucas."
   },
   {
@@ -1497,7 +1497,7 @@
     "themes": [
       "winkel"
     ],
-    "icon": null,
+    "icon": "1F3EA",
     "example": "Hij verkocht zijn oude auto."
   },
   {
@@ -1518,7 +1518,7 @@
       "positie",
       "communicatie"
     ],
-    "icon": null,
+    "icon": "2049",
     "example": "Ik stelde een vraag."
   },
   {
@@ -1538,7 +1538,7 @@
     "themes": [
       "dagritme"
     ],
-    "icon": null,
+    "icon": "23F0",
     "example": "Ik stond om zes uur op."
   },
   {
@@ -1581,7 +1581,7 @@
       "gevoel",
       "reizen"
     ],
-    "icon": null,
+    "icon": "1F494",
     "example": "Ik miste de trein."
   },
   {
@@ -1601,7 +1601,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "1F5F3",
     "example": "Ik koos de rode jas."
   },
   {
@@ -1682,7 +1682,7 @@
     "themes": [
       "winkel"
     ],
-    "icon": null,
+    "icon": "1F501",
     "example": "Ik leende geld van mijn broer."
   },
   {
@@ -1722,7 +1722,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "21A9",
     "example": "Hij antwoordde niet."
   },
   {
@@ -1742,7 +1742,7 @@
     "themes": [
       "relaties"
     ],
-    "icon": null,
+    "icon": "1F9F8",
     "example": "Zij zorgde voor haar moeder."
   },
   {
@@ -1783,7 +1783,7 @@
       "lichaam",
       "tijd"
     ],
-    "icon": null,
+    "icon": "1FAA6",
     "example": "Zijn opa stierf in 2015."
   },
   {
@@ -1929,7 +1929,7 @@
     "themes": [
       "positie"
     ],
-    "icon": null,
+    "icon": "1FA9D",
     "example": "De jas hing aan de muur."
   },
   {
@@ -1950,7 +1950,7 @@
     "themes": [
       "tijd"
     ],
-    "icon": null,
+    "icon": "1F504",
     "example": "Alles veranderde na de verhuizing."
   },
   {
@@ -1990,7 +1990,7 @@
     "themes": [
       "sport"
     ],
-    "icon": null,
+    "icon": "1F4C9",
     "example": "Ik verloor mijn portemonnee."
   },
   {
@@ -2032,7 +2032,7 @@
     "themes": [
       "lichaam"
     ],
-    "icon": null,
+    "icon": "1F9F1",
     "example": "Ik brak mijn arm."
   },
   {
@@ -2093,7 +2093,7 @@
     "themes": [
       "dingen"
     ],
-    "icon": null,
+    "icon": "1F392",
     "example": "Ik droeg een zware tas."
   },
   {
@@ -2175,7 +2175,7 @@
     "themes": [
       "waarnemen"
     ],
-    "icon": null,
+    "icon": "1F9D0",
     "example": "Ik merkte niets."
   },
   {
@@ -2257,7 +2257,7 @@
     "themes": [
       "sport"
     ],
-    "icon": null,
+    "icon": "1F44A",
     "example": "Hij sloeg de bal over het net."
   },
   {
@@ -2278,7 +2278,7 @@
       "reizen",
       "relaties"
     ],
-    "icon": null,
+    "icon": "1F6AA",
     "example": "We bezochten een museum."
   },
   {
@@ -2299,7 +2299,7 @@
       "werk",
       "winkel"
     ],
-    "icon": null,
+    "icon": "1FA99",
     "example": "Hij verdiende goed."
   },
   {
@@ -2340,7 +2340,7 @@
     "themes": [
       "school"
     ],
-    "icon": null,
+    "icon": "1F3CB",
     "example": "We oefenden de werkwoorden."
   },
   {
@@ -2485,7 +2485,7 @@
     "themes": [
       "tijd"
     ],
-    "icon": null,
+    "icon": "1FA84",
     "example": "De zon verdween achter de wolken."
   },
   {
@@ -2565,7 +2565,7 @@
     "themes": [
       "huis"
     ],
-    "icon": null,
+    "icon": "1F5D1",
     "example": "Ik ruimde mijn kamer op."
   },
   {
@@ -2645,7 +2645,7 @@
     "themes": [
       "beweging"
     ],
-    "icon": null,
+    "icon": "1F686",
     "example": "Ik stapte snel in de trein in."
   },
   {
@@ -2665,7 +2665,7 @@
     "themes": [
       "winkel"
     ],
-    "icon": null,
+    "icon": "1FAF4",
     "example": "Ze bood honderd euro voor de fiets."
   },
   {
@@ -2686,7 +2686,7 @@
       "gevoel",
       "reizen"
     ],
-    "icon": null,
+    "icon": "1F60C",
     "example": "We genoten van de vakantie."
   },
   {
@@ -2726,7 +2726,7 @@
     "themes": [
       "beweging"
     ],
-    "icon": null,
+    "icon": "1F68F",
     "example": "We stapten bij het station uit."
   },
   {
@@ -2746,7 +2746,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "1F9BB",
     "example": "Ik verstond hem niet goed."
   },
   {
@@ -2827,7 +2827,7 @@
     "themes": [
       "documenten"
     ],
-    "icon": null,
+    "icon": "1F449",
     "example": "Ik toonde mijn identiteitskaart."
   },
   {
@@ -2870,7 +2870,7 @@
       "beweging",
       "dingen"
     ],
-    "icon": null,
+    "icon": "1F9F2",
     "example": "Hij trok hard aan het touw."
   },
   {
@@ -2891,7 +2891,7 @@
       "werk",
       "documenten"
     ],
-    "icon": null,
+    "icon": "1F4C4",
     "example": "Ik solliciteerde bij een bank."
   },
   {
@@ -2912,7 +2912,7 @@
       "beweging",
       "lichaam"
     ],
-    "icon": null,
+    "icon": "1F938",
     "example": "De bladeren bewogen in de wind."
   },
   {
@@ -2933,7 +2933,7 @@
       "school",
       "denken"
     ],
-    "icon": null,
+    "icon": "1F9E0",
     "example": "Ik onthield alle nieuwe woorden."
   },
   {
@@ -2955,7 +2955,7 @@
       "sport",
       "beweging"
     ],
-    "icon": null,
+    "icon": "1F998",
     "example": "De kat sprong op de tafel."
   },
   {
@@ -2975,7 +2975,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "2696",
     "example": "We beslisten om te verhuizen."
   },
   {
@@ -2995,7 +2995,7 @@
     "themes": [
       "dingen"
     ],
-    "icon": null,
+    "icon": "1F9B9",
     "example": "Iemand stal mijn fiets."
   },
   {
@@ -3015,7 +3015,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "1F4AD",
     "example": "Hij meende het serieus."
   },
   {
@@ -3035,7 +3035,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "1F925",
     "example": "Hij loog tegen zijn baas."
   },
   {
@@ -3055,7 +3055,7 @@
     "themes": [
       "sport"
     ],
-    "icon": null,
+    "icon": "1F93A",
     "example": "De katten vochten in de tuin."
   },
   {
@@ -3095,7 +3095,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "1F446",
     "example": "Ze wees naar de kaart."
   },
   {
@@ -3115,7 +3115,7 @@
     "themes": [
       "huis"
     ],
-    "icon": null,
+    "icon": "1F455",
     "example": "Ze streek haar blouse."
   },
   {
@@ -3136,7 +3136,7 @@
       "eten",
       "waarnemen"
     ],
-    "icon": null,
+    "icon": "1F60B",
     "example": "De soep smaakte heerlijk."
   },
   {
@@ -3196,7 +3196,7 @@
     "themes": [
       "werk"
     ],
-    "icon": null,
+    "icon": "1F465",
     "example": "We vergaderden de hele ochtend."
   },
   {
@@ -3216,7 +3216,7 @@
     "themes": [
       "documenten"
     ],
-    "icon": null,
+    "icon": "1F6AB",
     "example": "De dokter verbood me te roken."
   },
   {
@@ -3236,7 +3236,7 @@
     "themes": [
       "werk"
     ],
-    "icon": null,
+    "icon": "1F4E4",
     "example": "De baas ontsloeg twee mensen."
   },
   {
@@ -3276,7 +3276,7 @@
     "themes": [
       "lichaam"
     ],
-    "icon": null,
+    "icon": "1F6CB",
     "example": "Na het werk rustte ik even."
   },
   {
@@ -3296,7 +3296,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "1F19A",
     "example": "Ik vergeleek de prijzen."
   },
   {
@@ -3316,7 +3316,7 @@
     "themes": [
       "lichaam"
     ],
-    "icon": null,
+    "icon": "1FAC1",
     "example": "Hij ademde rustig."
   },
   {
@@ -3397,7 +3397,7 @@
     "themes": [
       "lichaam"
     ],
-    "icon": null,
+    "icon": "1FA79",
     "example": "De wond genas snel."
   },
   {
@@ -3417,7 +3417,7 @@
     "themes": [
       "reizen"
     ],
-    "icon": null,
+    "icon": "1F3AB",
     "example": "Ik boekte een hotel."
   },
   {
@@ -3537,7 +3537,7 @@
     "themes": [
       "relaties"
     ],
-    "icon": null,
+    "icon": "2702",
     "example": "Mijn ouders scheidden in 2010."
   },
   {
@@ -3617,7 +3617,7 @@
     "themes": [
       "documenten"
     ],
-    "icon": null,
+    "icon": "1F4CB",
     "example": "Ik vroeg een nieuw paspoort aan."
   },
   {
@@ -3637,7 +3637,7 @@
     "themes": [
       "communicatie"
     ],
-    "icon": null,
+    "icon": "260E",
     "example": "Ik belde mijn moeder op."
   },
   {
@@ -3658,7 +3658,7 @@
       "school",
       "documenten"
     ],
-    "icon": null,
+    "icon": "1F310",
     "example": "Ik vertaalde de brief."
   },
   {
@@ -3678,7 +3678,7 @@
     "themes": [
       "denken"
     ],
-    "icon": null,
+    "icon": "274C",
     "example": "Ik vergiste me in de datum."
   },
   {
@@ -3698,7 +3698,7 @@
     "themes": [
       "positie"
     ],
-    "icon": null,
+    "icon": "1F4CD",
     "example": "Hij plaatste de stoel bij het raam."
   }
 ]
