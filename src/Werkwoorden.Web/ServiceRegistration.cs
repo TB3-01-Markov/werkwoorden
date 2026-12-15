@@ -53,6 +53,7 @@ public static class ServiceRegistration
     public static IServiceCollection AddWerkwoordenExercises(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddScoped<BrowserStorage>();
+        services.AddScoped<AddressBar>();
         services.AddSingleton(TimeProvider.System);
         services.AddScoped<IProgressStore, BrowserProgressStore>();
         services.AddScoped<ProgressService>();

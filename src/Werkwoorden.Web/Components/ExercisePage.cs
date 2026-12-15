@@ -22,6 +22,9 @@ public abstract class ExercisePage : ComponentBase
     [Inject]
     protected NavigationManager Navigation { get; set; } = default!;
 
+    [Inject]
+    protected AddressBar Address { get; set; } = default!;
+
     protected VerbSetRequest Request { get; private set; } = VerbSetRequest.ForTheme(VerbSetDescriber.DefaultTheme);
 
     protected VerbSet Set { get; private set; } = new([], 0, false);
@@ -73,7 +76,16 @@ public abstract class ExercisePage : ComponentBase
     }
 
     /// <summary>The same set with a new random choice (a new series or round).</summary>
-    protected void NewRound() => LoadSet(Request with { Seed = Random.Shared.Next(1, 1_000_000) });
+    /// <remarks>
+    /// The new seed also goes into the address, so a reload or a shared link shows this round, not the
+    /// previous one (second review, N-07).
+    /// </remarks>
+    protected async Task NewRound()
+    {
+        LoadSet(Request with { Seed = Random.Shared.Next(1, 1_000_000) });
+        var path = new Uri(Navigation.Uri).AbsolutePath;
+        await Address.ReplaceAsync($"{path}?{Request.ToQueryString()}");
+    }
 
     protected void LoadSet(VerbSetRequest request)
     {
