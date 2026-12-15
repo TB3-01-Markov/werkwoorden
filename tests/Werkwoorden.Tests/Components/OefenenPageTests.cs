@@ -19,7 +19,7 @@ public class OefenenPageTests : BunitContext
     {
         var cut = Render<Oefenen>();
 
-        var rows = cut.FindAll(".theme-row");
+        var rows = cut.FindAll(".theme-tile");
         Assert.Equal(22, rows.Count);
         Assert.Contains(rows, r => r.TextContent.Contains("Daily routine") && r.TextContent.Contains("8 verbs"));
     }
@@ -29,12 +29,43 @@ public class OefenenPageTests : BunitContext
     {
         var cut = Render<Oefenen>();
 
-        cut.FindAll(".theme-row").First(r => r.TextContent.Contains("Daily routine")).Click();
+        cut.FindAll(".theme-tile").First(r => r.TextContent.Contains("Daily routine")).Click();
 
         Assert.Equal("/kiezen?thema=dagritme", cut.FindAll(".start-buttons a")[1].GetAttribute("href"));
         var call = JSInterop.VerifyInvoke("localStorage.setItem");
         Assert.Equal(BrowserStorage.LastSetKey, call.Arguments[0]);
         Assert.Equal("thema=dagritme", call.Arguments[1]);
+    }
+
+    [Fact]
+    public void Every_theme_tile_has_a_picture()
+    {
+        var cut = Render<Oefenen>();
+
+        Assert.All(cut.FindAll(".theme-tile"), tile => Assert.NotNull(tile.QuerySelector("img.theme-icon")));
+    }
+
+    [Fact]
+    public void Double_click_on_a_tile_starts_kaarten_with_that_theme()
+    {
+        var navigation = Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>();
+        var cut = Render<Oefenen>();
+
+        cut.Find(".theme-tile[data-theme=eten]").DoubleClick();
+
+        Assert.EndsWith("/kaarten?thema=eten", navigation.Uri, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Double_click_starts_the_highlighted_mode()
+    {
+        var navigation = Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>();
+        navigation.NavigateTo("/oefenen?mode=invullen");
+        var cut = Render<Oefenen>();
+
+        cut.Find(".theme-tile[data-theme=werk]").DoubleClick();
+
+        Assert.EndsWith("/invullen?thema=werk", navigation.Uri, StringComparison.Ordinal);
     }
 
     [Fact]

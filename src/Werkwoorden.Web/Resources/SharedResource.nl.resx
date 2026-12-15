@@ -136,6 +136,7 @@
   <data name="Set_Filtered" xml:space="preserve"><value>Gefilterde set</value></data>
   <data name="Set_Random" xml:space="preserve"><value>Willekeurig · {0}</value></data>
   <data name="Set_Selection" xml:space="preserve"><value>Jouw selectie</value></data>
+  <data name="Sets_DoubleClick" xml:space="preserve"><value>Tip: dubbelklik op een thema om meteen te beginnen.</value></data>
   <data name="Sets_Intro" xml:space="preserve"><value>Kies een thema of een willekeurige set.</value></data>
   <data name="Sets_Kind" xml:space="preserve"><value>Soort set</value></data>
   <data name="Sets_Title" xml:space="preserve"><value>Wat leren we?</value></data>

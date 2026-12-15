@@ -1,6 +1,7 @@
 [
   {
     "id": "basis",
+    "icon": "1F524",
     "names": {
       "nl": "Basiswerkwoorden",
       "en": "Basic verbs",
@@ -13,6 +14,7 @@
   },
   {
     "id": "modaal",
+    "icon": "1F5DD",
     "names": {
       "nl": "Modale werkwoorden",
       "en": "Modal verbs",
@@ -25,6 +27,7 @@
   },
   {
     "id": "beweging",
+    "icon": "1F68C",
     "names": {
       "nl": "Beweging en vervoer",
       "en": "Movement and transport",
@@ -37,6 +40,7 @@
   },
   {
     "id": "dagritme",
+    "icon": "1F305",
     "names": {
       "nl": "Dagritme",
       "en": "Daily routine",
@@ -49,6 +53,7 @@
   },
   {
     "id": "eten",
+    "icon": "1F37D",
     "names": {
       "nl": "Eten en drinken",
       "en": "Food and drink",
@@ -61,6 +66,7 @@
   },
   {
     "id": "winkel",
+    "icon": "1F3EC",
     "names": {
       "nl": "Winkel en geld",
       "en": "Shop and money",
@@ -73,6 +79,7 @@
   },
   {
     "id": "huis",
+    "icon": "1F3E1",
     "names": {
       "nl": "Huis en huishouden",
       "en": "Home and housework",
@@ -85,6 +92,7 @@
   },
   {
     "id": "werk",
+    "icon": "1F3E2",
     "names": {
       "nl": "Werk",
       "en": "Work",
@@ -97,6 +105,7 @@
   },
   {
     "id": "school",
+    "icon": "1F3EB",
     "names": {
       "nl": "School en leren",
       "en": "School and learning",
@@ -109,6 +118,7 @@
   },
   {
     "id": "communicatie",
+    "icon": "1F4F1",
     "names": {
       "nl": "Communicatie",
       "en": "Communication",
@@ -121,6 +131,7 @@
   },
   {
     "id": "denken",
+    "icon": "1F9ED",
     "names": {
       "nl": "Denken en beslissen",
       "en": "Thinking and deciding",
@@ -133,6 +144,7 @@
   },
   {
     "id": "gevoel",
+    "icon": "1F3AD",
     "names": {
       "nl": "Gevoelens",
       "en": "Feelings",
@@ -145,6 +157,7 @@
   },
   {
     "id": "waarnemen",
+    "icon": "1F453",
     "names": {
       "nl": "Waarnemen",
       "en": "Perception",
@@ -157,6 +170,7 @@
   },
   {
     "id": "lichaam",
+    "icon": "1FA7A",
     "names": {
       "nl": "Lichaam en gezondheid",
       "en": "Body and health",
@@ -169,6 +183,7 @@
   },
   {
     "id": "sport",
+    "icon": "1F3C5",
     "names": {
       "nl": "Sport en vrije tijd",
       "en": "Sport and leisure",
@@ -181,6 +196,7 @@
   },
   {
     "id": "reizen",
+    "icon": "1F5FA",
     "names": {
       "nl": "Reizen",
       "en": "Travel",
@@ -193,6 +209,7 @@
   },
   {
     "id": "natuur",
+    "icon": "1F333",
     "names": {
       "nl": "Natuur en weer",
       "en": "Nature and weather",
@@ -205,6 +222,7 @@
   },
   {
     "id": "relaties",
+    "icon": "1F468-200D-1F469-200D-1F467",
     "names": {
       "nl": "Familie en relaties",
       "en": "Family and relationships",
@@ -217,6 +235,7 @@
   },
   {
     "id": "dingen",
+    "icon": "1F9FA",
     "names": {
       "nl": "Dingen: geven, nemen, vinden",
       "en": "Things: give, take, find",
@@ -229,6 +248,7 @@
   },
   {
     "id": "positie",
+    "icon": "1F6CF",
     "names": {
       "nl": "Staan, zitten, liggen",
       "en": "Where things stand and lie",
@@ -241,6 +261,7 @@
   },
   {
     "id": "tijd",
+    "icon": "1F570",
     "names": {
       "nl": "Tijd en verandering",
       "en": "Time and change",
@@ -253,6 +274,7 @@
   },
   {
     "id": "documenten",
+    "icon": "1F5C2",
     "names": {
       "nl": "Documenten en instanties",
       "en": "Documents and offices",

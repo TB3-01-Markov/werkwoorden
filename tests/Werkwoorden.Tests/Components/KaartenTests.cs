@@ -225,6 +225,9 @@ public class KaartenPictureTests : BunitContext
     {
         var store = Services.GetRequiredService<ContentStore>();
 
+        Assert.All(store.Themes, t =>
+            Assert.True(t.Icon is not null && File.Exists(Path.Combine(FindIconDirectory(), $"{t.Icon}.svg")), t.Id));
+
         Assert.All(store.Verbs.Where(v => v.Icon is not null), v =>
             Assert.True(File.Exists(Path.Combine(FindIconDirectory(), $"{v.Icon}.svg")), v.Id));
     }

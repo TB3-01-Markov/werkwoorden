@@ -1187,6 +1187,15 @@
     "ru": "Твоя подборка",
     "uk": "Твоя добірка"
   },
+  "Sets_DoubleClick": {
+    "en": "Tip: double-click a theme to start right away.",
+    "nl": "Tip: dubbelklik op een thema om meteen te beginnen.",
+    "fr": "Astuce : double-clique sur un thème pour commencer tout de suite.",
+    "de": "Tipp: Doppelklick auf ein Thema startet sofort.",
+    "es": "Consejo: haz doble clic en un tema para empezar enseguida.",
+    "ru": "Совет: двойной щелчок по теме — сразу начать.",
+    "uk": "Порада: подвійне клацання по темі — одразу почати."
+  },
   "Sets_Intro": {
     "en": "Choose a theme or a random set.",
     "nl": "Kies een thema of een willekeurige set.",

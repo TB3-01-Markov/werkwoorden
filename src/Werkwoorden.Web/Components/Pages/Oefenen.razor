@@ -25,7 +25,8 @@
 
 @if (!_request.Random)
 {
-    <ul class="theme-list card" aria-label="@L["Tab_Themes"]">
+    @* Tiles: a click selects the theme, a double click (or double tap) starts the chosen mode at once. *@
+    <ul class="theme-grid" aria-label="@L["Tab_Themes"]">
         @foreach (var theme in Content.Themes)
         {
             var themeVerbs = Content.VerbsOfTheme(theme.Id);
@@ -33,18 +34,24 @@
             var mastered = themeVerbs.Count(v => Progress.IsMastered(v.Id));
             var selected = _request.Filter.Theme == theme.Id;
             <li>
-                <button type="button" class="theme-row @(selected ? "on" : "")" aria-pressed="@(selected ? "true" : "false")"
-                        @onclick="() => SelectTheme(theme.Id)">
-                    <span class="theme-text">
-                        <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
-                        <span class="theme-sub">@L["Theme_Sub", count, mastered]</span>
-                    </span>
+                <button type="button" class="theme-tile @(selected ? "on" : "")" aria-pressed="@(selected ? "true" : "false")"
+                        data-theme="@theme.Id" @onclick="() => SelectTheme(theme.Id)" @ondblclick="() => StartTheme(theme.Id)">
+                    @if (theme.Icon is not null)
+                    {
+                        <img class="theme-icon" src="@($"/icons/{theme.Icon}.svg")" width="56" height="56" alt="" />
+                    }
+                    <span class="theme-name">@theme.Name(Languages.InterfaceLanguage)</span>
+                    <span class="theme-sub">@L["Theme_Sub", count, mastered]</span>
                     <span class="mastery-bar" aria-hidden="true"><span style="width: @(count == 0 ? 0 : mastered * 100 / count)%"></span></span>
-                    <span class="theme-check" aria-hidden="true">@(selected ? "✓" : "")</span>
+                    @if (selected)
+                    {
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    }
                 </button>
             </li>
         }
     </ul>
+    <p class="hint theme-hint">@L["Sets_DoubleClick"]</p>
 }
 else
 {
@@ -103,9 +110,9 @@ else
 <div class="start-bar">
     <span class="start-label">@L["Start"]</span>
     <div class="start-buttons">
-        <a class="btn @(Mode == "kaarten" ? "btn-primary" : "")" href="@Link("/kaarten")">Kaarten</a>
-        <a class="btn @(Mode == "kiezen" ? "btn-primary" : "")" href="@Link("/kiezen")">Kiezen</a>
-        <a class="btn @(Mode == "invullen" ? "btn-primary" : "")" href="@Link("/invullen")">Invullen</a>
+        <a class="btn @(StartPage == "/kaarten" ? "btn-primary" : "")" href="@Link("/kaarten")">Kaarten</a>
+        <a class="btn @(StartPage == "/kiezen" ? "btn-primary" : "")" href="@Link("/kiezen")">Kiezen</a>
+        <a class="btn @(StartPage == "/invullen" ? "btn-primary" : "")" href="@Link("/invullen")">Invullen</a>
     </div>
 </div>
 
@@ -151,6 +158,15 @@ else
         Refresh();
         await Remember();
     }
+
+    /// <summary>Double click on a tile: select the theme and open the highlighted mode (Kaarten by default).</summary>
+    private async Task StartTheme(string themeId)
+    {
+        await SelectTheme(themeId);
+        Navigation.NavigateTo(Link(StartPage));
+    }
+
+    private string StartPage => Mode is "kiezen" or "invullen" ? $"/{Mode}" : "/kaarten";
 
     private void ShowThemes()
     {

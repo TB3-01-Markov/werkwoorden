@@ -25,7 +25,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(600)
         r = pg.evaluate("""() => {
           const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-          const small = [...document.querySelectorAll('button, a.btn, .option, .verb-card-face, .theme-row, input[type=checkbox]')]
+          const small = [...document.querySelectorAll('button, a.btn, .option, .verb-card-face, .theme-tile, input[type=checkbox]')]
             .filter(e => e.offsetParent !== null)
             .map(e => {
               // The touch target: a checkbox counts with its <label>; a ::before with a negative inset enlarges it.
