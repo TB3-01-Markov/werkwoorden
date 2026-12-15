@@ -49,6 +49,9 @@ public class ReportLimitsTests
 
 public class DatabasePathTests
 {
+    // Paths are built with Path.* and compared as parsed values, so the tests hold on Windows too
+    // (drive letters, backslashes, and quotes around a path with spaces such as "C:\Users\Markov Kostiantyn").
+
     [Fact]
     public void A_relative_path_is_taken_from_the_app_folder()
     {
@@ -56,16 +59,18 @@ public class DatabasePathTests
 
         var connection = ServiceRegistration.SqliteConnection("Data Source=werkwoorden.db", root);
 
-        Assert.Equal($"Data Source={Path.Combine(root, "werkwoorden.db")}", connection);
+        Assert.Equal(Path.Combine(root, "werkwoorden.db"), new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(connection).DataSource);
     }
 
     [Fact]
     public void A_missing_folder_stops_the_start()
     {
-        var ex = Assert.Throws<InvalidOperationException>(() =>
-            ServiceRegistration.SqliteConnection("Data Source=/no-such-volume/werkwoorden.db", "/"));
+        var missing = Path.Combine(Path.GetTempPath(), "no-such-volume-" + Guid.NewGuid().ToString("N"));
 
-        Assert.Contains("/no-such-volume", ex.Message, StringComparison.Ordinal);
+        var ex = Assert.Throws<InvalidOperationException>(() =>
+            ServiceRegistration.SqliteConnection($"Data Source={Path.Combine(missing, "werkwoorden.db")}", Path.GetTempPath()));
+
+        Assert.Contains(missing, ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
