@@ -27,7 +27,15 @@ with sync_playwright() as p:
           const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
           const small = [...document.querySelectorAll('button, a.btn, .option, .verb-card-face, .theme-row, input[type=checkbox]')]
             .filter(e => e.offsetParent !== null)
-            .map(e => { const r = e.getBoundingClientRect(); return {t: (e.textContent||e.id||e.className).trim().slice(0,30), w: Math.round(r.width), h: Math.round(r.height)} })
+            .map(e => {
+              // The touch target: a checkbox counts with its <label>; a ::before with a negative inset enlarges it.
+              const target = e.matches('input[type=checkbox]') && e.closest('label') ? e.closest('label') : e;
+              const r = target.getBoundingClientRect();
+              const before = getComputedStyle(target, '::before');
+              const extra = before.position === 'absolute'
+                ? Math.max(0, -parseFloat(before.top) || 0) + Math.max(0, -parseFloat(before.bottom) || 0) : 0;
+              return {t: (e.textContent||e.id||e.className).trim().slice(0,30), w: Math.round(r.width), h: Math.round(r.height + extra)};
+            })
             .filter(x => x.h < 44 && x.h > 0);
           return {over, small: small.slice(0,6)};
         }""")
