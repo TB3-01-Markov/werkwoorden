@@ -69,4 +69,13 @@ public class VerbFilterTests
 
         Assert.True(parsed.IsEmpty);
     }
+
+    [Theory]
+    [InlineData("A1", true)]
+    [InlineData("b1", true)]
+    [InlineData("1", false)]
+    [InlineData("A1,B1", false)]
+    [InlineData("C2", false)]
+    public void Level_in_the_address_must_be_a_name(string value, bool valid) =>
+        Assert.Equal(valid, VerbFilter.ParseLevel(value) is not null);
 }

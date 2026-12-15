@@ -99,5 +99,10 @@
         {
             Navigation.NotFound();
         }
+        else if (!string.Equals(Id, _verb.Id, StringComparison.Ordinal))
+        {
+            // /werkwoorden/LOPEN finds lopen too; one address per verb for search engines and shared links.
+            Navigation.NavigateTo($"/werkwoorden/{Uri.EscapeDataString(_verb.Id)}", replace: true);
+        }
     }
 }

@@ -23,19 +23,20 @@ internal sealed class VerbDto
     public Verb ToVerb()
     {
         var id = Id ?? throw new ContentException("verbs.json: a verb without id.");
+        var where = $"verbs.json: '{id}'";
         return new Verb
         {
             Id = id,
             ImperfectSingular = ImperfectSingular ?? string.Empty,
             ImperfectPlural = ImperfectPlural ?? string.Empty,
             Participle = Participle ?? string.Empty,
-            Auxiliaries = (Auxiliary ?? []).Select(a => ContentLoader.ParseEnum<Auxiliary>(a, id, "auxiliary")).ToList(),
-            Type = ContentLoader.ParseEnum<VerbType>(Type, id, "type"),
+            Auxiliaries = (Auxiliary ?? []).Select(a => ContentLoader.ParseEnum<Auxiliary>(a, where, "auxiliary")).ToList(),
+            Type = ContentLoader.ParseEnum<VerbType>(Type, where, "type"),
             SeparablePrefix = string.IsNullOrWhiteSpace(SeparablePrefix) ? null : SeparablePrefix,
             InseparablePrefix = string.IsNullOrWhiteSpace(Prefix) ? null : Prefix,
             Reflexive = Reflexive,
             FrequencyRank = FrequencyRank,
-            Level = ContentLoader.ParseEnum<Level>(Level, id, "level"),
+            Level = ContentLoader.ParseEnum<Level>(Level, where, "level"),
             Themes = Themes ?? [],
             Icon = string.IsNullOrWhiteSpace(Icon) ? null : Icon,
             Example = Example ?? string.Empty,

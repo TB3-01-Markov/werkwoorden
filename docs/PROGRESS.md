@@ -72,7 +72,8 @@ A second external review ("Werkwoorden — глубокий анализ код�
 |------|------|----|-------|
 | G1 | N-01 a reset could be undone by another tab; N-02 progress of a newer format or with one broken entry was wiped; N-04 non-ASCII return address gave 500 | #49 | 299 |
 | G2 | N-03 search and filters no longer reload the page from the server; N-07 "Again" puts the new seed in the address | #50 | 300 |
-| G3 | Integration tests of the whole site (headers, 404, seed redirect, language links, health check, error page); Data Protection keys on the volume; phone check in CI (informative) | (this PR) | 313 |
+| G3 | Integration tests of the whole site (headers, 404, seed redirect, language links, health check, error page); Data Protection keys on the volume; phone check in CI (informative) | #51, #52 | 313 |
+| G4 | N-05 gap read by screen readers, N-06 NFC answers, N-08 theory links checked on the parsed text, N-09 file name in enum errors; one language list; placeholder test; strict level in addresses; one address per verb page | (this PR) | 325 |
 
 ## Next
 

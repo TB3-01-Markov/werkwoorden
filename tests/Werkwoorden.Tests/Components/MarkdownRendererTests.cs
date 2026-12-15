@@ -25,4 +25,24 @@ public class MarkdownRendererTests
 
         Assert.DoesNotContain(forbidden, html, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public void Every_theory_text_is_safe_as_parsed()
+    {
+        var content = Werkwoorden.Content.ContentStore.Load();
+        var texts = content.Uitleg.Select(u => ($"uitleg/nl/{u.Slug}.md", u.Markdown))
+            .Concat(content.UitlegTranslations.Select(t => ($"uitleg/{t.Language}/{t.Slug}.md", t.Markdown)));
+
+        var problems = texts.SelectMany(t => MarkdownRenderer.UnsafeParts(t.Item2).Select(p => $"{t.Item1}: {p}")).ToList();
+
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    [Fact]
+    public void A_reference_link_to_javascript_is_found()
+    {
+        var problems = MarkdownRenderer.UnsafeParts("Zie [hier][r].\n\n[r]: javascript:alert(1)\n");
+
+        Assert.Contains(problems, p => p.StartsWith("link 'javascript:alert(1)'", StringComparison.Ordinal));
+    }
 }

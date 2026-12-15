@@ -135,7 +135,9 @@ public sealed record VerbFilter
     };
 
     public static Level? ParseLevel(string? value) =>
-        Enum.TryParse<Level>(value, ignoreCase: true, out var level) && Enum.IsDefined(level) ? level : null;
+        // Names only (A1, A2, B1), like content: Enum.TryParse would also take "1" or "A1,B1".
+        !string.IsNullOrEmpty(value) && char.IsLetter(value[0]) && value.All(char.IsLetterOrDigit)
+            && Enum.TryParse<Level>(value, ignoreCase: true, out var level) && Enum.IsDefined(level) ? level : null;
 
     /// <summary>Only 50, 100 or 200.</summary>
     public static int? ParseTop(string? value) =>
