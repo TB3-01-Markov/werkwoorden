@@ -207,13 +207,18 @@ public class KaartenPictureTests : BunitContext
     [Fact]
     public void Verb_without_icon_shows_the_translation_in_the_translation_language()
     {
-        var withoutIcon = Services.GetRequiredService<ContentStore>().Verbs.First(v => v.Icon is null);
+        // Every verb in the content has an icon now; the card still works for a new verb without one.
+        var withoutIcon = Services.GetRequiredService<ContentStore>().FindVerb("zijn")! with { Icon = null };
 
         var cut = Render<VerbCard>(p => p.Add(c => c.Card, new Flashcard(withoutIcon)).Add(c => c.TranslationLanguage, "de"));
 
         Assert.Empty(cut.FindAll(".side-picture img"));
         Assert.Equal(Services.GetRequiredService<ContentStore>().Translation(withoutIcon.Id, "de"), cut.Find(".form-translation").TextContent);
     }
+
+    [Fact]
+    public void Every_verb_has_an_icon() =>
+        Assert.Empty(Services.GetRequiredService<ContentStore>().Verbs.Where(v => v.Icon is null).Select(v => v.Id));
 
     [Fact]
     public void Every_icon_file_in_content_exists()
