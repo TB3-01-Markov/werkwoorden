@@ -76,5 +76,44 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0140",
+    "verb": "vergeten",
+    "tense": "plusquamperfectum",
+    "subject": "ik",
+    "text": "Ik had mijn huiswerk thuis {0}, dus ik kreeg een slecht punt.",
+    "answers": [
+      [
+        "vergeten"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0147",
+    "verb": "lezen",
+    "tense": "plusquamperfectum",
+    "subject": "jij",
+    "text": "Jij {0} het boek al gelezen voordat de film uitkwam, toch?",
+    "answers": [
+      [
+        "had"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0154",
+    "verb": "leren",
+    "tense": "plusquamperfectum",
+    "subject": "hij",
+    "text": "Hij {0} goed geleerd, dus het examen was makkelijk.",
+    "answers": [
+      [
+        "had"
+      ]
+    ],
+    "level": "B1"
   }
 ]

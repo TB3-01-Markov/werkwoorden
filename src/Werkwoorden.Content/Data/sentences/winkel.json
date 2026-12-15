@@ -77,5 +77,18 @@
       ]
     ],
     "level": "B1"
+  },
+  {
+    "id": "s-0148",
+    "verb": "kopen",
+    "tense": "plusquamperfectum",
+    "subject": "wij",
+    "text": "Wij hadden al een nieuwe auto {0} toen de oude kapotging.",
+    "answers": [
+      [
+        "gekocht"
+      ]
+    ],
+    "level": "B1"
   }
 ]

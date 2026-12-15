@@ -116,5 +116,18 @@
       ]
     ],
     "level": "B1"
+  },
+  {
+    "id": "s-0161",
+    "verb": "doen",
+    "tense": "plusquamperfectum",
+    "subject": "jij",
+    "text": "Jij had alles goed {0}, maar je was toch nerveus.",
+    "answers": [
+      [
+        "gedaan"
+      ]
+    ],
+    "level": "B1"
   }
 ]

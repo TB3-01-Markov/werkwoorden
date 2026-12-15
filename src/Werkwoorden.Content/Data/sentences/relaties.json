@@ -64,5 +64,18 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0157",
+    "verb": "trouwen",
+    "tense": "plusquamperfectum",
+    "subject": "zij-mv",
+    "text": "Mijn ouders waren al vijf jaar {0} toen ik geboren werd.",
+    "answers": [
+      [
+        "getrouwd"
+      ]
+    ],
+    "level": "B1"
   }
 ]

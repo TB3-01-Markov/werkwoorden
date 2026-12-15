@@ -89,5 +89,31 @@
       ]
     ],
     "level": "A1"
+  },
+  {
+    "id": "s-0141",
+    "verb": "verliezen",
+    "tense": "plusquamperfectum",
+    "subject": "wij",
+    "text": "Wij {0} de eerste wedstrijd verloren, maar de tweede wonnen we.",
+    "answers": [
+      [
+        "hadden"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0155",
+    "verb": "zwemmen",
+    "tense": "plusquamperfectum",
+    "subject": "wij",
+    "text": "Wij waren naar de overkant {0} en rustten even uit.",
+    "answers": [
+      [
+        "gezwommen"
+      ]
+    ],
+    "level": "B1"
   }
 ]

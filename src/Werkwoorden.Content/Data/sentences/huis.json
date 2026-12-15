@@ -89,5 +89,31 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0151",
+    "verb": "wonen",
+    "tense": "plusquamperfectum",
+    "subject": "zij-mv",
+    "text": "Ze {0} tien jaar in Gent gewoond voordat ze naar Brussel verhuisden.",
+    "answers": [
+      [
+        "hadden"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0152",
+    "verb": "verhuizen",
+    "tense": "plusquamperfectum",
+    "subject": "jullie",
+    "text": "Jullie waren al {0} toen ik jullie wilde bezoeken.",
+    "answers": [
+      [
+        "verhuisd"
+      ]
+    ],
+    "level": "B1"
   }
 ]

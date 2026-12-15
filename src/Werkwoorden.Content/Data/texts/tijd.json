@@ -73,5 +73,95 @@
         ]
       }
     ]
+  },
+  {
+    "id": "t-tijd-2",
+    "theme": "tijd",
+    "level": "B1",
+    "title": "Te laat thuis",
+    "text": "Toen ik gisteren laat thuiskwam, {0} mijn zus al soep {1}. Ze {2} ook een salade {3}. Mijn broer {4} niet gewacht: hij {5} al {6}. Ik {7} snel een bord soep en daarna {8} we samen naar het nieuws. Om elf uur {9} ik naar bed.",
+    "gaps": [
+      {
+        "verb": "koken",
+        "tense": "plusquamperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "had"
+          ],
+          [
+            "gekookt"
+          ]
+        ]
+      },
+      {
+        "verb": "maken",
+        "tense": "plusquamperfectum",
+        "subject": "zij",
+        "answers": [
+          [
+            "had"
+          ],
+          [
+            "gemaakt"
+          ]
+        ]
+      },
+      {
+        "verb": "hebben",
+        "tense": "imperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "had"
+          ]
+        ]
+      },
+      {
+        "verb": "eten",
+        "tense": "plusquamperfectum",
+        "subject": "hij",
+        "answers": [
+          [
+            "had"
+          ],
+          [
+            "gegeten"
+          ]
+        ]
+      },
+      {
+        "verb": "eten",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "answers": [
+          [
+            "at"
+          ]
+        ]
+      },
+      {
+        "verb": "kijken",
+        "tense": "imperfectum",
+        "subject": "wij",
+        "inverted": true,
+        "answers": [
+          [
+            "keken"
+          ]
+        ]
+      },
+      {
+        "verb": "gaan",
+        "tense": "imperfectum",
+        "subject": "ik",
+        "inverted": true,
+        "answers": [
+          [
+            "ging"
+          ]
+        ]
+      }
+    ]
   }
 ]

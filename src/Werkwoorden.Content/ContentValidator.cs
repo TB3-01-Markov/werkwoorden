@@ -169,6 +169,16 @@ public static partial class ContentValidator
             }
 
             CheckGap(content, at, sentence.VerbId, sentence.Tense, sentence.Subject, sentence.Answers, errors);
+
+            // "Why?" names the auxiliary: for a verb with hebben and zijn and a participle gap, the sentence
+            // must show which one it uses (second review §5).
+            if (content.FindVerb(sentence.VerbId) is { Auxiliaries.Count: > 1 } verb
+                && sentence.FieldCount == 1 && sentence.Answers[0].Count > 0
+                && DistractorBuilder.RoleOf(verb, sentence.Tense, sentence.Subject, sentence.Answers[0][0]) == GapRole.Participle
+                && sentence.AuxiliaryInText(verb) is null)
+            {
+                errors.Add($"{at}: '{verb.Id}' takes hebben and zijn, so the sentence must contain exactly one of them.");
+            }
         }
     }
 

@@ -76,5 +76,31 @@
       ]
     ],
     "level": "A2"
+  },
+  {
+    "id": "s-0143",
+    "verb": "beginnen",
+    "tense": "plusquamperfectum",
+    "subject": "hij",
+    "text": "Toen wij binnenkwamen, {0} de film al begonnen.",
+    "answers": [
+      [
+        "was"
+      ]
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "s-0156",
+    "verb": "worden",
+    "tense": "plusquamperfectum",
+    "subject": "het",
+    "text": "Het {0} al donker geworden toen we thuiskwamen.",
+    "answers": [
+      [
+        "was"
+      ]
+    ],
+    "level": "B1"
   }
 ]
