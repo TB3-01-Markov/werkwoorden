@@ -7,6 +7,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // The server does not need to tell which web server it is.
 builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+
+// Hosting platforms (velixir, Railway, Heroku …) give the port in PORT and expect the app on every interface.
+// It wins over ASPNETCORE_URLS, which a build pack may set to a port nobody routes to.
+if (int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var port) && port is > 0 and < 65536)
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
 builder.Services.AddWerkwoordenHosting(builder.Configuration);
 
 builder.Services.AddRazorComponents()
@@ -50,6 +57,7 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapHealthChecks("/healthz");
+app.MapHealthChecks("/health");   // the default path of the hosting's health probe
 app.MapLanguageEndpoints();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

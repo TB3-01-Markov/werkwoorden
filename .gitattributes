@@ -1,0 +1,6 @@
+# The site is built and run on Linux. Keep text files LF on checkout, also on Windows with core.autocrlf=true:
+# `velixir deploy` uploads the working copy as it is, and a Procfile with a carriage return fails to start.
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary
+*.ico binary
