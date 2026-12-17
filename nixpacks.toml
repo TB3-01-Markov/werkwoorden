@@ -1,6 +1,11 @@
 # Build plan for hostings that build with Nixpacks (velixir, Railway). Without it the C# provider would restore and
 # publish the whole solution (tests included) and start the first project it finds (Werkwoorden.Content).
-# The .NET SDK version comes from global.json.
+
+[phases.setup]
+# Nixpacks' default package set (2023) has no .NET 10: "undefined variable 'dotnet-sdk_10'". This nixpkgs revision
+# (2026-06-30) has dotnet-sdk_10 (SDK 10.0.1xx); velixir uses the same revision for its .NET 10 starter.
+nixPkgs = ["dotnet-sdk_10"]
+nixpkgsArchive = "b6018f87da91d19d0ab4cf979885689b469cdd41"
 
 [phases.install]
 cmds = ["dotnet restore src/Werkwoorden.Web/Werkwoorden.Web.csproj"]
