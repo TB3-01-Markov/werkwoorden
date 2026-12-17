@@ -80,7 +80,7 @@ Still open from the second review (see D-109): Flemish *ik ben gezeten / gestaan
 
 ## Next
 
-v2, starting with US-25 (accounts). Before that: deploy to velixir. Checklist:
+v2, starting with US-25 (accounts). Before that: deploy to velixir (build plan ready, steps in `docs/DEPLOYMENT.md`). Checklist:
 - WebSockets through the proxy, .NET 10 support;
 - a persistent volume for SQLite and `ConnectionStrings__Werkwoorden="Data Source=/data/werkwoorden.db"` (the site does not start if the folder is missing, D-94);
 - `Hosting__KnownProxies__0=<proxy address>` or `Hosting__TrustAllProxies=true` (D-93);

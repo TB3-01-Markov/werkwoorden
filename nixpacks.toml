@@ -1,0 +1,13 @@
+# Build plan for hostings that build with Nixpacks (velixir, Railway). Without it the C# provider would restore and
+# publish the whole solution (tests included) and start the first project it finds (Werkwoorden.Content).
+# The .NET SDK version comes from global.json.
+
+[phases.install]
+cmds = ["dotnet restore src/Werkwoorden.Web/Werkwoorden.Web.csproj"]
+
+[phases.build]
+cmds = ["dotnet publish src/Werkwoorden.Web/Werkwoorden.Web.csproj --no-restore -c Release -o out"]
+
+[start]
+# From inside "out", so the content root (wwwroot, Data) is the published folder.
+cmd = "cd out && exec ./Werkwoorden.Web"
