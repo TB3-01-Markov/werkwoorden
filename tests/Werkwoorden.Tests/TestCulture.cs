@@ -11,5 +11,9 @@ internal static class TestCulture
     {
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("en");
         CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en");
+
+        // bUnit waits 1 s by default for timers (auto-next) and async renders. On a slow laptop, while the other
+        // tests run in parallel, that is not always enough; a wait that succeeds still returns at once.
+        Bunit.BunitContext.DefaultWaitTimeout = TimeSpan.FromSeconds(10);
     }
 }
