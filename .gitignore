@@ -11,5 +11,6 @@ TestResults/
 *.db-wal
 node_modules/
 
-# velixir deploy packages the folder into .velixir/
+# velixir: the CLI's packaging folder and the link of this folder to an app (velixir init, per machine)
 .velixir/
+.velixir.json
