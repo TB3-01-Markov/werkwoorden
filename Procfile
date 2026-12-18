@@ -1,1 +1,1 @@
-web: cd out && exec ./Werkwoorden.Web
+web: cd out && exec dotnet Werkwoorden.Web.dll
