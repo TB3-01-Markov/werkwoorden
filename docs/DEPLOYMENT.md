@@ -7,7 +7,7 @@ velixir builds from source on its servers with Nixpacks; nothing is built locall
 
 - `nixpacks.toml` restores and publishes only `src/Werkwoorden.Web` (not the tests) into `out/` and starts it from
   there, so `wwwroot` and `Data` are found. `Procfile` has the same start command for velixir's own process setup.
-- The .NET SDK version comes from `global.json` (10.x).
+- .NET: Microsoft's prebuilt SDK 10 from a pinned Nix package set (`nixpacks.toml`, D-114, D-115).
 - The app listens on the port in `PORT` (velixir sets it; 8080 by default) on all interfaces.
 - `.gitattributes` keeps files LF, because `velixir deploy` uploads the working copy as it is.
 

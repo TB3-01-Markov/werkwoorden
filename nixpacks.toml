@@ -2,9 +2,10 @@
 # publish the whole solution (tests included) and start the first project it finds (Werkwoorden.Content).
 
 [phases.setup]
-# Nixpacks' default package set (2023) has no .NET 10: "undefined variable 'dotnet-sdk_10'". This nixpkgs revision
-# (2026-06-30) has dotnet-sdk_10 (SDK 10.0.1xx); velixir uses the same revision for its .NET 10 starter.
-nixPkgs = ["dotnet-sdk_10"]
+# Nixpacks' default package set (2023) has no .NET 10; this nixpkgs revision (2026-06-30) has it, and velixir uses
+# the same revision for its .NET 10 starter. "-bin" is Microsoft's prebuilt SDK: plain dotnet-sdk_10 is built from
+# source in Nix (dotnet-vmr), which takes far longer than the platform's 20-minute build limit.
+nixPkgs = ["dotnetCorePackages.sdk_10_0-bin"]
 nixpkgsArchive = "b6018f87da91d19d0ab4cf979885689b469cdd41"
 
 [phases.install]
@@ -14,5 +15,6 @@ cmds = ["dotnet restore src/Werkwoorden.Web/Werkwoorden.Web.csproj"]
 cmds = ["dotnet publish src/Werkwoorden.Web/Werkwoorden.Web.csproj --no-restore -c Release -o out"]
 
 [start]
-# From inside "out", so the content root (wwwroot, Data) is the published folder.
-cmd = "cd out && exec ./Werkwoorden.Web"
+# From inside "out", so the content root (wwwroot, Data) is the published folder. Started with the dotnet muxer,
+# not the apphost: the apphost looks for the runtime in DOTNET_ROOT, which Nixpacks sets for another folder layout.
+cmd = "cd out && exec dotnet Werkwoorden.Web.dll"
