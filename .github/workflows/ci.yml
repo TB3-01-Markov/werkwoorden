@@ -61,7 +61,13 @@ jobs:
           for path in / /oefenen /werkwoorden /werkwoorden/lopen /uitleg/kofschip "/$script" /icons/1F6B6.svg; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")
             echo "$path $code"
-            if [ "$code" != "200" ]; then echo "::error title=docker::$path answered $code"; docker logs site | tail -40; exit 1; fi
+            if [ "$code" != "200" ]; then
+              echo "::error title=docker::$path answered $code"
+              echo "::warning title=docker sdk::$(docker run --rm mcr.microsoft.com/dotnet/sdk:10.0 dotnet --version)"
+              echo "::warning title=docker framework files::$(docker exec site sh -c 'ls /app/wwwroot /app/wwwroot/_framework 2>&1' | tr '\n' ' ')"
+              echo "::warning title=docker endpoints::$(docker exec site sh -c 'grep -o "\"Route\": *\"_framework/[^\"]*\"" /app/Werkwoorden.Web.staticwebassets.endpoints.json | head -5' | tr '\n' ' ')"
+              exit 1
+            fi
           done
           docker logs site 2>&1 | grep -i "Now listening"
 
