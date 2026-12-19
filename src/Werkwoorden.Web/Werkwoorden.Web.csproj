@@ -18,6 +18,9 @@
     <!-- .NET 10 ships blazor.web.js as a static web asset from a package that restore adds only when it sees .razor
          files. A Docker build restores from the project files alone, so say it explicitly (else /_framework is a 404). -->
     <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+    <!-- No Werkwoorden.Web(.exe) launcher: every host starts "dotnet Werkwoorden.Web.dll". On IIS the web.config then
+         uses dotnet.exe of the app pool's bitness (MonsterASP runs 32-bit pools), not a 64-bit launcher. -->
+    <UseAppHost>false</UseAppHost>
   </PropertyGroup>
 
   <ItemGroup>
