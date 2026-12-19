@@ -65,7 +65,7 @@ public static class ServiceRegistration
     /// <summary>User data in SQLite. In production the file must be on a persistent volume.</summary>
     public static IServiceCollection AddWerkwoordenData(this IServiceCollection services, IConfiguration configuration, string contentRoot)
     {
-        var connectionString = SqliteConnection(configuration.GetConnectionString("Werkwoorden") ?? "Data Source=werkwoorden.db", contentRoot);
+        var connectionString = SqliteConnection(configuration.GetConnectionString("Werkwoorden") ?? "Data Source=App_Data/werkwoorden.db", contentRoot);
         services.AddDbContextFactory<WerkwoordenDbContext>(options => options.UseSqlite(connectionString));
         services.AddSingleton<IContentReportStore, EfContentReportStore>();
         services.AddSingleton<DailyReportLimit>();
@@ -75,7 +75,8 @@ public static class ServiceRegistration
 
     /// <summary>
     /// A relative database path is taken from the app folder, not from the folder the process happened to
-    /// start in. The folder must exist: on a hosting it is a mounted volume (e.g.
+    /// start in, and its folder is created (default <c>App_Data/</c>: Windows hostings keep App_Data across
+    /// deploys). An absolute path must exist: on a hosting it is a mounted volume (e.g.
     /// <c>ConnectionStrings__Werkwoorden="Data Source=/data/werkwoorden.db"</c>), and a missing volume must stop
     /// the start instead of silently writing into the container, where the data would be lost at the next deploy.
     /// </summary>
@@ -88,9 +89,15 @@ public static class ServiceRegistration
             return connectionString;
         }
 
+        var relative = !Path.IsPathRooted(path);
         builder.DataSource = Path.GetFullPath(path, contentRoot);
         var folder = Path.GetDirectoryName(builder.DataSource);
-        if (folder is not null && !Directory.Exists(folder))
+        if (relative && folder is not null)
+        {
+            // A folder inside the app (App_Data) is created on first start.
+            Directory.CreateDirectory(folder);
+        }
+        else if (folder is not null && !Directory.Exists(folder))
         {
             throw new InvalidOperationException($"The database folder '{folder}' does not exist. Create it or mount the volume (ConnectionStrings:Werkwoorden).");
         }

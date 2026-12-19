@@ -63,6 +63,18 @@ public class DatabasePathTests
     }
 
     [Fact]
+    public void A_relative_folder_inside_the_app_is_created()
+    {
+        var root = Directory.CreateTempSubdirectory("werkwoorden-app-").FullName;
+
+        var connection = ServiceRegistration.SqliteConnection("Data Source=App_Data/werkwoorden.db", root);
+
+        Assert.True(Directory.Exists(Path.Combine(root, "App_Data")));
+        Assert.Equal(Path.Combine(root, "App_Data", "werkwoorden.db"), new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(connection).DataSource);
+        Directory.Delete(root, recursive: true);
+    }
+
+    [Fact]
     public void A_missing_folder_stops_the_start()
     {
         var missing = Path.Combine(Path.GetTempPath(), "no-such-volume-" + Guid.NewGuid().ToString("N"));
