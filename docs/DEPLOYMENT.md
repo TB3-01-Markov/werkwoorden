@@ -6,6 +6,20 @@ alternatives.
 
 ## MonsterASP.NET (current)
 
+### From Git Bash (FTPS)
+
+```
+git pull
+tools/deploy/monsterasp.sh
+```
+
+The script asks for the FTP password (Control Panel → website → Deploy → FTP / SFTP access), publishes the web project,
+puts `app_offline.htm` up (IIS locks the DLLs of a running site), uploads everything except `.pdb` files over one FTPS
+connection, and removes `app_offline.htm` again. `App_Data` is not touched. Host, user and folder can be overridden
+with `FTP_HOST`, `FTP_USER`, `FTP_ROOT`.
+
+### From the Control Panel (Git deploy)
+
 1. Control Panel → Websites → werkwoorden.runasp.net → **Git deploy**.
 2. Repository URL `https://github.com/TB3-01-Markov/werkwoorden.git` (public, no token), **Load**, branch `main`.
 3. Deployment type **Build .NET app**; project **Werkwoorden.Web** (not the tests). **Enable Git deploy**.
