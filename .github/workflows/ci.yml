@@ -55,7 +55,10 @@ jobs:
         run: |
           docker run -d --name site -p 8080:10000 -e PORT=10000 werkwoorden
           for i in $(seq 1 30); do curl -sf http://localhost:8080/health && break; sleep 2; done
-          for path in / /oefenen /werkwoorden /werkwoorden/lopen /uitleg/kofschip /_framework/blazor.web.js /icons/1F6B6.svg; do
+          # Blazor's script under the (fingerprinted) name the page itself uses.
+          script=$(curl -s http://localhost:8080/ | grep -o '_framework/blazor\.web[^"]*\.js' | head -1)
+          echo "page script: $script"
+          for path in / /oefenen /werkwoorden /werkwoorden/lopen /uitleg/kofschip "/$script" /icons/1F6B6.svg; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")
             echo "$path $code"
             if [ "$code" != "200" ]; then echo "::error title=docker::$path answered $code"; docker logs site | tail -40; exit 1; fi
