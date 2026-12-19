@@ -1,0 +1,13 @@
+# Only global.json, Directory.Build.props and src/ are needed for the image.
+**/bin/
+**/obj/
+.git/
+.github/
+.velixir/
+.velixir.json
+tests/
+tools/
+docs/
+*.db
+*.db-shm
+*.db-wal

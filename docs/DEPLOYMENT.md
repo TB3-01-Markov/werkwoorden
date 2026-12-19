@@ -1,9 +1,28 @@
-# Deployment (velixir)
+# Deployment
+
+The site runs from the `Dockerfile` on [Render](https://render.com) (free web service, D-116). The velixir setup below
+is kept: it is ready if velixir builds again.
+
+## Render (current)
+
+1. Sign in at render.com with GitHub.
+2. **New → Blueprint**, choose the repository `TB3-01-Markov/werkwoorden`. Render reads `render.yaml`: a free Docker web
+   service "werkwoorden" in Frankfurt, health check `/health`, `Hosting__TrustAllProxies=true`.
+3. Every push to `main` builds and deploys again. The address is `https://werkwoorden.onrender.com` (or with a suffix if
+   the name is taken).
+
+Free web services sleep after 15 minutes without visitors; the next visit wakes the site in about a minute. The disk
+is not kept: error reports in SQLite are lost at every deploy or sleep. Learners' progress is in their browsers and is
+not affected.
+
+Locally: `docker build -t werkwoorden .` and `docker run -p 8080:8080 werkwoorden`.
+
+## velixir (on hold)
 
 The site runs on [velixir](https://velixir.net) as app **werkwoorden** (`werkwoorden.velixir.run`).
 velixir builds from source on its servers with Nixpacks; nothing is built locally.
 
-## How the build works
+### How the build works
 
 - `nixpacks.toml` restores and publishes only `src/Werkwoorden.Web` (not the tests) into `out/` and starts it from
   there, so `wwwroot` and `Data` are found. `Procfile` has the same start command for velixir's own process setup.
@@ -11,7 +30,7 @@ velixir builds from source on its servers with Nixpacks; nothing is built locall
 - The app listens on the port in `PORT` (velixir sets it; 8080 by default) on all interfaces.
 - `.gitattributes` keeps files LF, because `velixir deploy` uploads the working copy as it is.
 
-## First deploy (Windows, from `C:\projects\werkwoorden`)
+### First deploy (Windows, from `C:\projects\werkwoorden`)
 
 ```
 git pull
@@ -24,7 +43,7 @@ velixir deploy
 `velixir init` writes `.velixir.json` (which app this folder deploys to). Later deploys: `git pull`, `velixir deploy`.
 If a build fails: `velixir build-log --tail 80`.
 
-## Settings in the dashboard
+### Settings in the dashboard
 
 | Where | Setting | Value | Why |
 |-------|---------|-------|-----|
@@ -33,7 +52,7 @@ If a build fails: `velixir build-log --tail 80`.
 | Scaling → Runtime | HTTP health probe | on, path `/health` | a deploy that does not start fails, the old version keeps serving |
 | Scaling | Replicas | 1 | Blazor Server keeps the page's state on one server |
 
-## Data
+### Data
 
 - Progress lives in the visitor's browser; the server stores only "report a mistake" messages in SQLite.
 - Without a volume the database file is lost at every deploy (acceptable for reports for now).
