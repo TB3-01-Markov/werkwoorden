@@ -1,0 +1,13 @@
+# Render Blueprint: New → Blueprint → this repository. Builds the Dockerfile on every push to main.
+services:
+  - type: web
+    name: werkwoorden
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      # Render's proxy sends X-Forwarded-Proto: https; trust it so cookies get "Secure" (D-93).
+      - key: Hosting__TrustAllProxies
+        value: "true"

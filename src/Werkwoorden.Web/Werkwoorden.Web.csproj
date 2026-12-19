@@ -15,6 +15,9 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     <!-- Small containers (256 MB): workstation GC keeps the memory use low; one replica serves few users. -->
     <ServerGarbageCollection>false</ServerGarbageCollection>
+    <!-- .NET 10 ships blazor.web.js as a static web asset from a package that restore adds only when it sees .razor
+         files. A Docker build restores from the project files alone, so say it explicitly (else /_framework is a 404). -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
   </PropertyGroup>
 
   <ItemGroup>

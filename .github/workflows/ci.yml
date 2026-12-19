@@ -42,6 +42,35 @@ jobs:
       - name: Build and test
         run: dotnet test Werkwoorden.slnx --configuration Release
 
+  # The container image builds and the site answers in it, on the port a hosting gives in PORT (Render: 10000).
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Build the image
+        run: docker build -t werkwoorden .
+
+      - name: Run it and check the pages
+        run: |
+          docker run -d --name site -p 8080:10000 -e PORT=10000 werkwoorden
+          for i in $(seq 1 30); do curl -sf http://localhost:8080/health && break; sleep 2; done
+          # Blazor's script under the (fingerprinted) name the page itself uses.
+          script=$(curl -s http://localhost:8080/ | grep -o '_framework/blazor\.web[^"]*\.js' | head -1)
+          echo "page script: $script"
+          for path in / /oefenen /werkwoorden /werkwoorden/lopen /uitleg/kofschip "/$script" /icons/1F6B6.svg; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$path")
+            echo "$path $code"
+            if [ "$code" != "200" ]; then
+              echo "::error title=docker::$path answered $code"
+              echo "::warning title=docker sdk::$(docker run --rm mcr.microsoft.com/dotnet/sdk:10.0 dotnet --version)"
+              echo "::warning title=docker framework files::$(docker exec site sh -c 'ls /app/wwwroot /app/wwwroot/_framework 2>&1' | tr '\n' ' ')"
+              echo "::warning title=docker endpoints::$(docker exec site sh -c 'grep -o "\"Route\": *\"_framework/[^\"]*\"" /app/Werkwoorden.Web.staticwebassets.endpoints.json | head -5' | tr '\n' ' ')"
+              exit 1
+            fi
+          done
+          docker logs site 2>&1 | grep -i "Now listening"
+
   # Layout check on a phone-sized screen (tools/phone-check.py). Informative: a failure is shown but does not
   # block the pull request.
   phone-check:
