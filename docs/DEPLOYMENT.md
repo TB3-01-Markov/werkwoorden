@@ -1,9 +1,20 @@
 # Deployment
 
-The site runs from the `Dockerfile` on [Render](https://render.com) (free web service, D-116). The velixir setup below
-is kept: it is ready if velixir builds again.
+The site runs on [MonsterASP.NET](https://www.monsterasp.net) (free ASP.NET hosting on Windows/IIS, D-118) at
+`werkwoorden.runasp.net`. The `Dockerfile` (Render or any container hosting) and the velixir setup below are kept as
+alternatives.
 
-## Render (current)
+## MonsterASP.NET (current)
+
+1. Control Panel → Websites → werkwoorden.runasp.net → **Git deploy**.
+2. Repository URL `https://github.com/TB3-01-Markov/werkwoorden.git` (public, no token), **Load**, branch `main`.
+3. Deployment type **Build .NET app**; project **Werkwoorden.Web** (not the tests). **Enable Git deploy**.
+4. To publish: **Pull latest**, then **Build & publish**. On the free plan this is manual; deploy on push is Premium.
+
+`dotnet publish` writes `web.config` for IIS. Error reports go to SQLite in `App_Data/werkwoorden.db`, which
+publishing does not touch, so they survive deploys. Learners' progress is in their browsers.
+
+## Render (alternative)
 
 1. Sign in at render.com with GitHub.
 2. **New → Blueprint**, choose the repository `TB3-01-Markov/werkwoorden`. Render reads `render.yaml`: a free Docker web
