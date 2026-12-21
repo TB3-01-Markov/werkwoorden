@@ -1,7 +1,7 @@
 @page "/kiezen"
 @rendermode InteractiveServer
 @inherits ExercisePage
-@implements IAsyncDisposable
+@implements IDisposable
 @using Werkwoorden.Content
 @using Werkwoorden.Domain.Exercises
 @using Werkwoorden.Domain.Progress
@@ -9,10 +9,10 @@
 @using Werkwoorden.Web.Progress
 @using Werkwoorden.Web.Services
 @inject ProgressService Progress
-@inject IJSRuntime JS
 @inject Microsoft.Extensions.Options.IOptions<ExerciseOptions> Timing
 
 <PageTitle>Kiezen — Werkwoorden</PageTitle>
+<KeyShortcuts OnKey="OnKey" />
 
 @if (_questions is null)
 {
@@ -78,45 +78,14 @@ else
     private readonly List<(KiezenQuestion Question, AnswerOption Chosen)> _answers = [];
     private int _answerNumber;
     private bool _disposed;
-    private DotNetObjectReference<Kiezen>? _self;
-    private IJSObjectReference? _keys;
 
     protected override async Task OnFirstRenderAsync()
     {
         _autoNext = await Storage.GetAsync(BrowserStorage.AutoNextKey) != "0";
         await Progress.EnsureLoadedAsync();
-        await ListenToKeys();
     }
 
-    private async Task ListenToKeys()
-    {
-        try
-        {
-            _self = DotNetObjectReference.Create(this);
-            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/keys.js");
-            if (_disposed)
-            {
-                return;
-            }
-
-            var keys = await module.InvokeAsync<IJSObjectReference>("listen", _self);
-            if (_disposed)
-            {
-                // The page was closed while the listener was being set up: remove it again.
-                await keys.InvokeVoidAsync("dispose");
-                await keys.DisposeAsync();
-                return;
-            }
-
-            _keys = keys;
-        }
-        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException or OperationCanceledException)
-        {
-            // Keyboard shortcuts are a convenience; the buttons still work.
-        }
-    }
-
-    [JSInvokable]
+    /// <summary>Digits choose an option, Enter goes on (from <see cref="KeyShortcuts"/>).</summary>
     public async Task OnKey(string key)
     {
         if (_questions is null || _index >= _questions.Count)
@@ -128,7 +97,7 @@ else
         {
             if (_chosen is not null)
             {
-                await Next();
+                Next();
             }
         }
         else if (_chosen is null && int.TryParse(key, out var n) && n >= 1 && n <= _questions[_index].Options.Count)
@@ -188,7 +157,7 @@ else
             {
                 if (!_disposed && _autoNext && _answerNumber == answer && _chosen is { IsCorrect: true })
                 {
-                    await Next();
+                    Next();
                     StateHasChanged();
                 }
             });
@@ -199,17 +168,16 @@ else
         }
     }
 
-    private Task Next()
+    private void Next()
     {
         // A double click (or Enter right after a click) must not skip a question (review B-03).
         if (_chosen is null || _questions is null || _index >= _questions.Count)
         {
-            return Task.CompletedTask;
+            return;
         }
 
         _index++;
         ResetAnswer();
-        return Task.CompletedTask;
     }
 
     private void ResetAnswer() => _chosen = null;
@@ -233,21 +201,5 @@ else
         : option == _chosen ? " ✗"
         : "";
 
-    public async ValueTask DisposeAsync()
-    {
-        _disposed = true;
-        if (_keys is not null)
-        {
-            try
-            {
-                await _keys.InvokeVoidAsync("dispose");
-                await _keys.DisposeAsync();
-            }
-            catch (Exception ex) when (ex is JSDisconnectedException or JSException or TaskCanceledException)
-            {
-            }
-        }
-
-        _self?.Dispose();
-    }
+    public void Dispose() => _disposed = true;
 }

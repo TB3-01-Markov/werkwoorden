@@ -37,6 +37,9 @@ public sealed record VerbSetRequest
 
     public VerbSetRequest WithSeed(int seed) => this with { Seed = seed };
 
+    /// <summary>A fresh seed for a new random choice; short enough to read in a link.</summary>
+    public static int NewSeed() => System.Random.Shared.Next(1, 1_000_000);
+
     public string ToQueryString(bool includeSeed = true)
     {
         var pairs = new List<KeyValuePair<string, string>>();
