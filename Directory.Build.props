@@ -4,6 +4,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The recommended .NET code-analysis rules; with TreatWarningsAsErrors a finding fails the build (D-121). -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 </Project>

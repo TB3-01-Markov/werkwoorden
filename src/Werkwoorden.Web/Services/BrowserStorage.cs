@@ -18,7 +18,7 @@ public sealed record StorageRead(StorageStatus Status, string? Value);
 /// component (not during prerender). Small settings fail soft (null); large values report
 /// <see cref="StorageStatus.Failed"/> so that callers never mistake an error for "no data".
 /// </summary>
-public class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
+public partial class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
 {
     public const string LastSetKey = "werkwoorden.lastSet";
     public const string AutoNextKey = "werkwoorden.kiezen.autoNext";
@@ -38,7 +38,7 @@ public class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
         }
         catch (Exception ex) when (IsStorageFailure(ex))
         {
-            logger.LogDebug(ex, "Reading {Key} from localStorage failed", key);
+            LogReadFailed(logger, ex, key);
             return null;
         }
     }
@@ -66,7 +66,7 @@ public class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
         }
         catch (Exception ex) when (IsStorageFailure(ex) || ex is IOException)
         {
-            logger.LogWarning(ex, "Reading {Key} from localStorage failed", key);
+            LogLargeReadFailed(logger, ex, key);
             return new StorageRead(StorageStatus.Failed, null);
         }
     }
@@ -82,7 +82,7 @@ public class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
         catch (Exception ex) when (IsStorageFailure(ex))
         {
             // Storage can be full or blocked (private mode); the site still works without it.
-            logger.LogWarning(ex, "Writing {Key} to localStorage failed", key);
+            LogWriteFailed(logger, ex, key);
             return false;
         }
     }
@@ -95,10 +95,23 @@ public class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
         }
         catch (Exception ex) when (IsStorageFailure(ex))
         {
-            logger.LogWarning(ex, "Removing {Key} from localStorage failed", key);
+            LogRemoveFailed(logger, ex, key);
         }
     }
 
     private static bool IsStorageFailure(Exception ex) =>
         ex is JSException or InvalidOperationException or OperationCanceledException or JSDisconnectedException;
+
+    // Source-generated logging: no boxing or message formatting when the level is off.
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Reading {Key} from localStorage failed")]
+    private static partial void LogReadFailed(ILogger logger, Exception exception, string key);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Reading {Key} from localStorage failed")]
+    private static partial void LogLargeReadFailed(ILogger logger, Exception exception, string key);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Writing {Key} to localStorage failed")]
+    private static partial void LogWriteFailed(ILogger logger, Exception exception, string key);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Removing {Key} from localStorage failed")]
+    private static partial void LogRemoveFailed(ILogger logger, Exception exception, string key);
 }

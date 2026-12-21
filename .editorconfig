@@ -22,3 +22,7 @@ dotnet_sort_system_directives_first = true
 csharp_prefer_braces = true:suggestion
 dotnet_style_qualification_for_field = false:suggestion
 dotnet_diagnostic.IDE0005.severity = suggestion
+
+# Test names read as sentences: Answers_given_while_storage_refuses_writes_are_kept.
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none

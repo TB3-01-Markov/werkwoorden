@@ -5,8 +5,8 @@ namespace Werkwoorden.Domain.Grammar;
 /// <summary>One word of a verb phrase with all spellings that are correct for it ("u hebt" / "u heeft").</summary>
 public sealed record FormPart(IReadOnlyList<string> Options)
 {
-    public FormPart(string single)
-        : this([single])
+    public FormPart(string spelling)
+        : this([spelling])
     {
     }
 

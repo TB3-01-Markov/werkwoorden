@@ -159,7 +159,7 @@ public class KaartenSelfCheckTests : BunitContext
     public void Didnt_know_puts_the_verb_on_the_mistake_list()
     {
         var cut = Render<Kaarten>();
-        cut.FindAll(".side-switch button").Last().Click();
+        cut.FindAll(".side-switch button")[^1].Click();
 
         var first = cut.FindAll(".verb-card-face")[0].GetAttribute("aria-label")!.Split(':')[0].Replace("zich ", "");
         cut.FindAll(".self-check .didnt")[0].Click();
@@ -173,7 +173,7 @@ public class KaartenSelfCheckTests : BunitContext
     public void Summary_shows_knew_x_of_y_when_all_cards_are_marked()
     {
         var cut = Render<Kaarten>();
-        cut.FindAll(".side-switch button").Last().Click();
+        cut.FindAll(".side-switch button")[^1].Click();
 
         cut.FindAll(".self-check .didnt")[0].Click();
         while (cut.FindAll(".self-check .knew").Count > 0)
