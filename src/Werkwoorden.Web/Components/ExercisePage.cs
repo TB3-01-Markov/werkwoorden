@@ -82,7 +82,7 @@ public abstract class ExercisePage : ComponentBase
     /// </remarks>
     protected async Task NewRound()
     {
-        LoadSet(Request with { Seed = Random.Shared.Next(1, 1_000_000) });
+        LoadSet(Request with { Seed = VerbSetRequest.NewSeed() });
         var path = new Uri(Navigation.Uri).AbsolutePath;
         await Address.ReplaceAsync($"{path}?{Request.ToQueryString()}");
     }
@@ -90,7 +90,7 @@ public abstract class ExercisePage : ComponentBase
     protected void LoadSet(VerbSetRequest request)
     {
         ArgumentNullException.ThrowIfNull(request);
-        Request = request.Seed is null ? request.WithSeed(Random.Shared.Next(1, 1_000_000)) : request;
+        Request = request.Seed is null ? request.WithSeed(VerbSetRequest.NewSeed()) : request;
         Set = VerbSetPicker.Pick(Content.Verbs, Request);
         IsSetLoaded = true;
         OnSetLoaded();

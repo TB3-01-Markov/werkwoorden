@@ -188,7 +188,7 @@ else
 
     private async Task UpdateRandom(VerbSetRequest request)
     {
-        _request = request with { Random = true, Seed = System.Random.Shared.Next(1, 1_000_000) };
+        _request = request with { Random = true, Seed = VerbSetRequest.NewSeed() };
         Refresh();
         await Remember();
     }
@@ -204,7 +204,7 @@ else
     {
         if (_request.Random && _request.Seed is null)
         {
-            _request = _request with { Seed = System.Random.Shared.Next(1, 1_000_000) };
+            _request = _request with { Seed = VerbSetRequest.NewSeed() };
         }
 
         _set = VerbSetPicker.Pick(Content.Verbs, _request);

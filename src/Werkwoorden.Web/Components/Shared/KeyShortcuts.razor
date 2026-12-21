@@ -1,0 +1,78 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@* Keyboard shortcuts for an exercise (js/keys.js): digits 1–9 and Enter go to OnKey. Renders nothing. *@
+
+@code {
+    /// <summary>Receives "1" … "9" or "Enter".</summary>
+    [Parameter, EditorRequired]
+    public EventCallback<string> OnKey { get; set; }
+
+    private DotNetObjectReference<KeyShortcuts>? _self;
+    private IJSObjectReference? _listener;
+    private bool _disposed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await ListenAsync();
+        }
+    }
+
+    [JSInvokable("OnKey")]
+    public Task Press(string key) => OnKey.InvokeAsync(key);
+
+    private async Task ListenAsync()
+    {
+        try
+        {
+            _self = DotNetObjectReference.Create(this);
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/keys.js");
+            if (_disposed)
+            {
+                return;
+            }
+
+            var listener = await module.InvokeAsync<IJSObjectReference>("listen", _self);
+            if (_disposed)
+            {
+                // The page was closed while the listener was being set up: remove it again.
+                await RemoveAsync(listener);
+                return;
+            }
+
+            _listener = listener;
+        }
+        catch (Exception ex) when (IsGone(ex))
+        {
+            // Keyboard shortcuts are a convenience; the buttons still work.
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _disposed = true;
+        if (_listener is not null)
+        {
+            try
+            {
+                await RemoveAsync(_listener);
+            }
+            catch (Exception ex) when (IsGone(ex))
+            {
+                // The browser is gone, and the listener with it.
+            }
+        }
+
+        _self?.Dispose();
+    }
+
+    private static async Task RemoveAsync(IJSObjectReference listener)
+    {
+        await listener.InvokeVoidAsync("dispose");
+        await listener.DisposeAsync();
+    }
+
+    private static bool IsGone(Exception ex) =>
+        ex is JSException or JSDisconnectedException or InvalidOperationException or OperationCanceledException;
+}
