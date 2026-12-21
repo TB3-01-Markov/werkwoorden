@@ -10,7 +10,7 @@ namespace Werkwoorden.Web.Progress;
 /// so its size is not limited by SignalR. Three outcomes are kept apart: nothing stored (new learner),
 /// stored and read, or stored but unreadable — the last one must never be overwritten.
 /// </summary>
-public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<BrowserProgressStore> logger) : IProgressStore
+public sealed partial class BrowserProgressStore(BrowserStorage storage, ILogger<BrowserProgressStore> logger) : IProgressStore
 {
     public const string Key = BrowserStorage.ProgressKey;
 
@@ -48,7 +48,7 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
             {
                 // Written by a newer version of the site (e.g. before a rollback): valid data that this version
                 // cannot read. Read-only mode, so it survives until the newer version is back (N-02).
-                logger.LogWarning("Stored progress has a newer format (version {Version}); not overwriting it", snapshot.Version);
+                LogNewerFormat(logger, snapshot.Version);
                 return ProgressLoad.Failed();
             }
 
@@ -58,7 +58,7 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
         {
             // Broken JSON cannot be repaired; a fresh start is better than a broken site (D-61).
             // A copy is kept first, so the data can still be recovered by hand.
-            logger.LogWarning(ex, "Stored progress is not valid JSON; keeping a copy in {BackupKey} and starting fresh", BackupKey);
+            LogBrokenJson(logger, ex, BackupKey);
             await storage.SetAsync(BackupKey, read.Value);
             return ProgressLoad.Empty();
         }
@@ -97,4 +97,10 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
         snapshot.Version = ProgressSnapshot.CurrentVersion;
         return snapshot;
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Stored progress has a newer format (version {Version}); not overwriting it")]
+    private static partial void LogNewerFormat(ILogger logger, int version);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Stored progress is not valid JSON; keeping a copy in {BackupKey} and starting fresh")]
+    private static partial void LogBrokenJson(ILogger logger, Exception exception, string backupKey);
 }

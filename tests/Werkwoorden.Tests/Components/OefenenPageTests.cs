@@ -90,6 +90,8 @@ public class OefenenPageTests : BunitContext
 
 public class OefenenRandomTests : BunitContext
 {
+    private static readonly string[] ExpectedVerbs = ["aankomen", "opstaan"];
+
     public OefenenRandomTests()
     {
         this.AddWerkwoorden();
@@ -129,7 +131,7 @@ public class OefenenRandomTests : BunitContext
         var cut = Render<Oefenen>();
 
         Assert.Contains("only", cut.Find(".warning").TextContent, StringComparison.OrdinalIgnoreCase);
-        Assert.All(cut.FindAll(".verb-chips li"), li => Assert.Contains(li.TextContent, new[] { "aankomen", "opstaan" }));
+        Assert.All(cut.FindAll(".verb-chips li"), li => Assert.Contains(li.TextContent, ExpectedVerbs));
     }
 
     [Fact]

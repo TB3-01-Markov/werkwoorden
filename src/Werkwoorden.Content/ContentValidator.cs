@@ -337,7 +337,7 @@ public static partial class ContentValidator
         }
     }
 
-    private static IReadOnlyList<string> Anchors(string markdown) =>
+    private static List<string> Anchors(string markdown) =>
         AnchorRegex().Matches(markdown).Select(m => m.Value).ToList();
 
     private static string SubjectName(Subject subject) =>

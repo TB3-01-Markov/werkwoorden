@@ -8,7 +8,7 @@ namespace Werkwoorden.Web.Services;
 /// Pages read the address only when they start, so <see cref="Microsoft.AspNetCore.Components.NavigationManager.Uri"/>
 /// may lag behind; nothing depends on it afterwards.
 /// </summary>
-public class AddressBar(IJSRuntime js, ILogger<AddressBar> logger) : IAsyncDisposable
+public partial class AddressBar(IJSRuntime js, ILogger<AddressBar> logger) : IAsyncDisposable
 {
     private IJSObjectReference? _module;
 
@@ -23,7 +23,7 @@ public class AddressBar(IJSRuntime js, ILogger<AddressBar> logger) : IAsyncDispo
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException or OperationCanceledException)
         {
             // Only the address is not updated; the page itself is fine.
-            logger.LogDebug(ex, "Updating the address to {Url} failed", url);
+            LogReplaceFailed(logger, ex, url);
         }
     }
 
@@ -42,4 +42,7 @@ public class AddressBar(IJSRuntime js, ILogger<AddressBar> logger) : IAsyncDispo
 
         GC.SuppressFinalize(this);
     }
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Updating the address to {Url} failed")]
+    private static partial void LogReplaceFailed(ILogger logger, Exception exception, string url);
 }
