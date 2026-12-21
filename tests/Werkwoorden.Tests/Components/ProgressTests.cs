@@ -23,10 +23,18 @@ internal sealed class FakeBrowserStorage() : BrowserStorage(null!, Microsoft.Ext
 
     public override Task<string?> GetAsync(string key) => Task.FromResult(Items.GetValueOrDefault(key));
 
-    public override Task SetAsync(string key, string value)
+    /// <summary>Simulates a full or blocked storage.</summary>
+    public bool FailWrites { get; set; }
+
+    public override Task<bool> SetAsync(string key, string value)
     {
+        if (FailWrites)
+        {
+            return Task.FromResult(false);
+        }
+
         Items[key] = value;
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
     public override Task RemoveAsync(string key)
@@ -135,6 +143,26 @@ public class BrowserProgressStoreTests
 
         Assert.Equal(LoadStatus.Empty, load.Status);
         Assert.Equal("{\"version\":1,\"points\":", storage.Items[BrowserProgressStore.BackupKey]);
+    }
+
+    [Fact]
+    public async Task Answers_given_while_storage_refuses_writes_are_kept_for_the_next_save()
+    {
+        var storage = new FakeBrowserStorage();
+        var tab = new ProgressService(Store(storage), TimeProvider.System);
+        var other = new ProgressService(Store(storage), TimeProvider.System);
+        await tab.EnsureLoadedAsync();
+
+        storage.FailWrites = true;
+        await tab.RecordAnswerAsync("lopen", Modes.Kiezen, "s-1", correct: true, basePoints: 1);
+        storage.FailWrites = false;
+        await other.RecordAnswerAsync("gaan", Modes.Kiezen, "s-2", correct: true, basePoints: 1);   // another tab saves
+        await tab.RecordAnswerAsync("zien", Modes.Kiezen, "s-3", correct: true, basePoints: 1);
+
+        var fresh = new ProgressService(Store(storage), TimeProvider.System);
+        await fresh.EnsureLoadedAsync();
+        Assert.Equal(["gaan", "lopen", "zien"], fresh.Snapshot.Verbs.Keys.Order());
+        Assert.Equal(3, fresh.Snapshot.Points);
     }
 
     [Fact]
@@ -339,10 +367,10 @@ public class ProgressLoadRaceTests
             return Gate.Task.ContinueWith(t => new ProgressLoad(LoadStatus.Loaded, new ProgressSnapshot { Points = t.Result.Points }), TaskScheduler.Default);
         }
 
-        public Task SaveAsync(ProgressSnapshot snapshot)
+        public Task<bool> SaveAsync(ProgressSnapshot snapshot)
         {
             Saved = snapshot;
-            return Task.CompletedTask;
+            return Task.FromResult(true);
         }
     }
 

@@ -80,6 +80,12 @@ A second external review ("Werkwoorden — глубокий анализ код�
 
 Still open from the second review (see D-109): Flemish *ik ben gezeten / gestaan / gelegen* (D-11); sentences for the 48 verbs that have none and texts for the 77 verbs not in any text; an own deterministic random generator before group competitions; a page to read error reports, and `DateTimeOffset` in SQLite, before v2.
 
+## Third analysis (2026-12-21)
+
+Analyzers at `latest-all` (only style and naming findings in product code), every page and mode in all 7 languages in
+Production mode (no console, network or server errors), code reading of the parts changed since the second review.
+Fixed: progress lost after a refused write, deploy script paths on Windows (D-120). 333 tests.
+
 ## Next
 
 v2, starting with US-25 (accounts). Before that: deploy to velixir (build plan ready, steps in `docs/DEPLOYMENT.md`). Checklist:

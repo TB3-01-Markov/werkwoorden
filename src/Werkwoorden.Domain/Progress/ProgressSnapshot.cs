@@ -107,5 +107,6 @@ public interface IProgressStore
 {
     Task<ProgressLoad> LoadAsync();
 
-    Task SaveAsync(ProgressSnapshot snapshot);
+    /// <summary>Saves the snapshot; false when it could not be written (nothing was changed then).</summary>
+    Task<bool> SaveAsync(ProgressSnapshot snapshot);
 }

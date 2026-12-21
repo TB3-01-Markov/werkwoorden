@@ -210,7 +210,7 @@ else
         _set = VerbSetPicker.Pick(Content.Verbs, _request);
     }
 
-    private Task Remember() => Storage.SetAsync(BrowserStorage.LastSetKey, _request.ToQueryString(includeSeed: false));
+    private Task<bool> Remember() => Storage.SetAsync(BrowserStorage.LastSetKey, _request.ToQueryString(includeSeed: false));
 
     private string Link(string page) => $"{page}?{_request.ToQueryString()}";
 }
