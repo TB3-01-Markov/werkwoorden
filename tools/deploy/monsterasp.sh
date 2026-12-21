@@ -21,13 +21,21 @@ if [ -z "${FTP_PASSWORD:-}" ]; then
     echo
 fi
 
+ftp() { curl --silent --show-error $FTP_TLS --user "$FTP_USER:$FTP_PASSWORD" "$@"; }
+
+echo "● Signing in to $FTP_HOST…"
+if ! ftp --list-only "ftp://$FTP_HOST$FTP_ROOT/" -o /dev/null; then
+    echo "✗ FTP sign-in failed. \"530\" means a wrong user or password." >&2
+    echo "  In Git Bash paste with Shift+Insert or right-click → Paste (Ctrl+V does not paste here);" >&2
+    echo "  the password stays invisible while you type or paste. Check it with \"Test connection\" in the panel." >&2
+    exit 1
+fi
+
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
 echo "● Publishing…"
 dotnet publish src/Werkwoorden.Web/Werkwoorden.Web.csproj -c Release -o "$out/site" --nologo -v quiet
-
-ftp() { curl --silent --show-error $FTP_TLS --user "$FTP_USER:$FTP_PASSWORD" "$@"; }
 
 echo "● Taking the site offline for the upload…"
 cat > "$out/app_offline.htm" <<'HTML'
