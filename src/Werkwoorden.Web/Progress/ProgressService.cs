@@ -11,7 +11,7 @@ public sealed record Answer(string VerbId, string? ItemId, bool Correct, int Bas
 /// <see cref="Changed"/> tells them to re-render. Loaded lazily after the first render
 /// (localStorage is not available during prerender).
 /// </summary>
-public sealed class ProgressService(IProgressStore store, TimeProvider clock)
+public sealed class ProgressService(IProgressStore store, TimeProvider clock) : IDisposable
 {
     private readonly SemaphoreSlim _saveLock = new(1, 1);
     private ProgressSnapshot? _snapshot;
@@ -110,7 +110,7 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
                 Revision = Math.Max(_snapshot?.Revision ?? 0, stored.Snapshot.Revision) + 1,
                 UpdatedAt = Now(),
             };
-            await store.SaveAsync(_snapshot);
+            await store.SaveAsync(_snapshot);   // if this fails, the next save still writes the empty snapshot
             _loading = Task.CompletedTask;
             IsAvailable = true;
             RememberSaved();
@@ -176,8 +176,13 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
             snapshot.Revision = Math.Max(snapshot.Revision, stored.Snapshot.Revision) + 1;
             snapshot.UpdatedAt = now;
-            await store.SaveAsync(snapshot);
-            RememberSaved();
+            if (await store.SaveAsync(snapshot))
+            {
+                RememberSaved();
+            }
+
+            // Not written (storage full, a hiccup): keep what changed since the last real save, so the next
+            // save still adds it on top of the stored progress instead of losing it.
         }
         finally
         {
@@ -186,6 +191,8 @@ public sealed class ProgressService(IProgressStore store, TimeProvider clock)
 
         Changed?.Invoke();
     }
+
+    public void Dispose() => _saveLock.Dispose();
 
     private void RememberSaved()
     {

@@ -71,16 +71,19 @@ public class BrowserStorage(IJSRuntime js, ILogger<BrowserStorage> logger)
         }
     }
 
-    public virtual async Task SetAsync(string key, string value)
+    /// <summary>Writes a value; false when the browser refused it (storage full or blocked, page gone).</summary>
+    public virtual async Task<bool> SetAsync(string key, string value)
     {
         try
         {
             await js.InvokeVoidAsync("localStorage.setItem", key, value);
+            return true;
         }
         catch (Exception ex) when (IsStorageFailure(ex))
         {
             // Storage can be full or blocked (private mode); the site still works without it.
             logger.LogWarning(ex, "Writing {Key} to localStorage failed", key);
+            return false;
         }
     }
 

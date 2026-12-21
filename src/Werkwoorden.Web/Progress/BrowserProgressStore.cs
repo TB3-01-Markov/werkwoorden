@@ -64,7 +64,7 @@ public sealed class BrowserProgressStore(BrowserStorage storage, ILogger<Browser
         }
     }
 
-    public Task SaveAsync(ProgressSnapshot snapshot) =>
+    public Task<bool> SaveAsync(ProgressSnapshot snapshot) =>
         storage.SetAsync(Key, Serialize(snapshot));
 
     public static string Serialize(ProgressSnapshot snapshot) => JsonSerializer.Serialize(snapshot, Json);

@@ -23,6 +23,10 @@ fi
 
 ftp() { curl --silent --show-error $FTP_TLS --user "$FTP_USER:$FTP_PASSWORD" "$@"; }
 
+# Git Bash / MSYS2 turn /tmp/… into C:/… only for arguments of Windows programs, not inside curl's list file.
+# Native curl and dotnet need Windows paths there; on Linux and macOS paths stay as they are.
+native() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
+
 echo "● Signing in to $FTP_HOST…"
 if ! ftp --list-only "ftp://$FTP_HOST$FTP_ROOT/" -o /dev/null; then
     echo "✗ FTP sign-in failed. \"530\" means a wrong user or password." >&2
@@ -35,7 +39,7 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
 echo "● Publishing…"
-dotnet publish src/Werkwoorden.Web/Werkwoorden.Web.csproj -c Release -o "$out/site" --nologo -v quiet
+dotnet publish src/Werkwoorden.Web/Werkwoorden.Web.csproj -c Release -o "$(native "$out/site")" --nologo -v quiet
 
 echo "● Taking the site offline for the upload…"
 cat > "$out/app_offline.htm" <<'HTML'
@@ -43,20 +47,21 @@ cat > "$out/app_offline.htm" <<'HTML'
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:3rem">
 <h1>Even geduld…</h1><p>De site wordt bijgewerkt en is zo terug.</p></body></html>
 HTML
-ftp --ftp-create-dirs -T "$out/app_offline.htm" "ftp://$FTP_HOST$FTP_ROOT/app_offline.htm"
+ftp --ftp-create-dirs -T "$(native "$out/app_offline.htm")" "ftp://$FTP_HOST$FTP_ROOT/app_offline.htm"
 
 echo "● Uploading…"
 config="$out/upload.txt"
 count=0
+site="$(native "$out/site")"
 ( cd "$out/site" && find . -type f ! -name '*.pdb' | sort ) | while IFS= read -r file; do
     rel="${file#./}"
-    printf 'upload-file = "%s"\nurl = "ftp://%s%s/%s"\n' "$out/site/$rel" "$FTP_HOST" "$FTP_ROOT" "$rel"
+    printf 'upload-file = "%s"\nurl = "ftp://%s%s/%s"\n' "$site/$rel" "$FTP_HOST" "$FTP_ROOT" "$rel"
 done > "$config"
 count=$(grep -c '^upload-file' "$config")
-ftp --ftp-create-dirs --retry 2 -K "$config"
+ftp --ftp-create-dirs --retry 2 -K "$(native "$config")"
 echo "  $count files"
 
 echo "● Back online…"
 ftp "ftp://$FTP_HOST/" -Q "DELE $FTP_ROOT/app_offline.htm" -o /dev/null
 
-echo "✓ Done: https://werkwoorden.runasp.net"
+echo "✓ Done: http://werkwoorden.runasp.net"
