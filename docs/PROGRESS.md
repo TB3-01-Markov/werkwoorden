@@ -2,6 +2,8 @@
 
 MVP = scaffold + US-01 … US-24. One pull request per user story, merged when CI is green.
 
+> **Live (2026-12-21):** http://werkwoorden.runasp.net (MonsterASP.NET free plan, HTTP only for now; see `docs/DEPLOYMENT.md`).
+>
 > **Status (2026-12-15):** MVP is done; the findings of both external code reviews are fixed (#36 – #47 and #49 – #54, 326 tests).
 >
 > **Status (2026-12-14):** MVP is done. Every step was merged through its own pull request (#1 – #25) after a green CI run.

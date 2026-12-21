@@ -1,7 +1,8 @@
 # Deployment
 
 The site runs on [MonsterASP.NET](https://www.monsterasp.net) (free ASP.NET hosting on Windows/IIS, D-118) at
-`werkwoorden.runasp.net`. The `Dockerfile` (Render or any container hosting) and the velixir setup below are kept as
+http://werkwoorden.runasp.net (live since 2026-12-21). HTTPS is not part of the free plan; MonsterASP enables it on
+request or with Premium. The `Dockerfile` (Render or any container hosting) and the velixir setup below are kept as
 alternatives.
 
 ## MonsterASP.NET (current)
