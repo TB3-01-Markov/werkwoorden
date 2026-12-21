@@ -86,12 +86,21 @@ Analyzers at `latest-all` (only style and naming findings in product code), ever
 Production mode (no console, network or server errors), code reading of the parts changed since the second review.
 Fixed: progress lost after a refused write, deploy script paths on Windows (D-120). 332 tests.
 
+## Code improvements (2026-12-21)
+
+- The recommended .NET analyzers run in every build and in CI; a finding fails the build (D-121).
+- Logging through source-generated `[LoggerMessage]` methods (D-121).
+- Keyboard shortcuts are a reusable `KeyShortcuts` component; new seeds come from `VerbSetRequest.NewSeed()` (D-122).
+
+Checked: every page and mode in all 7 languages in Production mode, Kiezen answered with the keyboard only. 334 tests.
+
 ## Next
 
-v2, starting with US-25 (accounts). Before that: deploy to velixir (build plan ready, steps in `docs/DEPLOYMENT.md`). Checklist:
-- WebSockets through the proxy, .NET 10 support;
-- a persistent volume for SQLite and `ConnectionStrings__Werkwoorden="Data Source=/data/werkwoorden.db"` (the site does not start if the folder is missing, D-94);
-- `Hosting__KnownProxies__0=<proxy address>` or `Hosting__TrustAllProxies=true` (D-93);
-- `AllowedHosts=<the site's domain>`;
-- `DataProtection__KeysPath=/data/keys` (needed before accounts, D-104);
-- health check on `/healthz`.
+v2, starting with US-25 (accounts). The site runs on MonsterASP.NET (D-118); before accounts:
+- HTTPS for the site (MonsterASP's free certificate or a custom domain), then `Hosting__TrustAllProxies=true` or the proxy address (D-93) and `AllowedHosts=<the site's domain>`;
+- Data Protection keys in a folder that survives deploys, e.g. `DataProtection__KeysPath=App_Data/keys` (D-104);
+- decide on the open Dependabot PRs (major version updates of GitHub Actions).
+
+Ideas for later (not bugs): keyboard shortcuts for Kaarten (space turns the card, arrows go on) with `KeyShortcuts`;
+a deterministic random generator before group competitions (D-109); a CSP without `'unsafe-inline'` for scripts
+(needs a nonce for Blazor's import map).
