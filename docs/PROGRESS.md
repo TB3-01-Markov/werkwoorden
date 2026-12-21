@@ -84,7 +84,7 @@ Still open from the second review (see D-109): Flemish *ik ben gezeten / gestaan
 
 Analyzers at `latest-all` (only style and naming findings in product code), every page and mode in all 7 languages in
 Production mode (no console, network or server errors), code reading of the parts changed since the second review.
-Fixed: progress lost after a refused write, deploy script paths on Windows (D-120). 333 tests.
+Fixed: progress lost after a refused write, deploy script paths on Windows (D-120). 332 tests.
 
 ## Next
 
